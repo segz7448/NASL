@@ -11,11 +11,10 @@ happened.
 - [ ] License title and placeholder: does the top copyright line read
       correctly as an adopter placeholder, with no suggestion that
       adopters own the NASL text? (LICENSE header, Appendix)
-- [ ] Nova's exact registered legal name: confirm the exact registered
-      legal name of the Nova company for the NASL document copyright
-      notice. Nova is the intended copyright owner of the NASL license
-      document; the registered legal name is to be confirmed before
-      official release.
+- [ ] Nova Inc. as named in the notice: the owner declared Nova Inc. as
+      copyright owner of the NASL license document. This is not
+      independently verified. Confirm the exact registered legal name
+      against the notice before official release.
 - [ ] Nova's ownership: confirm that Nova owns the copyright in the
       NASL license document and that the necessary ownership
       documentation is in place.
@@ -103,16 +102,17 @@ happened.
 
 - [ ] Any provision unenforceable or unusually risky in major target
       jurisdictions?
-- [ ] Governing law and venue: recommend adding, or confirm omission is
-      acceptable?
+- [ ] Governing law and venue: the owner decided Delaware law and
+      exclusive Delaware courts (Section 12). Does counsel see any
+      problem with that clause for a permissive license?
 - [ ] Anything in the README or docs that contradicts the LICENSE?
 
 ## Document copyright and Section 6
 
 - [ ] Does the final LICENSE section (document copyright held by Nova,
       verbatim reproduction permission, no alteration, no trademark
-      grant) work as intended? Confirm alongside Nova's exact
-      registered legal name for the notice.
+      grant) work as intended? Confirm alongside the registered legal
+      name behind "Nova Inc." in the notice.
 - [ ] Does Section 6 avoid giving Nova, the Licensor, or Contributors
       any ownership of adopters' software, and avoid treating an
       authorized Licensor as the owner?

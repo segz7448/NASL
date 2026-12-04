@@ -2,8 +2,7 @@
 
 The full-name question is resolved: the official name is the **Nova
 All-purpose Software License (NASL)**. The reproduction-permission and
-copyright-owner-intent policy is also decided (item 1). The issues below
-remain open, and nothing here invents legal facts. Clause-level detail
+copyright-owner policy is also decided (item 1). The owner has also decided the license drafting questions (A5, A8 and C1 to C14, including governing law). Items that remain open are evidence, legal review, enforceability, trademark clearance and the website. Nothing here invents legal facts. Clause-level detail
 is in `docs/legal-review-findings.md`.
 
 ## Ownership and authority
@@ -64,25 +63,26 @@ is in `docs/legal-review-findings.md`.
 
 ## Drafting items added by the Licensor and ownership review
 
-14. **Sublicense versus direct license.** Section 2 permits sublicensing,
-    while Section 11 and the guides treat recipients as holding rights
-    under the License. Owner decision and legal review needed
+14. **Sublicense versus direct license.** Decided by the owner (A8):
+    Section 2 states that each recipient receives the license directly
+    from each Contributor. Legal review of the wording is not done
     (`docs/legal-review-findings.md` A8).
-15. **Patent rights after a Section 4 violation.** Whether violating the
-    conditions should end the patent license is not clearly decided
-    (finding C2).
-16. **Descriptive trademark use.** Whether "Licensed under NASL" is
-    clearly permitted under Section 7 (finding C7).
+15. **Patent rights after a Section 4 violation.** Decided by the owner
+    (C2): a Section 4 violation does not by itself end patent licenses,
+    which end only under Section 3. Legal review is not done.
+16. **Descriptive trademark use.** Decided by the owner (C7): Section 7
+    expressly permits the statement "Licensed under the Nova All-purpose
+    Software License (NASL), Version 1.0". Legal review is not done.
 17. **Authorized-agent grant effect.** Counsel should confirm that a
     grant by an authorized Licensor is effective as the Copyright Owner's
     grant (finding A2).
 
 ## Added by the full repository audit
 
-18. **Decision register.** A5, A8 and C1 to C14 are decided by owner
-    declaration and recorded in `docs/decision-register.md`, except C13
-    (governing law and venue): the owner chose United States law. Section 12
-    holds Delaware law and courts, as the owner decided. None has had legal review.
+18. **Decision register.** A5, A8 and C1 to C14 are decided by the owner
+    and recorded in `docs/decision-register.md`. That includes C13: the
+    owner chose Delaware law and exclusive Delaware courts (Section 12).
+    None has had legal review, and none is claimed to be enforceable.
 19. **Website verification.** The official website did not resolve in
     DNS when checked on 2026-12-04 (`docs/release-readiness.md`, gate G).
 20. **Branch protection and second reviewer.** Not verifiable without

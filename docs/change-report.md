@@ -7,6 +7,16 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Repository state
+
+Recorded main commit: 027f19ba2600e30ee570ef5f35285557809471c4 (PR #2, owner declaration and license decisions). CI run 47386238577 on that commit completed with success. Tags 0, releases 0. This report describes the later documentation sync that follows that commit.
+
+## Documentation sync after review
+
+New decision C15 (a default, not yet confirmed by the owner): the repository other files are licensed under NASL itself; README.md and NOTICE state it. NOTICE changed for this.
+
+LICENSE unchanged in this pass. Files changed: README.md, CHANGELOG.md, .github/CODEOWNERS, docs/adoption-guide.md, comparison.md, change-report.md, decision-register.md, faq.md, legal-review-checklist.md, legal-review-findings.md, license-analysis.md, open-issues.md, ownership-verification.md, project-governance.md, release-readiness.md, validation.md, tools/validate.sh, tools/validate_extra.py and tools/test-validate.sh. Reasons: the owner declaration, Delaware decision, survival list and gate C were out of step across the documents, and the validator did not catch it.
+
 ## LICENSE
 
 LICENSE changed by the owner's decision. SHA-256 prefix before 7aebe7e0ee14926c, after 90421eba39c31b78. The project owner declared that Nova Inc. owns the copyright in the NASL text and decided the license questions without a lawyer. Changes, each recorded in `docs/decision-register.md` with its rationale:
@@ -49,7 +59,7 @@ reason per file.
 ## Tests run
 
 See `docs/validation.md` for what each check covers. Totals from a clean
-export run on 2026-12-04: `tools/validate.sh` 126 checks, 126 passed, 0 failed. `tools/test-validate.sh` 93 of 93 passed (1 baseline, 84 negative fixtures each matched to a named failing check, 7 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
+export run on 2026-12-04: `tools/validate.sh` 132 checks, 132 passed, 0 failed. `tools/test-validate.sh` 104 of 104 passed (1 baseline, 94 negative fixtures each matched to a named failing check, 8 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
 GitHub Actions: the run for the pushed state c8116bd succeeded,
 https://github.com/segz7448/NASL/actions/runs/47365495901. Two earlier
 intermediate runs failed (47365354420, 47365436624) because the upload

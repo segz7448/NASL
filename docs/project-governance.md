@@ -8,8 +8,8 @@ open items are listed at the end.
 
 - **Project owner.** The owner of the NASL project, described in the
   project brief as Nova, subject to verification of the appropriate
-  legal identity and ownership details. Nova is the intended, not yet
-  verified, copyright owner of the NASL text. The owner approves license-text
+  legal identity and ownership details. Nova Inc. is the copyright owner of the NASL text by the owner's
+  declaration, not independently verified. The owner approves license-text
   changes, new versions, legal review outcomes, and official releases.
 - **Maintainers.** People the owner authorizes to review and merge
   routine changes (documentation, templates, validation, typos).
@@ -61,5 +61,5 @@ relicensing rights.
   basis on which Nova owns the copyright in the NASL text
   (`docs/ownership-verification.md`).
 - Who is authorized to act as project owner in practice.
-- Governing law and venue, if the owner wants them specified.
+- Governing law and venue: decided by the owner (Delaware, Section 12). Legal review of that clause is still open.
 - How legal review will be engaged and recorded.

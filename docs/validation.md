@@ -6,7 +6,7 @@ approval, and nothing here claims legal review has occurred.
 
 ## 1. What runs
 
-- `tools/validate.sh` runs 126 checks. It calls `tools/validate_extra.py`
+- `tools/validate.sh` runs 132 checks. It calls `tools/validate_extra.py`
   for the wording checks that need more than a one-line `grep`.
 - `tools/test-validate.sh` runs regression tests for the validator. For
   each deliberate defect (a negative fixture) it copies the repository to
@@ -25,19 +25,19 @@ approval, and nothing here claims legal review has occurred.
 | Area | Checks |
 | --- | --- |
 | Required files | Every required document, template, workflow, and tool exists and is non-empty. |
-| License identity | Official name, Version 1.0, 11 numbered sections with expected titles, the adoption appendix. |
+| License identity | Official name, Version 1.0, 12 numbered sections with expected titles, the adoption appendix. |
 | Licensor, owner, contributions | Section 1 defines "Copyright Owner" and keeps Licensor and Contributor roles separate from ownership. Sections 2, 5, and 6 contain the specific limiting statements (rights owned or authorized, no assumption that every submitter owns, no assignment unless a signed writing says so, authorized Licensor acquires no ownership). The older defective sentences are absent. |
-| Document copyright | The notice with the owner placeholder, "All rights reserved", the protection statement, the verbatim reproduction permission, the no-alteration statement, and the statement that reproduction permission is not permission to modify licensed software. |
-| Ownership handling | No invented legal entity; the owner placeholder is kept; ownership is described as intended and unconfirmed in every status document; no document claims it is confirmed. |
+| Document copyright | The notice naming Nova Inc. with the owner-declaration wording, "All rights reserved", the protection statement, the verbatim reproduction permission, the no-alteration statement, and the statement that reproduction permission is not permission to modify licensed software. |
+| Ownership handling | The owner is exactly Nova Inc. and is described as owner-declared and not independently verified in every status document; no invented address, registration number or entity detail; no document claims independent verification. |
 | One license | No dual-license wording, no competing root license, no NASL wording inside the reference files. |
 | References | SHA-256 checksums match `references/SOURCES.md`; reference files have the canonical identity and source URLs. The texts were also compared by hand with their published sources (see section 4). |
 | Versions and status | NASL version is 1.0 everywhere; the changelog names it; no unsupported claim of legal approval, OSI approval, SPDX registration, universal compatibility, official release, or a live website. |
 | Links | Every relative Markdown link and anchor resolves; the README links to every required document. |
 | Templates | The four header templates match the Appendix notice. |
 | Workflow | Triggers on push and pull request, read-only permissions, runs the validator and the regression tests, uses a maintained (Node 24) checkout pinned to a full commit SHA, and hides no failures. |
-| Decisions and evidence | The decision register has one complete row for each of A5, A8, C1, C2, C7, C9, C10, C11, C12 and C13. No finding is marked closed. The ownership evidence table has its columns and no row is Verified without a verifier and date. Release gates A to J are present and each is Open or Passed with named evidence. The trademark record table exists, says not cleared, and requires professional clearance. |
+| Decisions and evidence | The decision register has one complete row for each decision, the register and findings survival lists match `LICENSE`, no document calls a decided item pending, and documents agree with the section count. No finding is marked closed. The ownership evidence table has its columns and no row is Verified without a verifier and date. Release gates A to J are present and each is Open or Passed with named evidence. Gate C must agree with the register: Passed when every entry is decided. The trademark record table exists, says not cleared, and requires professional clearance. |
 | Inventory | `docs/full-repository-audit.md` lists exactly the files in the repository, each with a valid status, and states the starting SHA and audit date. |
-| NSAL and placeholders | `LICENSE` has no NSAL or source-available wording. The owner placeholder is exact wherever quoted. The adopter placeholder appears exactly twice in `LICENSE`. |
+| NSAL and placeholders | `LICENSE` has no NSAL or source-available wording. The adopter placeholder appears exactly twice in `LICENSE`. The owner placeholder no longer appears there; only historical records may quote it. |
 | Documentation | This file states the real number of checks. |
 
 ## 3. What the checks cannot prove

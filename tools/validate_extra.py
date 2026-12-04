@@ -176,15 +176,17 @@ def cmd_badge():
 
 
 def cmd_ownership():
-    # Settled policy present, ownership unconfirmed everywhere, no invented entity.
-    unconfirmed = re.compile(r"not (yet )?(confirmed|verified)|to be confirmed|unconfirmed|not established", re.I)
+    # Settled policy present, ownership owner-declared and unconfirmed everywhere, no invented entity.
+    unconfirmed = re.compile(r"not (yet |independently )?(confirmed|verified)|to be confirmed|unconfirmed|not established", re.I)
     for f in ["README.md", "docs/faq.md", "docs/open-issues.md", "docs/legal-review-checklist.md",
               "docs/project-governance.md", "docs/ownership-verification.md", "docs/release-readiness.md"]:
         t = flat(read(f))
         if not unconfirmed.search(t):
             fail("%s does not say ownership is unconfirmed" % f)
-        if not re.search(r"intended", t, re.I) and f not in ("docs/release-readiness.md",):
-            fail("%s does not use 'intended' for the Nova ownership statement" % f)
+        if not re.search(r"owner[- ]declared|declared by the owner|owner.s declaration", t, re.I) and f not in ("docs/release-readiness.md",):
+            fail("%s does not say the Nova ownership is owner-declared" % f)
+        if not re.search(r"not independently verified|not verified|unverified", t, re.I):
+            fail("%s does not say the Nova ownership is not independently verified" % f)
     for f in ["README.md", "docs/faq.md", "docs/open-issues.md", "docs/legal-review-checklist.md",
               "docs/project-governance.md", "CHANGELOG.md"]:
         t = read(f)
@@ -346,9 +348,118 @@ def cmd_placeholder():
         fail("LICENSE must carry the adopter placeholder exactly twice (header and Appendix)")
 
 
+SURVIVAL = "Sections 1, 5, 6, 7, 8, 9, 10, 12, and this section"
+
+
+def _license_survival():
+    m = re.search(r"Sections [0-9, ]+, and this section", flat(read("LICENSE")))
+    if not m:
+        fail("LICENSE has no survival list")
+    return m.group(0)
+
+
+def cmd_gate_register():
+    # Gate C must agree with the decision register.
+    reg = read("docs/decision-register.md")
+    undecided = []
+    for l in reg.splitlines():
+        c = [x.strip() for x in l.strip("|").split("|")]
+        if len(c) == 8 and re.match(r"^[AC]\d+$", c[0]):
+            if re.match(r"(?i)(open|pending|undecided|tbd|not decided)", c[5]):
+                undecided.append(c[0])
+    rows = [l for l in read("docs/release-readiness.md").splitlines() if l.startswith("| C |")]
+    if len(rows) != 1:
+        fail("gate C must appear exactly once")
+    status = [x.strip() for x in rows[0].strip("|").split("|")][2]
+    if undecided and status != "Open":
+        fail("gate C is %r but register rows are undecided: %s" % (status, ", ".join(undecided)))
+    if not undecided and status == "Open":
+        fail("gate C is Open but every register row is decided")
+
+
+def cmd_survival_docs():
+    want = _license_survival()
+    if want != SURVIVAL:
+        fail("LICENSE survival list changed; update the validator and docs together: %s" % want)
+    reg = read("docs/decision-register.md")
+    rows = [l for l in reg.splitlines() if l.startswith("| C12 |")]
+    if len(rows) != 1 or want not in flat(rows[0]):
+        fail("decision register C12 does not carry the LICENSE survival list")
+    fnd = read("docs/legal-review-findings.md").split("## Reconciliation", 1)[-1]
+    rows = [l for l in fnd.splitlines() if l.startswith("| C12 ")]
+    if len(rows) != 1 or want not in flat(rows[0]):
+        fail("findings reconciliation C12 does not carry the LICENSE survival list")
+
+
+_NUM = {"eleven": 11, "twelve": 12, "thirteen": 13, "ten": 10}
+
+
+def cmd_section_count():
+    n = len(sections())
+    for f in list(md_files()):
+        for line in read(f).splitlines():
+            if "at the audit" in line:
+                continue
+            for m in re.finditer(r"(?i)\b(\d+|ten|eleven|twelve|thirteen) (numbered )?sections\b", line):
+                v = _NUM.get(m.group(1).lower()) or int(m.group(1))
+                if v != n and v > 9:
+                    fail("%s says %s sections but LICENSE has %d" % (f, m.group(1), n))
+            for m in re.finditer(r"(?i)\bsections 1 (to|through) (\d+)", line):
+                if int(m.group(2)) != n:
+                    fail("%s says sections 1 to %s but LICENSE has %d" % (f, m.group(2), n))
+    if not re.search(r"\b%d (numbered )?sections\b" % n, flat(read("docs/validation.md"))):
+        fail("docs/validation.md does not state the %d LICENSE sections" % n)
+
+
+def cmd_no_pending_law():
+    pend = re.compile(r"(?i)pending|undecided|not (yet )?decided|awaiting|to be decided|owner decision (is )?(needed|required)")
+    topic = re.compile(r"(?i)governing law|delaware|\bC13\b|jurisdiction")
+    for f in list(md_files()):
+        if f.endswith("full-repository-audit.md"):
+            continue
+        for line in read(f).splitlines():
+            if topic.search(line) and pend.search(line) and not re.search(r"(?i)\bno\b[^.]*pending|not pending", line):
+                fail("%s still calls governing law pending: %s" % (f, line.strip()[:100]))
+
+
+def cmd_main_record():
+    shas, runs = set(), set()
+    for f in list(md_files()):
+        t = read(f)
+        shas |= set(re.findall(r"Recorded main commit: ([0-9a-f]{40})", t))
+        runs |= set(re.findall(r"CI run ([0-9]{8,})", t))
+    if len(shas) != 1:
+        fail("exactly one recorded main commit is required, found %d" % len(shas))
+    if len(runs) != 1:
+        fail("exactly one recorded CI run is required, found %d" % len(runs))
+    if "Recorded main commit: %s" % list(shas)[0] not in read("docs/change-report.md"):
+        fail("docs/change-report.md must record the main commit")
+    import subprocess
+    if os.path.isdir(".git"):
+        r = subprocess.run(["git", "cat-file", "-e", list(shas)[0] + "^{commit}"], capture_output=True)
+        head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        if r.returncode != 0 and head and len(head) == 40 and os.environ.get("CHECK_MAIN_RECORD") == "1":
+            fail("recorded main commit is not in this checkout")
+
+
+def cmd_repo_license():
+    # C15: the repository's other files default to NASL; stated in register, README and NOTICE.
+    reg = [l for l in read("docs/decision-register.md").splitlines() if l.startswith("| C15 |")]
+    if len(reg) != 1 or not re.search(r"\| Default, not yet confirmed by the owner", reg[0]) \
+            or "licensed under NASL itself" not in flat(reg[0]):
+        fail("register C15 must record the NASL default as not yet confirmed by the owner")
+    for f in ["README.md", "NOTICE"]:
+        t = flat(read(f))
+        if not re.search(r"default, not yet confirmed by the owner", t, re.I) \
+                or "licensed under NASL itself" not in t:
+            fail("%s must state the repository files default to NASL, not yet confirmed" % f)
+        if "separate copyright notice" not in t or "intentionally unfilled" not in t:
+            fail("%s must keep the license notice separate and the adopter placeholders unfilled" % f)
+
+
 def cmd_register():
     t = read("docs/decision-register.md")
-    for i in ["A5", "A8", "C1", "C2", "C7", "C9", "C10", "C11", "C12", "C13"]:
+    for i in ["A5", "A8", "C1", "C2", "C7", "C9", "C10", "C11", "C12", "C13", "C15"]:
         rows = [l for l in t.splitlines() if l.startswith("| %s |" % i)]
         if len(rows) != 1:
             fail("decision register needs exactly one row for %s" % i)

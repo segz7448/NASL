@@ -69,7 +69,7 @@ replace it.
 | --- | --- |
 | Drafting | Complete for the current draft. Open drafting questions are recorded in [Open issues](docs/open-issues.md). |
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
-| Ownership verification | **Not done.** Nova is the intended copyright owner of the NASL text. Nova's exact registered legal name and the ownership basis are unconfirmed ([ownership verification](docs/ownership-verification.md)). |
+| Ownership verification | **Not independently verified.** The owner declared Nova Inc. as copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. No address, registration number or ownership evidence has been established ([ownership verification](docs/ownership-verification.md)). |
 | Qualified legal review | **Not done.** |
 | Trademark review | Owner declaration: Nova Inc. owns the Nova and license names (not independently verified, no registration recorded). **Clearance not done.** Only a preliminary search has been run, and it found conflicts for "NASL" ([trademark review](docs/trademark-review.md)). Professional clearance is required. |
 | Official publication | **Not done.** No tag or release yet. |
@@ -150,7 +150,7 @@ Two different copyright subjects:
 
 | | NASL license document | Software you release under NASL |
 | --- | --- | --- |
-| Copyright | Protected by copyright. Nova is the intended owner (not yet verified). | Owned by you, or whoever actually owns it. |
+| Copyright | Protected by copyright. Nova Inc. is the owner by the owner's declaration (not independently verified). | Owned by you, or whoever actually owns it. |
 | What others may do | Reproduce and distribute the complete, unchanged official text to adopt NASL. No modification as official NASL. | Whatever NASL grants: use, modify, distribute, sublicense, sell, subject to Section 4. |
 | Trademark rights | None granted by the reproduction permission | None granted by NASL (Section 7) |
 
@@ -168,12 +168,14 @@ official NASL text.
   address or registration detail. Ownership evidence is not yet
   verified, so it is listed as unconfirmed in the
   [ownership verification](docs/ownership-verification.md) document.
+- The adopter header `Copyright (c) [YEAR] [COPYRIGHT HOLDER]` is a different placeholder. It is for your own software and intentionally remains in `LICENSE`. It is not the notice for the license document, which names Nova Inc.
 - You may reproduce and distribute the complete, unchanged official
   NASL 1.0 text to adopt the license.
 - Altered versions cannot be represented as the official NASL.
 - No trademark rights come with the reproduction permission.
 - This document copyright is separate from the permissions NASL grants
   to recipients of software.
+- **Licensing of this repository's other files (default, not yet confirmed by the owner).** The documentation, scripts, templates and examples in this repository are licensed under NASL itself (decision register C15). The `LICENSE` text keeps its own separate copyright notice (Nova Inc., owner-declared and not independently verified). The adopter placeholders in the header and templates are intentionally unfilled. The owner may change this default.
 
 What must be confirmed before official publication is listed in
 [ownership verification](docs/ownership-verification.md).
@@ -251,9 +253,9 @@ a dual license.
 
 ## Required before an official release
 
-Independent ownership evidence, a trademark clearance, the governing law and venue decision (C13), a verified website and canonical download, archive
+Independent ownership evidence, a trademark clearance, a verified website and canonical download, archive
 checksums, and the owner's written authorization. Each is a gate in the
-[release readiness](docs/release-readiness.md) checklist. The license decisions, by owner declaration, are in the [decision register](docs/decision-register.md).
+[release readiness](docs/release-readiness.md) checklist. The license decisions, including governing law (Delaware, Section 12), were made by the owner and are in the [decision register](docs/decision-register.md). Legal review and enforceability remain unresolved.
 
 ## Patent provisions, termination, warranty, liability
 

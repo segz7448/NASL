@@ -30,7 +30,7 @@ the change still needs counsel review where marked.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | B1 | End notice | Notice wording did not match the required form. | Policy statement must be exact. | Now reads "Copyright © 2026 [ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]. All rights reserved." plus the required protection, verbatim reproduction, and no-alteration statements. Explanatory paragraphs kept. | Yes | No | Yes | Corrected |
 | B2 | End notice | "All rights reserved" sits beside a broad reproduction permission. | Possible reading that the permission is narrower than intended. | Permission is stated expressly and the software permissions are stated to be separate. Added that reproduction permission is not permission to modify licensed software. | Partly | No | Yes | Corrected, review |
-| B3 | End notice | Adopters copying the text verbatim also copy the owner placeholder. | Published text must show the real owner. | Placeholder must be replaced before official release; tracked in `docs/ownership-verification.md`. | No | Owner must confirm | Yes | Open |
+| B3 | End notice | Adopters copying the text verbatim also copy the owner placeholder. | Published text must show the real owner. | The notice now names Nova Inc. by the owner's declaration, not independently verified. The adopter placeholder is a different thing and remains. Tracked in `docs/ownership-verification.md`. | No | Owner declared | Yes | Owner declared, not independently verified |
 | B4 | End notice | No governing statement on how to treat the filled-in adopter placeholders. | Could be called modification. | Existing text already says filling the placeholders is expected and not a modification. | Yes | No | Confirm | Kept |
 
 ## C. Rest of the license
@@ -49,7 +49,7 @@ the change still needs counsel review where marked.
 | C10 | 10 | Offering warranty requires indemnifying all Contributors. | May deter adopters offering support. Taken from Apache. | Not changed. | No | Yes | Yes | Decided by owner declaration |
 | C11 | 11 | 30-day cure runs from when You "become aware", which is subjective; rights terminate on the violation date and are reinstated as of the cure date, leaving a gap in which use is unlicensed. | Proof of awareness and effect on activity during the gap. | Not changed. The gap is stated openly. | No | **Yes** | Yes | Decided by owner declaration |
 | C12 | 11 | Survival list names Sections 1, 6, 7, 8, 9, 10, and 11 but not 5 or the third-party paragraph in Section 2. | Possibly intended. | Not changed. | No | Yes | Yes | Decided by owner declaration |
-| C13 | none | No governing law or venue clause. | Matches MIT and Apache practice, but may be a gap. | Intentionally not added. Selecting a jurisdiction needs authorization. | No | **Yes** | Yes | Open |
+| C13 | none | No governing law or venue clause. | Matches MIT and Apache practice, but may be a gap. | Section 12 added by the owner's decision (Delaware law and courts). | No | Decided | Yes | Decided by owner declaration |
 | C14 | all | International application: moral rights, statutory warranties, non-waivable liability, perpetual irrevocable grants, and "work made for hire" concepts differ by jurisdiction. | Provisions may not work as written everywhere. | None. Needs jurisdiction-specific review. | No | Yes | Yes | Decided by owner declaration |
 | C15 | all | Compatibility with other licenses is not assessed. | Adopters may combine code under incompatible terms. | Documents state that compatibility must be assessed individually and that none is claimed. | Yes (docs) | No | Yes for any claim | Corrected in docs |
 
@@ -81,7 +81,7 @@ means the project re-read its own text. It is not legal review.
 | C9 | DECIDED BY OWNER DECLARATION | Section 9 now covers the Licensor, Contributors and authors of the License. | Decision register C9. |
 | C10 | DECIDED BY OWNER DECLARATION | Apache indemnity condition kept. | Decision register C10. |
 | C11 | DECIDED BY OWNER DECLARATION | Kept. Timeline in the analysis shows the gap. | Decision register C11. |
-| C12 | DECIDED BY OWNER DECLARATION | Survival list is now 1, 5, 6, 7, 8, 9, 10, 11. | Decision register C12. |
+| C12 | DECIDED BY OWNER DECLARATION | Survival list is now Sections 1, 5, 6, 7, 8, 9, 10 and 12, and Section 11 itself. The `LICENSE` text reads "Sections 1, 5, 6, 7, 8, 9, 10, 12, and this section survive". | Decision register C12. |
 | C13 | DECIDED BY OWNER DECLARATION | Section 12 added: Delaware and United States federal law, with exclusive Delaware courts. | Decision register C13. |
 | C14 | DECIDED BY OWNER DECLARATION | Kept. No claim that any clause works in every jurisdiction. | Decision register C14. |
 | C15 | CORRECTED IN DRAFT | Docs claim no compatibility. | None. |

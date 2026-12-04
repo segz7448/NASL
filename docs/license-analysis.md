@@ -79,9 +79,7 @@ does not ask the submitter to say that it does.
 | Risk | The project has no stated assurance of authority. | A representation can be read as a warranty, which sits awkwardly beside the "AS IS" disclaimer in Section 8. |
 | Process | None. | Needs wording choice, owner decision, counsel review and a changelog entry. |
 
-Option B is not inserted. Neither option is recommended as final; the
-project leans to A for the current draft because B creates an obligation
-that only the owner can choose to impose. Owner and counsel decide.
+Option B is not inserted. The owner decided on A (no extra representation) because B creates an obligation that only the owner can choose to impose. Legal review is not done.
 
 ## C7: the adopter statement and Section 7
 
@@ -97,8 +95,8 @@ use it. Reading the Appendix and Section 7 together, the statement is
 very likely intended to be allowed. The text does not say so in terms.
 That gap is the finding. Option 1: leave as is and have counsel confirm.
 Option 2: add a short sentence permitting the statement that a work is
-licensed under the NASL. Not changed here. Owner decision and counsel
-review needed.
+licensed under the NASL. The owner chose Option 2, and Section 7 now
+permits the statement expressly. Legal review is not done.
 
 ## C9 and Section 10
 
@@ -110,7 +108,9 @@ distributor offer paid support if it indemnifies every Contributor. That
 is the Apache term. It may discourage commercial support offers, and the
 second sentence added here says offering terms does not bind other
 Contributors. Options: keep the Apache wording for familiarity, or
-redraft. No change is made. Owner decision and counsel review needed.
+redraft. The owner kept the Apache wording and extended Section 9 to the
+Licensor, Contributors and authors of the License. Whether the exclusion
+works in each jurisdiction is not reviewed.
 
 ## Section 11 timeline (C11, C12)
 
@@ -129,14 +129,16 @@ and new use needs a new grant from the relevant Copyright Owners.
 
 Points the text leaves open (C11): proof of awareness, and a violator who
 never becomes aware (the window never starts). C12: the survival list in
-the last paragraph names Sections 1, 6, 7, 8, 9, 10 and 11, and not
-Section 5 or the third-party paragraph in Section 2. Whether that is
-intended is for the owner and counsel.
+the last paragraph named Sections 1, 6, 7, 8, 9, 10 and 11, and not
+Section 5. The owner added Section 5, and Section 12 when governing law
+was added. The `LICENSE` now reads "Sections 1, 5, 6, 7, 8, 9, 10, 12, and
+this section survive". The third-party paragraph in Section 2 was not
+added to the list.
 
 ## Governing law and international issues (C13, C14)
 
-The license has no governing law or venue clause, as with MIT and
-Apache 2.0. Options: (1) leave none and let general conflict rules
+Before the owner's decision the license had no governing law or venue
+clause, as with MIT and Apache 2.0. Options considered: (1) leave none and let general conflict rules
 decide; (2) choose a jurisdiction and venue; (3) choose no venue but add
 a severability clause. The owner chose option (2): United States law and Delaware (Section 12). It is not legal review and the owner may change it. Section 12 names exclusive Delaware courts and no other forum.
 
@@ -158,7 +160,7 @@ These notes read the current `LICENSE` text. They change nothing in it.
 | Termination | A violator's own rights end (Section 11). Section 11 says this does not end rights of a downstream recipient who stays compliant. | A broken chain link could cut off recipients. Needs extra wording to protect them. |
 | Downstream recipients | Hold their own direct grant, so they do not depend on the redistributor. | Depend on the redistributor's authority. |
 | Authorized representatives | A Licensor who is not the Copyright Owner grants only within the owner's authority (Sections 1 and 2). | The same limit would have to be restated for each link. |
-| Status | Not decided. Owner decision and counsel review needed. | Not inserted. |
+| Status | Decided by the owner (A8): approach A is in Section 2. Legal review not done. | Not inserted. |
 
 ### Section 7 distinctions
 
@@ -173,7 +175,7 @@ These notes read the current `LICENSE` text. They change nothing in it.
 ### Who Sections 8, 9 and 10 protect
 
 - **Section 8** names the Licensor and each Contributor, so a Licensor that is not a Contributor is covered.
-- **Section 9** names only "any Contributor". A Licensor that is not a Contributor is not named. This is a gap for counsel (C9). No change made.
+- **Section 9** names only "any Contributor". A Licensor that is not a Contributor is not named. This was a gap (C9). The owner extended Section 9 to the Licensor, Contributors and authors of the License. Enforceability is not reviewed.
 - **Section 10** lets a redistributor take on extra obligations only for itself, with an indemnity in favor of each Contributor. It names no Licensor. Obligations arise only for a redistributor that chooses to offer such terms.
 
 ### Section 11 ambiguity points

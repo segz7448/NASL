@@ -2,10 +2,12 @@
 
 ## Who owns the copyright in the NASL license text?
 
-Nova is the intended copyright owner of the NASL license document. That
-is not yet verified: Nova's exact registered legal name and the
-ownership basis are unconfirmed, and the LICENSE keeps a marked
-placeholder until they are. See `docs/ownership-verification.md`.
+Nova Inc., by the owner's declaration. The LICENSE notice reads
+"Copyright © 2026 Nova Inc." That is not independently verified: no
+address, registration number or ownership evidence has been
+established. The `[YEAR] [COPYRIGHT HOLDER]` placeholder in the adopter
+header is a different thing. It is for your own project and intentionally
+remains. See `docs/ownership-verification.md`.
 
 ## Can I copy the NASL text into my project?
 
