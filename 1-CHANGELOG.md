@@ -1,0 +1,100 @@
+# Changelog
+
+All notable changes to the NASL project are recorded here. The release
+lifecycle (draft, owner-reviewed draft, legal-review candidate, legally
+reviewed candidate, owner-approved release, official NASL release) is
+defined in `docs/versioning.md`. Nothing on this page is an official
+release.
+
+## Owner declaration and license decisions - 2026-12-04 (draft, not released)
+
+- Owner declaration: Nova Inc. is named as copyright owner of the NASL text. Owner-declared, not independently verified; no address or registration detail.
+- `LICENSE` changed for decisions A8, C1, C2, C5, C7, C9, C12 and C13 (see `docs/decision-register.md`). A5, C3, C4, C8, C10, C11 and C14 were decided to keep the text. C13: Section 12 (Governing Law and Venue) added by the owner's decision: Delaware and United States federal law, and exclusive Delaware courts. The Nigeria forum was removed at the owner's direction.
+- Decisions are by owner declaration, with no legal review, no trademark clearance and no claim of enforceability.
+
+## Compliance pass - 2026-12-04 (draft, not released)
+
+- `LICENSE` unchanged in the compliance pass above.
+- README: website now labelled as the intended address with publication unverified, quick summary, canonical license section, questions and comparison pointers, and required-before-release section.
+- Added `docs/change-report.md`. Extended the audit inventory, ownership roles, trademark categories, license analysis and release-readiness settings check.
+- Validators: section order, commercial-permission, least-privilege workflow, source URL and change-report checks, and a YAML fallback.
+
+## 1.0 - draft (not released)
+
+Current status: **draft**, awaiting owner review. No tag, no release, no
+publication.
+
+- Initial draft of the Nova All-purpose Software License (NASL),
+  Version 1.0, prepared from the actual published texts of the MIT
+  License and the Apache License, Version 2.0 (kept unchanged in
+  `references/`).
+- Official name applied consistently: Nova All-purpose Software License
+  (NASL), Version 1.0.
+- Permissive scope stated explicitly (Section 2): commercial and
+  proprietary software, paid applications, enterprise deployment,
+  commercial integrations, hosting, managed services, SaaS, commercial
+  redistribution and modification, royalty-free, with no field-of-use
+  restrictions.
+- Apache-style patent grant (Section 3), limited to claims the
+  contributor owns or has authority to license, with a defensive
+  termination (patent retaliation) clause scoped to patent licenses for
+  the Work that is the subject of the litigation.
+- Redistribution conditions (Section 4): license copy, modified-file
+  notices, notice retention, optional NOTICE file handling; explicit
+  note that hosted or SaaS provision is not distribution; explicit
+  permission for proprietary derivatives without copyleft, publication,
+  or source-disclosure duties.
+- Contribution provision (Section 5) states that submissions are a
+  license, not an assignment.
+- Ownership provision (Section 6) states that NASL transfers no
+  copyright ownership.
+- Warranty disclaimer (Section 8) and limitation of liability (Section
+  9), each to the fullest extent permitted by applicable law.
+- Termination (Section 11): automatic on violation, 30-day cure with
+  reinstatement as of the cure date, downstream recipients unaffected,
+  patent retaliation excluded from the cure window.
+- Adoption appendix with the copyright placeholder and adopter
+  instructions.
+- Reference texts with sources and SHA-256 checksums, adoption
+  templates for four comment styles, and documentation under `docs/`.
+- Repository validation workflow under `.github/workflows/`.
+
+- Final draft corrections: (1) copyright notice and verbatim
+  reproduction permission for the NASL text, owner left as a marked
+  placeholder; (2) Section 6 last sentence rewritten so it no longer
+  points to Section 5; (3) Section 3 trigger reconciled: litigation is
+  instituted by filing, and the filing date is the termination date.
+  Validator gained checks for all three.
+
+- Master correction and completion pass (still draft, not released):
+  (1) Licensor versus copyright owner: added the defined term "Copyright
+  Owner"; the Licensor is the owner or its authorized grantor and gains
+  no ownership by acting as Licensor; Sections 2, 5, and 6 rewritten to
+  keep ownership, authority to license, contributions, and retained
+  rights distinct, with no automatic assignment; (2) Section 2 grant
+  limited to rights the Contributor owns or may license, "irrevocable"
+  now excepts Section 11, and a third-party materials paragraph was
+  added; (3) the final copyright notice now reads "Copyright (c) 2026
+  [ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]. All
+  rights reserved." with the protection, verbatim reproduction, and
+  no-alteration statements, owner still a placeholder; (4) README
+  redesigned as a project landing page; (5) added
+  `docs/ownership-verification.md`, `docs/legal-review-findings.md`,
+  `docs/trademark-review.md`, and `docs/release-readiness.md`; (6)
+  harmonized ownership and status language across the docs, removed
+  settled questions, kept unresolved ones; (7) validator expanded with
+  regression checks and failure-mode tests; (8) workflow updated to a
+  Node 24 compatible, SHA-pinned checkout.
+
+- Full repository audit (still draft, not released): added
+  `docs/full-repository-audit.md`, `docs/license-analysis.md`, and
+  `docs/decision-register.md`; reconciled `docs/legal-review-findings.md`;
+  expanded the ownership checklist, trademark record, and release gates;
+  added README examples and a defect-reporting section; extended the
+  validators with fixture-based regression tests. The `LICENSE` text was
+  not changed.
+
+Pending before any release: confirmation of the copyright owner and
+ownership basis, trademark review, owner review, then qualified legal
+review (see `docs/release-readiness.md` and
+`docs/legal-review-checklist.md`).
