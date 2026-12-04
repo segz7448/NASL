@@ -19,7 +19,7 @@ NASL provisions will be read exactly as the MIT or Apache originals are.
 | Section 2, third-party rights | none | none | Independently introduced: a Contributor grants only rights it owns or is legally authorized to license; an authorized Licensor grants only within its authority; third-party materials keep their own licenses. |
 | Section 3, patent grant | none | Section 3, first paragraph | Retained. Limited to claims licensable by the Contributor that are necessarily infringed by the Contribution alone or combined with the Work. Added one clarifying sentence that a Contributor grants only what they own or have authority to license. |
 | Section 3, patent retaliation | none | Section 3, final paragraph | Retained with clarification. Trigger defined (filing a patent infringement claim, cross-claim, or counterclaim; defense excluded). Scope: patent licenses only, for the Work that is the subject of the litigation, effective on the filing date. Copyright license unaffected. Not curable under Section 11. |
-| Section 4 (a)-(d), redistribution conditions | "The above copyright notice and this permission notice shall be included in all copies" | Section 4 (a)-(d) | Retained from Apache, which subsumes MIT's notice rule: license copy, modified-file notices, notice retention excluding irrelevant notices, optional NOTICE file handling with the same placement rules. |
+| Section 4 (a)-(e), redistribution conditions | "The above copyright notice and this permission notice shall be included in all copies" | Section 4 (a)-(d) | Retained from Apache, which subsumes MIT's notice rule: license copy, modified-file notices, notice retention excluding irrelevant notices, optional NOTICE file handling with the same placement rules. NASL adds condition (e), the Nova identity display. |
 | Section 4, hosted services | none | none | Independently introduced: providing the Work as a hosted, managed, or SaaS offering is not by itself distribution and does not by itself trigger condition (a). |
 | Section 4, proprietary derivatives | implied ("sublicense", "sell") | Section 4 final paragraph | Retained from Apache and made explicit: no copyleft, no publication duty, no source-disclosure duty; the original Work's portions remain under NASL. |
 | Section 5, contributions | none | Section 5 | Retained, plus clarifications: the submitter grants only rights it owns or may license, and the actual owner keeps ownership; submission is a license, not an assignment; exclusion by "Not a Contribution" marking; separate agreements supersede. |
@@ -74,6 +74,7 @@ NASL provisions will be read exactly as the MIT or Apache originals are.
 | Patent retaliation | No | Yes | Yes, triggered by filing, scoped to the Work in suit |
 | Termination | None stated | Patent retaliation only | Automatic on violation, reinstated if cured within 30 days after awareness (Section 11) |
 | Authority to license | Not addressed | Not addressed | Grants limited to rights owned or authorized |
+| Adopter logo display | None | None | Required (Section 4 condition (e)): anyone who presents the software, its license, docs, or credits to others must show the NOVA INC. logo there and may not remove it; adopters must also show it in their README license section ("About this document" condition). Purely private use carries no display duty. |
 
 ## Unverified compatibility questions
 

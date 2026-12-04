@@ -206,6 +206,21 @@ expect_fail "logo: valid animated SVG" "LICENSE gains image markup" "echo '<img 
 expect_fail "logo: valid animated SVG" "NOTICE gains svg markup" "echo '<svg></svg>' >> NOTICE"
 expect_fail "logo: valid animated SVG" "branding doc loses the no-registration statement" "sed -i 's/does not claim or imply a trademark registration/is fine/' docs/branding.md"
 expect_fail "logo: valid animated SVG" "adoption guide loses the snippet pointer" "sed -i 's#readme-license-snippet.md#x.md#g' docs/adoption-guide.md"
+expect_fail "logo: valid animated SVG" "LICENSE loses the required logo URL" "sed -i 's#https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg#REMOVED#' LICENSE"
+expect_fail "logo: valid animated SVG" "LICENSE logo condition loses the non-removal wording" "python3 - <<'PY'
+import re
+s=open('LICENSE',encoding='utf-8').read()
+s=re.sub(r'not\s+remove,\s+alter,\s+hide,','remove, alter, hide,',s)
+open('LICENSE','w',encoding='utf-8').write(s)
+PY"
+expect_fail "logo: valid animated SVG" "LICENSE logo condition loses the mandatory wording" "sed -i 's/mandatory condition/voluntary courtesy/' LICENSE"
+expect_fail "logo: valid animated SVG" "adoption guide calls the identity display optional" "sed -i 's/## Showing the Nova identity (required)/## Showing the Nova identity (optional)/' docs/adoption-guide.md"
+expect_fail "logo: valid animated SVG" "snippet permits removing the logo" "sed -i 's/Do not remove, alter, hide, or replace/You may remove, alter, hide, or replace/' templates/readme-license-snippet.md"
+expect_fail "branding tool confirms the README carries the required logo block" "README loses every logo image" "sed -i '/<img src=\"https:\/\/raw.githubusercontent.com/d' README.md"
+expect_fail "decision register and findings reconciliation are complete" "decision register loses C17" "sed -i '/^| C17 |/d' docs/decision-register.md"
+expect_fail "decision register and findings reconciliation are complete" "decision register loses C18" "sed -i '/^| C18 |/d' docs/decision-register.md"
+expect_fail "logo: valid animated SVG" "LICENSE loses the Section 4 display duty" "sed -i 's/You must make the Nova identity display/You may make the Nova identity display/' LICENSE"
+expect_fail "logo: valid animated SVG" "credits template loses the logo URL" "sed -i 's#https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg#REMOVED#' templates/nova-identity-credits.txt"
 expect_pass "an unrelated image in a document is allowed" "echo '<img src=\"https://example.com/x.png\" alt=\"x\">' >> docs/faq.md"
 expect_pass "negated status sentences are not claims" "printf '%s\n' 'The website has not been verified. NASL is not OSI-approved and has no legal approval. Qualified legal review has not been performed.' >> docs/faq.md"
 expect_pass "a question about lawyer review is not a claim" "printf '\n## Was it reviewed by a lawyer?\n\nNo.\n' >> docs/faq.md"
@@ -213,6 +228,7 @@ expect_pass "lifecycle state names mentioning legal review are not claims" "prin
 expect_pass "the word company in lower case is not an invented entity" "printf '%s\n' 'Ask the Nova company for details.' >> docs/faq.md"
 expect_pass "a new document with a valid link and anchor" "printf '# Extra\n\n[ok](../README.md#contents)\n' > docs/extra.md; sed -i 's/^| \`docs\/faq.md\` |/| \`docs\/extra.md\` | Extra | Yes | VERIFIED | No | Yes | none | test | none |\n| \`docs\/faq.md\` |/' docs/full-repository-audit.md"
 expect_pass "workflow gains an extra harmless comment" "sed -i '1i # extra comment' .github/workflows/validate.yml"
+expect_pass "the branding doc reworded without pinned phrases" "mut docs/branding.md 'The animated NOVA INC. logo is the visual identity the owner chose for NASL.' 'The animated NOVA INC. logo is the identity the owner picked for the project.'"
 
 # Restoring correct content must pass again.
 n=$((n + 1))

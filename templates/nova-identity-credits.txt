@@ -1,0 +1,13 @@
+Nova identity (required by the NASL license, Section 4)
+
+Logo: https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg
+Licensed under the Nova All-purpose Software License (NASL), Version 1.0.
+
+The NASL makes this display a condition wherever the software, its
+license, its documentation, or its credits are presented to others:
+README license sections, About or Credits screens, user interfaces,
+websites, and package pages. Do not remove, alter, hide, or replace the
+logo or the statement. The logo image is not part of the license text;
+keep it out of the LICENSE file itself. Showing it does not claim or
+imply a trademark registration, a clearance, legal review, or
+endorsement by Nova Inc.

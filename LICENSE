@@ -223,14 +223,41 @@ All-purpose Software License, Version 1.0.
           from the Work, provided that such additional attribution
           notices cannot be construed as modifying the License.
 
+      (e) You must make the Nova identity display stated in the "Nova
+          identity display" paragraph of this section.
+
       The conditions above apply to copies that You actually
       distribute, in Source or Object form, whether standalone, as part
       of a larger work, or within a commercial or proprietary product.
       Providing the Work or Derivative Works to others as a hosted,
       managed, or software-as-a-service offering does not by itself
-      distribute copies and does not by itself trigger condition (a),
-      though any copies You do distribute must comply with all of the
-      conditions above.
+      distribute copies and does not by itself trigger condition (a).
+      It does trigger the Nova identity display duty: if the service
+      presents the Work, its license, or its documentation to its
+      users, the display must appear there. Any copies You do
+      distribute must comply with all of the conditions above.
+
+      Nova identity display. The animated Nova Inc. logo is part of
+      the licensing identity of this License, as declared by its
+      owner. Whenever You present the Work or Derivative Works, or
+      their license, documentation, or credits, to others, including
+      in a README file, an About or Credits screen, a user interface,
+      a website, or a package page, You must show the logo image
+      published at
+      https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg
+      there, together with the statement "Licensed under the Nova
+      All-purpose Software License (NASL), Version 1.0". Where the
+      presentation has a section naming the license, the logo and the
+      statement must appear immediately under that heading. You may
+      not remove, alter, hide, or replace the logo or the statement.
+      This duty covers every use, copy, modification, distribution,
+      hosting, or shipment of the Work or Derivative Works in which
+      You make such a presentation; it does not require a presentation
+      that would not otherwise exist. The required display grants no
+      trademark rights beyond the display itself and does not claim or
+      imply a trademark registration. The logo file is not part of
+      this License text: do not place the logo image or any markup
+      inside the LICENSE file.
 
       You may add Your own copyright statement to Your modifications
       and may provide additional or different license terms and
@@ -305,6 +332,15 @@ All-purpose Software License, Version 1.0.
       License gives You ownership of the NASL name, and nothing in this
       section claims trademark registration or other trademark rights
       that have not been established.
+
+      Display of the Nova identity. The animated Nova Inc. logo is part
+      of the licensing identity of this License, as declared by its
+      owner. Section 4 makes the display of that logo a condition of
+      presenting the Work, and the "About this document" section at the
+      end of this document makes it a condition of adopting this
+      License text; both grant the limited permission needed for that
+      display. That display is permitted only as those sections state;
+      it is not a trademark license for any other purpose.
 
    8. Disclaimer of Warranty. Unless required by applicable law or
       agreed to in writing, Licensor provides the Work (and each
@@ -452,6 +488,34 @@ All-purpose Software License, Version 1.0.
       for permission. Filling in the copyright placeholders in the
       adopter notice at the top of this document and in the Appendix
       is expected and is not a modification for this purpose.
+
+      Required Nova identity display. The permission above is granted
+      on the condition that every project that adopts this License
+      displays the animated Nova Inc. logo as part of its license
+      notice. The adopting project must show the logo image published
+      at
+      https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg
+      in its README file, immediately under the heading of its license
+      section, together with the statement "Licensed under the Nova
+      All-purpose Software License (NASL), Version 1.0", and wherever
+      else the project presents its license terms. This display is a
+      mandatory condition of adopting and using this License text, not
+      an optional courtesy. The adopter may not remove, alter, hide,
+      or replace the logo or the statement, and may not present the
+      project's license terms without them, for as long as the project
+      is presented as licensed under the NASL. A project that does not
+      make and keep this display has no permission to reproduce or
+      distribute this License text. If the omission is cured within
+      thirty (30) days after the person responsible becomes aware of
+      it, the permission is reinstated as of the date the omission is
+      cured, consistent with the cure terms of Section 11. The same
+      display duty binds everyone who uses, copies, modifies,
+      distributes, hosts, or ships software under this License, as
+      stated in Section 4. The required display grants no trademark
+      rights beyond the display itself and does not claim or imply a
+      trademark registration.
+      The logo file is not part of this License text: do not place the
+      logo image or any markup inside the LICENSE file.
 
       What this permission does not cover. This permission does not
       authorize modifying, rewriting, abridging, or otherwise

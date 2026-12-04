@@ -18,6 +18,10 @@ the permission grants no trademark rights. That permission concerns the
 license document only. It is separate from the permissions NASL gives you
 for the software released under it.
 
+## Must my project show the NOVA INC. logo?
+
+Yes, if your project adopts the NASL, and yes whenever you present NASL software to others. By the owner's decisions (C17 and C18), the license text makes the logo display a mandatory condition twice over. Adopting the license text requires the logo in your README, immediately under your license-section heading, with the statement "Licensed under the Nova All-purpose Software License (NASL), Version 1.0" (`LICENSE`, "About this document" section). And Section 4 condition (e) requires everyone who uses, copies, modifies, distributes, hosts, or ships the software to show the logo and the statement wherever they present the software, its license, its documentation, or its credits: READMEs, About or Credits screens, user interfaces, websites, package pages, and hosted or SaaS presentations. You may not remove, alter, hide, or replace them while the project is presented as licensed under the NASL. If the display is dropped, the permission to reproduce the license text ends and the software license is violated; curing the omission within thirty (30) days after becoming aware of it reinstates the permission, consistent with Section 11. The snippet in `templates/readme-license-snippet.md` has the exact README block, `templates/nova-identity-credits.txt` is the credits form, and `tools/add-nasl-logo.py` inserts and checks both. The logo image is not part of the license text: keep it out of your `LICENSE` file. Showing it does not claim or imply a trademark registration or clearance. A person who only uses the software privately and presents nothing to others has no display duty; the clause reaches presentations, and whether it is enforceable has not had legal review. The software permissions in Sections 2 and 3 are otherwise unchanged and stay permissive.
+
 ## What is NASL?
 
 The Nova All-purpose Software License, Version 1.0: a new, permissive
@@ -57,8 +61,10 @@ No royalties and no fees for exercising the rights the license grants.
 ## What must I do when I redistribute?
 
 Give recipients a copy of the license, mark files you modified, preserve
-notices, and reproduce NOTICE file attributions if a NOTICE file exists.
-See `docs/redistribution-guide.md`.
+notices, reproduce NOTICE file attributions if a NOTICE file exists, and
+make the Nova identity display: show the NOVA INC. logo and the license
+statement wherever you present the software, its license, or its docs
+(Section 4 condition (e)). See `docs/redistribution-guide.md`.
 
 ## What happens if I sue over patents?
 

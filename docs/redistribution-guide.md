@@ -11,11 +11,14 @@ works, in source or object (binary) form, whether standalone, inside a
 larger work, or inside a commercial or proprietary product.
 
 Providing the software as a hosted, managed, or SaaS offering is not by
-itself distribution. If no copies change hands, Section 4's conditions
-are not triggered by the service alone. Copies you do distribute, for
-example a client application shipped to users, must comply.
+itself distribution. If no copies change hands, conditions (a) to (d)
+are not triggered by the service alone, but condition (e) is: a service
+that presents the software, its license, or its documentation to its
+users must make the Nova identity display there. Copies you do
+distribute, for example a client application shipped to users, must
+comply with every condition.
 
-## The four conditions
+## The five conditions
 
 1. **License copy (4a).** Give every recipient a copy of NASL 1.0.
    Shipping the LICENSE file in your distribution is the simplest way.
@@ -32,6 +35,16 @@ example a client application shipped to users, must comply.
    normally appear. Notices that do not pertain to your distribution can
    be left out. You may add your own attribution notices alongside, as
    long as they cannot be read as changing the license.
+5. **Nova identity display (4e).** Show the animated NOVA INC. logo and
+   the statement "Licensed under the Nova All-purpose Software License
+   (NASL), Version 1.0" wherever you present the software, its license,
+   its documentation, or its credits to others: README license sections,
+   About or Credits screens, user interfaces, websites, package pages.
+   You may not remove, alter, hide, or replace them. Use
+   `templates/readme-license-snippet.md` for the README and
+   `templates/nova-identity-credits.txt` for credits;
+   `tools/add-nasl-logo.py` inserts and checks both. A presentation that
+   would not otherwise exist is not required.
 
 ## Modified versions and larger works
 

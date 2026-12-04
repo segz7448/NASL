@@ -51,6 +51,7 @@ replace it.
 | Closed-source applications | Permitted under the license terms. No copyleft. The Section 4 conditions still apply to copies you distribute. |
 | Modification | Permitted under the license terms. |
 | Redistribution | Permitted, subject to the Section 4 conditions. |
+| Nova identity display | Required (C17, C18). Projects that adopt the NASL must show the NOVA INC. logo in their README license section, and anyone who presents the software, its license, docs or credits to others must show it there and may not remove it (Section 4 condition (e)). Purely private use that presents nothing carries no display duty. |
 | SaaS and hosting | Section 2 expressly permits providing the Work or Derivative Works as a hosting, managed or SaaS offering. Its legal effect has not had legal review. |
 | Royalties | Rights are granted free of charge and royalty-free (Section 2). |
 | Patents | Limited grant with termination if You file patent litigation (Section 3). |
@@ -349,4 +350,4 @@ tools/validate.sh        automated consistency checks
 
 **Nova All-purpose Software License (NASL), Version 1.0.** The files in this repository, including its documentation, scripts, templates and examples, are licensed under NASL itself (decision register C16, owner-confirmed 2026-12-04). The [LICENSE](LICENSE) file is the only controlling text. It keeps its own separate copyright notice, and the adopter placeholders in it are intentionally unfilled.
 
-The animated NOVA INC. logo is the visual identity the owner chose for NASL. It is not part of the license text, and showing it does not claim or imply a trademark registration, a trademark clearance, legal review or endorsement. See [branding](docs/branding.md) for the copyable snippet.
+The animated NOVA INC. logo is the visual identity the owner chose for NASL. Showing it is a license condition: the [LICENSE](LICENSE) text requires every project that adopts the NASL to show the logo in its README under its license section ("About this document" section, C17), and requires everyone who presents the software, its license, documentation or credits to others, in a README, About or Credits screen, UI, website or package page, to show it there and forbids removing, altering, hiding, or replacing it (Section 4 condition (e), C18). Purely private use that presents nothing carries no display duty. The logo image itself is not part of the license text, and showing it does not claim or imply a trademark registration, a trademark clearance, legal review or endorsement. See [branding](docs/branding.md) for the required snippet and the insertion tool.

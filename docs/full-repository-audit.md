@@ -158,7 +158,8 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `SECURITY.md` | Reporting policy | Yes | VERIFIED | No | Yes | none | Read in full. | none |
 | `assets/nova-inc-logo.svg` | Animated NOVA INC. logo | Yes | VERIFIED | No | Yes | none | Added by the owner's request. Well-formed XML, no scripts, no external references. Render checked locally. Carries a c2pa metadata block exactly as supplied. | No trademark claim. |
 | `docs/branding.md` | Logo use and adopter snippet | Yes | VERIFIED | No | Yes | none | Created for the logo. Says the logo is not license text and implies no registration, clearance or endorsement. | none |
-| `templates/readme-license-snippet.md` | Adopter README snippet | Yes | VERIFIED | No | Yes | none | Created for the logo. Copyable `## License` snippet. | none |
+| `templates/readme-license-snippet.md` | Adopter README snippet | Yes | VERIFIED | No | Yes | none | Created for the logo. Copyable `## License` snippet. Required by C17. | none |
+| `templates/nova-identity-credits.txt` | Nova identity credits notice | Yes | VERIFIED | No | Yes | none | Added for C18. Text-form logo and statement for About or Credits screens, docs and package pages. | none |
 | `docs/adoption-guide.md` | How to adopt | Yes | CORRECTED | Corrected in this audit | No, changed | none | Worked examples added. | none |
 | `docs/comparison.md` | Lineage from MIT and Apache | Yes | VERIFIED | No | Yes | AF-08 | Read the table and notes. One line says NASL has no published URL yet. | Reword once the website is verified. |
 | `docs/change-report.md` | Final change report | Yes | CORRECTED | Corrected in this audit | No, changed | AF-12 | Created in the compliance pass. | none |
@@ -188,3 +189,4 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `tools/test-validate.sh` | Validator regression tests | Yes | CORRECTED | Corrected in this audit | No, changed | AF-03,AF-04 | Rebuilt with expected-failure matching and positive fixtures. | none |
 | `tools/validate.sh` | Repository validator | Yes | CORRECTED | Corrected in this audit | No, changed | AF-03,AF-04 | New checks added; portable SHA-256. | Consistency only. |
 | `tools/validate_extra.py` | Validator helper | Yes | CORRECTED | Corrected in this audit | No, changed | AF-03 | Broader claim, entity and workflow checks; new subcommands. | none |
+| `tools/add-nasl-logo.py` | Adopter README logo inserter and checker | Yes | VERIFIED | No | Yes | none | Added for C17. Inserts the required logo block under a README license heading, idempotent; `--check` verifies presence. Exercised by `tools/validate.sh`. | none |
