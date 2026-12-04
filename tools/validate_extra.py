@@ -74,12 +74,12 @@ def cmd_sec_lacks(n, needle):
 
 def cmd_sections():
     s = sections()
-    if sorted(s) != list(range(1, 12)):
+    if sorted(s) != list(range(1, 13)):
         fail("LICENSE sections found: %s" % sorted(s))
     titles = ["Definitions.", "Grant of Copyright License.", "Grant of Patent License.",
               "Redistribution.", "Submission of Contributions.", "Ownership.",
               "Trademarks.", "Disclaimer of Warranty.", "Limitation of Liability.",
-              "Accepting Warranty or Additional Liability.", "Termination."]
+              "Accepting Warranty or Additional Liability.", "Termination.", "Governing Law and Venue."]
     for i, t in enumerate(titles, 1):
         if not s[i].startswith(t):
             fail("Section %d title is not %r" % (i, t))
@@ -235,14 +235,27 @@ def cmd_claims():
 
 
 def cmd_no_invented_entity():
-    pat = re.compile(r"Nova\s+((?i:Inc|LLC|L\.L\.C|Ltd|Limited|Corp|Corporation|GmbH|AG|SA|BV|Pty|PLC|LLP)\b|(?:Company|Holdings|Group|Systems|Technologies|Technology|Labs|Software|Foundation|Ventures|Studios|Solutions)\b)")
+    pat = re.compile(r"Nova\s+((?i:LLC|L\.L\.C|Ltd|Limited|Corp|Corporation|GmbH|AG|SA|BV|Pty|PLC|LLP)\b|(?:Company|Holdings|Group|Systems|Technologies|Technology|Labs|Software|Foundation|Ventures|Studios|Solutions)\b)")
     for f in list(md_files()) + ["LICENSE", "NOTICE"]:
         if pat.search(read(f)):
             fail("invented legal entity name in %s" % f)
     lic = flat(read("LICENSE"))
     m = re.search(r"Copyright © 2026 (.*?) All rights reserved", lic)
-    if not m or "ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE" not in m.group(1):
-        fail("LICENSE document notice does not keep the owner placeholder")
+    if not m or m.group(1) != "Nova Inc.":
+        fail("LICENSE document notice does not name exactly Nova Inc.")
+    if "on the owner's own declaration" not in lic or "has not been independently verified" not in lic:
+        fail("LICENSE does not say the owner is declared and not independently verified")
+    if re.search(r"Nova Inc\.?,? (is|are) (the )?(a )?(registered|incorporated|Delaware|Canadian|California)", lic, re.I):
+        fail("LICENSE states invented entity details")
+    for f in md_files():
+        t = flat(read(f))
+        for x in re.finditer(r"Nova Inc\.?,? (is|are) (a |an |the )?(registered|incorporated|Delaware|Canadian|California|located|based|headquartered)", t, re.I):
+            fail("invented entity detail in %s" % f)
+        if re.search(r"Nova Inc\.?[^.]{0,80}(address|registration number|incorporated in)\s*(is|:)\s*\w", t, re.I):
+            fail("invented entity detail in %s" % f)
+    for f in ["docs/ownership-verification.md", "README.md"]:
+        if not re.search(r"not independently verified", flat(read(f)), re.I):
+            fail("%s does not say Nova Inc. is not independently verified" % f)
 
 
 def cmd_no_dual():
@@ -431,7 +444,7 @@ def cmd_changereport():
     t = read("docs/change-report.md")
     if not re.search(r"Starting SHA[^\n]*\b[0-9a-f]{40}\b", t):
         fail("change report lacks the starting SHA")
-    if not re.search(r"(?i)LICENSE (was )?(not changed|unchanged)", t):
+    if not re.search(r"(?i)LICENSE (was |has been )?(not changed|unchanged|changed)", t):
         fail("change report does not state whether LICENSE changed")
     import hashlib
     m = re.search(r"after ([0-9a-f]{16})", t)
@@ -447,8 +460,8 @@ def cmd_order():
     body = read("LICENSE").split("TERMS AND CONDITIONS FOR USE", 1)[1]
     body = body.split("END OF TERMS AND CONDITIONS", 1)[0]
     nums = [int(n) for n in re.findall(r"(?m)^ {3}(\d{1,2})\. ", body)]
-    if nums != list(range(1, 12)):
-        fail("LICENSE sections are not in order 1 to 11: %s" % nums)
+    if nums != list(range(1, 13)):
+        fail("LICENSE sections are not in order 1 to 12: %s" % nums)
 
 
 def cmd_commercial():
