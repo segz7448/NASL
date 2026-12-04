@@ -7,17 +7,17 @@ name: validate
 
 on:
   push:
-    pull_request:
+  pull_request:
 
-    permissions:
-      contents: read
+permissions:
+  contents: read
 
-      jobs:
-        validate:
-            runs-on: ubuntu-latest
-                steps:
-                      - name: Check out repository
-                              uses: actions/checkout@v4
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-                                    - name: Run repository validation
-                                            run: bash tools/validate.sh
+      - name: Run repository validation
+        run: bash tools/validate.sh
