@@ -25,6 +25,8 @@ as "NASL, Version 1.0". It is created for **Nova**.
 - [Important distinction: the NASL text versus your software](#important-distinction-the-nasl-text-versus-your-software)
 - [Copyright in the NASL text](#copyright-in-the-nasl-text)
 - [Quick adoption guide](#quick-adoption-guide)
+- [Examples](#examples)
+- [Reporting a defect](#reporting-a-defect)
 - [Patent provisions, termination, warranty, liability](#patent-provisions-termination-warranty-liability)
 - [Ownership and contributions](#ownership-and-contributions)
 - [Contributing and governance](#contributing-and-governance)
@@ -48,7 +50,7 @@ as "NASL, Version 1.0". It is created for **Nova**.
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
 | Ownership verification | **Not done.** Nova is the intended copyright owner of the NASL text. Nova's exact registered legal name and the ownership basis are unconfirmed ([ownership verification](docs/ownership-verification.md)). |
 | Qualified legal review | **Not done.** |
-| Trademark review | **Not done.** No clearance search has been run ([trademark review](docs/trademark-review.md)). |
+| Trademark review | **Not done.** Only a preliminary search has been run, and it found conflicts for "NASL" ([trademark review](docs/trademark-review.md)). Professional clearance is required. |
 | Official publication | **Not done.** No tag or release yet. |
 | OSI approval / SPDX identifier | **None.** NASL is not OSI-approved and has no SPDX identifier. Neither has been requested. |
 
@@ -169,6 +171,46 @@ What must be confirmed before official publication is listed in
 
 Full walkthrough: [adoption guide](docs/adoption-guide.md).
 
+## Examples
+
+**Apply NASL to source files.** Keep the full `LICENSE` in the project
+root and, if you want per-file marking, add the header from
+[templates/](templates/README.md) in your comment style, with your own
+year and copyright holder:
+
+```
+Copyright (c) 2026 Example Corp.
+
+Licensed under the Nova All-purpose Software License (NASL),
+Version 1.0 (the "License"); you may not use this file except in
+compliance with the License. You may obtain a copy of the License
+in the LICENSE file distributed with this project.
+```
+
+**Distribute a binary.** Section 4 applies to copies in Source or
+Object form. Ship the License text with the binary (an about screen, a
+`licenses` folder or the installer) and carry any applicable `NOTICE`
+text where notices normally appear. See the
+[redistribution guide](docs/redistribution-guide.md).
+
+**Closed-source application.** You may build a proprietary application on
+NASL software and keep your own code closed. The NASL-licensed portions
+stay under NASL, and you meet the Section 4 notice conditions for copies
+you distribute.
+
+**Third-party dependency.** A dependency keeps its own license. NASL
+grants no rights in it and does not decide compatibility. Check each
+dependency's terms separately.
+
+## Reporting a defect
+
+If you think the license text, a guide or a template is wrong, open an
+issue using the license-text or documentation template in this
+repository. Describe the section, the problem and the effect. A defect
+report does not change the license. Changes to the legal terms need
+explicit owner authorization. Security issues go through
+[SECURITY.md](SECURITY.md).
+
 ## Patent provisions, termination, warranty, liability
 
 - **Patent license** (Section 3): each Contributor licenses only patent
@@ -222,6 +264,9 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Trademark review](docs/trademark-review.md) | Naming and clearance needs |
 | [Open issues](docs/open-issues.md) | Unresolved matters |
 | [Release readiness](docs/release-readiness.md) | What is needed for an official release |
+| [Full repository audit](docs/full-repository-audit.md) | File-by-file inventory and audit evidence |
+| [License analysis](docs/license-analysis.md) | Worked explanations and options for open drafting questions |
+| [Decision register](docs/decision-register.md) | Open decisions for the owner and counsel |
 | [Validation](docs/validation.md) | What the automated checks do and do not prove |
 | [Header templates](templates/README.md) | Source file headers |
 | [Reference materials](references/SOURCES.md) | Unchanged MIT and Apache 2.0 texts, with checksums |

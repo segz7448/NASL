@@ -73,6 +73,14 @@ publication.
   regression checks and failure-mode tests; (8) workflow updated to a
   Node 24 compatible, SHA-pinned checkout.
 
+- Full repository audit (still draft, not released): added
+  `docs/full-repository-audit.md`, `docs/license-analysis.md`, and
+  `docs/decision-register.md`; reconciled `docs/legal-review-findings.md`;
+  expanded the ownership checklist, trademark record, and release gates;
+  added README examples and a defect-reporting section; extended the
+  validators with fixture-based regression tests. The `LICENSE` text was
+  not changed.
+
 Pending before any release: confirmation of the copyright owner and
 ownership basis, trademark review, owner review, then qualified legal
 review (see `docs/release-readiness.md` and
