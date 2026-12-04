@@ -483,6 +483,65 @@ def cmd_trademark_wording():
             fail("%s implies a trademark registration" % f)
 
 
+RAW_LOGO = "https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg"
+LOGO_IMG = '<img src="%s" alt="NOVA INC." width="168" height="36">' % RAW_LOGO
+
+
+def cmd_branding():
+    import xml.dom.minidom
+    p = "assets/nova-inc-logo.svg"
+    raw = read(p)
+    try:
+        doc = xml.dom.minidom.parseString(raw.encode("utf-8"))
+    except Exception as e:
+        fail("%s is not well-formed XML: %s" % (p, e))
+    root = doc.documentElement
+    if root.tagName != "svg" or root.getAttribute("aria-label") != "NOVA INC.":
+        fail("%s must be an svg labelled NOVA INC." % p)
+    if re.search(r"(?i)<script|\son[a-z]+\s*=|<foreignObject|javascript:|@import|url\(\s*['\"]?https?:", raw):
+        fail("%s contains script, event handlers or external references" % p)
+    for h in re.findall(r"""(?:xlink:)?href\s*=\s*["']([^"']*)["']""", raw):
+        if not h.startswith("#"):
+            fail("%s has an external reference: %s" % (p, h))
+    if "@keyframes" not in raw or "animation" not in raw:
+        fail("%s is not animated" % p)
+    # README placement
+    lines = read("README.md").splitlines()
+    if lines[0] != "# Nova All-purpose Software License (NASL), Version 1.0":
+        fail("README title changed")
+    rest = [l for l in lines[1:] if l.strip()]
+    if not rest or rest[0].strip() != LOGO_IMG:
+        fail("README logo must come immediately under the main title, before the introduction")
+    i = [k for k, l in enumerate(lines) if l == "## License"]
+    if len(i) != 1:
+        fail("README needs exactly one '## License' heading")
+    after = [l for l in lines[i[0] + 1:] if l.strip()]
+    if not after or after[0].strip() != LOGO_IMG:
+        fail("README logo must come immediately under the '## License' heading")
+    if "(#license)" not in read("README.md"):
+        fail("README contents must link the License section")
+    # snippet and docs
+    sn = read("templates/readme-license-snippet.md")
+    if "## License" not in sn or LOGO_IMG not in sn or "Nova All-purpose Software License (NASL), Version 1.0" not in sn:
+        fail("templates/readme-license-snippet.md must carry the License heading, the logo and the license name")
+    for f in ("README.md", "docs/adoption-guide.md"):
+        if "readme-license-snippet.md" not in read(f):
+            fail("%s must point to the branding snippet" % f)
+    for f in ("docs/branding.md", "templates/readme-license-snippet.md"):
+        t = flat(read(f))
+        if not re.search(r"not (claim|imply)[^.]*trademark registration|does not claim or imply a trademark registration", t):
+            fail("%s must say the logo implies no trademark registration" % f)
+        if "not part of the license text" not in t:
+            fail("%s must say the logo is not part of the license text" % f)
+    # Never in license texts
+    for f in ["LICENSE", "NOTICE"] + sorted(os.path.join("references", x) for x in os.listdir("references")):
+        t = read(f)
+        if re.search(r"(?i)<svg|<img|raw\.githubusercontent|nova-inc-logo", t):
+            fail("%s must not contain the logo or image markup" % f)
+    if LOGO_IMG not in read("docs/branding.md").replace("`%s`" % RAW_LOGO, LOGO_IMG):
+        fail("docs/branding.md must carry the raw logo URL")
+
+
 def cmd_register():
     t = read("docs/decision-register.md")
     for i in ["A5", "A8", "C1", "C2", "C7", "C9", "C10", "C11", "C12", "C13", "C16"]:
