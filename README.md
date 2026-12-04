@@ -1,175 +1,244 @@
-# Nova All-purpose Software License (NASL) 1.0
+# Nova All-purpose Software License (NASL), Version 1.0
 
-NASL is a new, independently named permissive software license. Its full
-name is the **Nova All-purpose Software License**, abbreviated **NASL**.
-Version 1.0 is the first version. The license identifies itself as
-"NASL, Version 1.0".
+[![validate](https://github.com/segz7448/NASL/actions/workflows/validate.yml/badge.svg)](https://github.com/segz7448/NASL/actions/workflows/validate.yml)
+
+The **Nova All-purpose Software License (NASL)**, Version 1.0, is an
+independent permissive software license. The license identifies itself
+as "NASL, Version 1.0". It is created for **Nova**.
+
+> **Status: draft, ready for qualified legal review. Not released.**
+> The badge above shows only the result of the repository's automated
+> consistency checks. It is not legal approval. See
+> [Project status](#project-status).
+
+- Company: **Nova**, https://novamail.store
+- Official NASL website: https://license.novamail.store
+- Repository: https://github.com/segz7448/NASL
+
+## Contents
+
+- [Project links](#project-links)
+- [Project status](#project-status)
+- [What NASL is](#what-nasl-is)
+- [What NASL permits](#what-nasl-permits)
+- [What NASL requires](#what-nasl-requires)
+- [Important distinction: the NASL text versus your software](#important-distinction-the-nasl-text-versus-your-software)
+- [Copyright in the NASL text](#copyright-in-the-nasl-text)
+- [Quick adoption guide](#quick-adoption-guide)
+- [Patent provisions, termination, warranty, liability](#patent-provisions-termination-warranty-liability)
+- [Ownership and contributions](#ownership-and-contributions)
+- [Contributing and governance](#contributing-and-governance)
+- [Documentation index](#documentation-index)
+- [Repository layout](#repository-layout)
 
 ## Project links
 
-- Company: **Nova**
-- Company website: https://novamail.store
-- Official NASL website: https://license.novamail.store (not yet live)
-
-## Why NASL was created
-
-NASL was drafted from the actual published texts of two proven licenses:
-
-- the **MIT License**, for its straightforward permission grant and its
-  simplicity, and
-- the **Apache License, Version 2.0**, for its detailed patent grant,
-  patent retaliation rule, attribution, and redistribution concepts.
-
-MIT and Apache 2.0 are drafting references only. NASL is the actual
-license. It is not MIT, it is not Apache, it is not a dual license, and
-it does not ask anyone to choose between the two. There is one
-controlling document, one name, one version, and one set of terms. The
-reference texts are kept unchanged in `references/` for study and
-comparison.
-
-## What NASL permits
-
-Subject to its conditions, NASL permits, royalty-free and without any
-additional permission:
-
-- personal and commercial use,
-- proprietary software, commercial products, and paid applications,
-- enterprise deployment and commercial integrations,
-- copying and redistribution, commercial or not,
-- modification and derivative works, distributed under your own terms
-  for your own changes,
-- use in and incorporation into larger software products,
-- hosting services, managed services, and SaaS platforms, and
-- sublicensing and distribution as part of larger works.
-
-No royalties are owed to Nova or the NASL authors for exercising the
-rights the license grants.
-
-## What NASL requires
-
-- Give recipients a copy of the license (Section 4a).
-- Mark modified files with a prominent notice that you changed them
-  (Section 4b).
-- Keep copyright, patent, trademark, and attribution notices in the
-  source (Section 4c).
-- If the project ships a `NOTICE` file, carry its attribution notices
-  into your distributions (Section 4d).
-- Contributions you submit to a NASL project are licensed under NASL
-  unless you say otherwise; you keep your copyright (Section 5).
-- Do not use the licensor's or contributors' trademarks, including the
-  names "Nova", "Nova All-purpose Software License", and "NASL" as a
-  product brand (Section 7).
-
-## Patent protection
-
-Each contributor grants a royalty-free patent license covering the
-patent claims they own or control that are necessarily infringed by
-their contribution, alone or combined with the work (Section 3). If you
-file a patent claim, cross-claim, or counterclaim claiming the work
-itself infringes your patent, your patent licenses for that work end on
-the filing date. That termination affects
-patent licenses only; your copyright license is unaffected (Section 3).
-
-## Termination and cure
-
-Break a condition of the license and your rights end automatically on
-the date of the violation. Fix the violation within 30 days of becoming
-aware of it and your rights are reinstated as of the date you fix it;
-until then they stay terminated. Recipients who got the work from you
-keep their rights as long as they stay in compliance (Section 11).
-Patent retaliation under Section 3 is separate and has no cure period.
-
-## Ownership
-
-NASL grants permissions; it transfers no ownership. Adopters keep
-ownership of their own software and their own modifications.
-Contributors keep ownership of their contributions. Submitting a change
-is a license, not an assignment, and applying NASL to software gives
-the NASL authors, the licensor, and contributors no ownership of it
-(Sections 5 and 6).
-
-## Copyright in the NASL text
-
-The official NASL license text is protected by copyright. **Nova** is
-the intended copyright owner of the NASL license document. The
-copyright notice in `LICENSE` must use Nova's exact registered legal
-name; that name is not yet confirmed (`[NOVA'S EXACT REGISTERED LEGAL
-NAME - TO BE CONFIRMED]`), so the notice keeps the clearly marked
-placeholder `[OWNER OF THE NASL LICENSE TEXT - TO BE CONFIRMED BEFORE
-OFFICIAL RELEASE]` until it is. The LICENSE grants everyone permission
-to reproduce and distribute the official, complete, unmodified NASL 1.0
-text verbatim to adopt the license. Altered versions must not be
-presented as the official NASL, and the reproduction permission grants
-no trademark rights. This document copyright is separate from the broad
-software permissions NASL grants to recipients of software licensed
-under it: adopters keep copyright in their own software. See the final
-section of `LICENSE`.
-
-## Warranty and liability
-
-The work is provided "AS IS", without warranties of any kind, to the
-fullest extent permitted by law (Section 8). Contributors are not liable
-for damages arising from the license or the use of the work, to the
-fullest extent permitted by law (Section 9). You may offer paid support
-or warranties on your own behalf; that binds you, not other contributors
-(Section 10).
-
-## How to adopt NASL
-
-1. Copy the complete `LICENSE` file into the root of your project.
-2. Replace the placeholders in the copyright line with your own
-   information:
-
-   ```
-   Copyright (c) [YEAR] [COPYRIGHT HOLDER]
-   ```
-
-   This line identifies the copyright holder of your project, not the
-   owner of the NASL text.
-3. Optionally add a short header to each source file. Ready-made headers
-   for four comment styles are in `templates/`. A source header is a
-   convenience only: it does not replace the full `LICENSE` file, which
-   must stay in your project.
-4. When you redistribute, follow the notice conditions in Section 4.
-
-The full adoption walkthrough is in `docs/adoption-guide.md`.
+| Item | Link | Status |
+| --- | --- | --- |
+| Company website (Nova) | https://novamail.store | Responded successfully when last checked |
+| Official NASL website | https://license.novamail.store | Official website for NASL |
+| GitHub repository | https://github.com/segz7448/NASL | Live |
+| License text | [LICENSE](LICENSE) | Draft 1.0 |
 
 ## Project status
 
-- NASL 1.0 is a **draft** awaiting owner review and legal review. It
-  has not been tagged, published, or officially released. The release
-  lifecycle is documented in `docs/versioning.md`.
-- NASL is **not** OSI-approved and makes no claim of OSI approval.
-- NASL has **no SPDX identifier** and makes no claim of one.
-- NASL has **not** received qualified legal review. The review checklist
-  for a lawyer is in `docs/legal-review-checklist.md`.
-- NASL is a separate project from the Nova Source Available License
-  (NSAL). Nothing here changes NSAL in any way.
+| Area | State |
+| --- | --- |
+| Drafting | Complete for the current draft. Open drafting questions are recorded in [Open issues](docs/open-issues.md). |
+| Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
+| Ownership verification | **Not done.** Nova is the intended copyright owner of the NASL text. Nova's exact registered legal name and the ownership basis are unconfirmed ([ownership verification](docs/ownership-verification.md)). |
+| Qualified legal review | **Not done.** |
+| Trademark review | **Not done.** No clearance search has been run ([trademark review](docs/trademark-review.md)). |
+| Official publication | **Not done.** No tag or release yet. |
+| OSI approval / SPDX identifier | **None.** NASL is not OSI-approved and has no SPDX identifier. Neither has been requested. |
+
+Passing the automated checks or CI is not legal approval. Release
+requirements are in the [release readiness checklist](docs/release-readiness.md).
+
+## What NASL is
+
+NASL is one license: one name, one version, one set of terms. It is not
+the MIT License, not the Apache License 2.0, not a dual license, and not
+an addendum to another license. It was drafted with reference to the
+published MIT and Apache 2.0 texts, which are kept unchanged in
+[references/](references/SOURCES.md) for study and are not license
+options. NASL is separate from the Nova Source Available License
+(NSAL), which this project does not touch.
+
+## What NASL permits
+
+Subject to its conditions, and to each licensor's actual ownership or
+authority, the license grants royalty-free permission to use, copy,
+modify, merge, publish, distribute, sublicense, and sell the Work and
+Derivative Works (Section 2). In plain terms:
+
+| Activity | Permitted? | Where |
+| --- | --- | --- |
+| Personal, commercial, and enterprise use | Yes | Section 2 |
+| Modification and derivative works | Yes | Sections 2, 4 |
+| Redistribution, source or binary | Yes, with Section 4 conditions | Section 4 |
+| Use in proprietary or closed-source products | Yes. No copyleft, no duty to publish changes or source. | Section 4 |
+| Hosting, managed services, SaaS | Yes. Hosting alone is not distribution under Section 4. | Sections 2, 4 |
+| Integration into larger software | Yes | Section 2 |
+| Charging for software or services | Yes. No royalty or recurring license fee is owed under NASL. | Section 2 |
+
+What the license does not do: it grants no trademark rights (Section 7),
+no rights in third-party materials (Section 2), and no rights a licensor
+does not own or is not authorized to license. NASL makes no claim about
+compatibility with any other license; compatibility must be assessed for
+each combination.
+
+## What NASL requires
+
+Only what the text says. If you distribute copies (Section 4):
+
+1. give recipients a copy of the License (4a);
+2. mark modified files with a prominent change notice (4b);
+3. keep copyright, patent, trademark, and attribution notices in the
+   Source form of Derivative Works, except notices that do not pertain
+   to them (4c);
+4. carry the attribution notices from a `NOTICE` file, if the Work has
+   one, as Section 4(d) describes.
+
+Also:
+
+- Do not use the names or marks of the Licensor, Contributors, or NASL
+  authors, including "Nova", "Nova All-purpose Software License", and
+  "NASL" as a product brand, beyond the narrow exceptions in Section 7.
+- Third-party materials keep their own licenses (Section 2).
+- If you violate a condition, your rights end automatically and are
+  reinstated only if you cure within 30 days of becoming aware
+  (Section 11).
+- If you file patent litigation over the Work, your patent licenses for
+  that Work end on the filing date (Section 3).
+- The Work is provided "AS IS" and liability is limited, to the extent
+  the law allows (Sections 8 and 9).
+
+## Important distinction: the NASL text versus your software
+
+Two different copyright subjects:
+
+| | NASL license document | Software you release under NASL |
+| --- | --- | --- |
+| Copyright | Protected by copyright. Nova is the intended owner (not yet verified). | Owned by you, or whoever actually owns it. |
+| What others may do | Reproduce and distribute the complete, unchanged official text to adopt NASL. No modification as official NASL. | Whatever NASL grants: use, modify, distribute, sublicense, sell, subject to Section 4. |
+| Trademark rights | None granted by the reproduction permission | None granted by NASL (Section 7) |
+
+Permission to copy the license document is not what makes your software
+modifiable, and the software permissions do not let anyone alter the
+official NASL text.
+
+## Copyright in the NASL text
+
+- The official NASL license text is protected by copyright. **Nova** is
+  the intended copyright owner.
+- The copyright notice must use Nova's **exact registered legal name**.
+  That name is not confirmed. `LICENSE` keeps the marked placeholder
+  `[ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]`
+  until legal entity and ownership basis are confirmed. No company name
+  has been assumed.
+- You may reproduce and distribute the complete, unchanged official
+  NASL 1.0 text to adopt the license.
+- Altered versions cannot be represented as the official NASL.
+- No trademark rights come with the reproduction permission.
+- This document copyright is separate from the permissions NASL grants
+  to recipients of software.
+
+What must be confirmed before official publication is listed in
+[ownership verification](docs/ownership-verification.md).
+
+## Quick adoption guide
+
+1. **Get the text.** From the official website
+   (https://license.novamail.store) or from [LICENSE](LICENSE) in this
+   repository. Do not treat the current draft as final until a release
+   is announced.
+2. **Include it unchanged.** Put the complete `LICENSE` text in your
+   project root. Do not edit operative provisions.
+3. **Fill in your own copyright line.** Replace `[YEAR]` and
+   `[COPYRIGHT HOLDER]` at the top with your own information. That line
+   names the holder of your software, not the owner of the NASL text.
+4. **Reference NASL in your docs**, for example: "Licensed under the
+   Nova All-purpose Software License (NASL), Version 1.0. See LICENSE."
+   Optional per-file headers are in [templates/](templates/README.md).
+5. **Third-party dependencies** keep their own licenses. Check each one
+   separately; NASL does not decide compatibility.
+6. **Mark your modifications** to others' NASL files with change notices
+   in those files (Section 4b). Do not do this by editing the license
+   document.
+
+Full walkthrough: [adoption guide](docs/adoption-guide.md).
+
+## Patent provisions, termination, warranty, liability
+
+- **Patent license** (Section 3): each Contributor licenses only patent
+  claims it owns or can license that its Contribution necessarily
+  infringes, alone or combined with the Work. Filing a patent
+  infringement claim, cross-claim, or counterclaim over the Work ends
+  your patent licenses for that Work on the filing date. Defending a
+  claim does not. Copyright license unaffected. See the
+  [patent policy](docs/patent-policy.md).
+- **Termination** (Section 11): automatic on violation, with a 30-day
+  cure and reinstatement from the cure date. Recipients who comply keep
+  their rights.
+- **Warranty and liability** (Sections 8, 9): "AS IS", limited to the
+  extent the law allows. Section 9 is flagged for legal review.
+
+## Ownership and contributions
+
+NASL grants permissions and transfers no ownership. The Licensor is the
+copyright owner or someone it authorized; an authorized Licensor does
+not become the owner by licensing. Each copyright owner keeps the rights
+it owns. A contribution is licensed, not assigned, and a submitter
+grants only rights it owns or is authorized to license (Sections 1, 2, 5,
+6).
+
+## Contributing and governance
+
+Propose improvements through issues and pull requests ([CONTRIBUTING.md](CONTRIBUTING.md)).
+**A pull request alone cannot change the official license.** Changes to
+the legal terms need explicit authorization from the project owner and a
+version change under the [versioning policy](docs/versioning.md); see
+[project governance](docs/project-governance.md). Security issues:
+[SECURITY.md](SECURITY.md). Conduct: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Documentation index
+
+| Document | Purpose |
+| --- | --- |
+| [LICENSE](LICENSE) | The controlling license text |
+| [NOTICE](NOTICE) | Attribution for the drafting foundations |
+| [CHANGELOG](CHANGELOG.md) | Version history |
+| [Adoption guide](docs/adoption-guide.md) | How to apply NASL |
+| [FAQ](docs/faq.md) | Common questions |
+| [License comparison](docs/comparison.md) | Drafting lineage from MIT and Apache 2.0 |
+| [Patent policy](docs/patent-policy.md) | Plain-language Section 3 |
+| [Redistribution guide](docs/redistribution-guide.md) | Plain-language Section 4 |
+| [Versioning policy](docs/versioning.md) | Versions and release lifecycle |
+| [Project governance](docs/project-governance.md) | Who approves changes |
+| [Ownership verification](docs/ownership-verification.md) | What must be confirmed about copyright ownership |
+| [Legal review checklist](docs/legal-review-checklist.md) | Questions for counsel |
+| [Legal review findings](docs/legal-review-findings.md) | Clause-by-clause drafting review |
+| [Trademark review](docs/trademark-review.md) | Naming and clearance needs |
+| [Open issues](docs/open-issues.md) | Unresolved matters |
+| [Release readiness](docs/release-readiness.md) | What is needed for an official release |
+| [Validation](docs/validation.md) | What the automated checks do and do not prove |
+| [Header templates](templates/README.md) | Source file headers |
+| [Reference materials](references/SOURCES.md) | Unchanged MIT and Apache 2.0 texts, with checksums |
 
 ## Repository layout
 
 ```
-LICENSE                     the complete NASL 1.0 text (controlling document)
-README.md                   this file
-NOTICE                      attribution for the drafting foundations
-CHANGELOG.md                version history
-CONTRIBUTING.md             how to propose changes
-SECURITY.md                 how to report security issues
-CODE_OF_CONDUCT.md          expected behavior in the project
-references/                 the actual MIT and Apache 2.0 texts, unchanged,
-                            with sources and SHA-256 checksums in SOURCES.md
-templates/                  source file header templates
-docs/                       adoption guide, comparison, patent policy,
-                            redistribution guide, FAQ, versioning,
-                            governance, legal review checklist,
-                            open issues, validation
-.github/                    CODEOWNERS, pull request and issue templates,
-                            and the validation workflow
+LICENSE                  the complete NASL 1.0 text (controlling document)
+README.md                this file
+NOTICE                   attribution for the drafting foundations
+CHANGELOG.md             version history
+CONTRIBUTING.md          how to propose changes
+SECURITY.md              how to report security issues
+CODE_OF_CONDUCT.md       expected behavior
+references/              MIT and Apache 2.0 texts, unchanged, with checksums
+templates/               source file header templates
+docs/                    guides, policies, legal review and release documents
+tools/validate.sh        automated consistency checks
+.github/                 CODEOWNERS, issue and PR templates, validate workflow
 ```
-
-## Proposing changes and reporting issues
-
-See `CONTRIBUTING.md` for how to propose changes and `SECURITY.md` for
-security reports. Changes to the legally operative text of the LICENSE
-require explicit project owner approval; see
-`docs/project-governance.md`.

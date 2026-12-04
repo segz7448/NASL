@@ -53,5 +53,27 @@ publication.
   instituted by filing, and the filing date is the termination date.
   Validator gained checks for all three.
 
-Pending before any release: owner review, then qualified legal review
-(see `docs/legal-review-checklist.md`).
+- Master correction and completion pass (still draft, not released):
+  (1) Licensor versus copyright owner: added the defined term "Copyright
+  Owner"; the Licensor is the owner or its authorized grantor and gains
+  no ownership by acting as Licensor; Sections 2, 5, and 6 rewritten to
+  keep ownership, authority to license, contributions, and retained
+  rights distinct, with no automatic assignment; (2) Section 2 grant
+  limited to rights the Contributor owns or may license, "irrevocable"
+  now excepts Section 11, and a third-party materials paragraph was
+  added; (3) the final copyright notice now reads "Copyright (c) 2026
+  [ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]. All
+  rights reserved." with the protection, verbatim reproduction, and
+  no-alteration statements, owner still a placeholder; (4) README
+  redesigned as a project landing page; (5) added
+  `docs/ownership-verification.md`, `docs/legal-review-findings.md`,
+  `docs/trademark-review.md`, and `docs/release-readiness.md`; (6)
+  harmonized ownership and status language across the docs, removed
+  settled questions, kept unresolved ones; (7) validator expanded with
+  regression checks and failure-mode tests; (8) workflow updated to a
+  Node 24 compatible, SHA-pinned checkout.
+
+Pending before any release: confirmation of the copyright owner and
+ownership basis, trademark review, owner review, then qualified legal
+review (see `docs/release-readiness.md` and
+`docs/legal-review-checklist.md`).

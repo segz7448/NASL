@@ -24,8 +24,18 @@ All-purpose Software License, Version 1.0.
       "License" shall mean the terms and conditions for use,
       reproduction, and distribution as defined by this document.
 
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
+      "Copyright Owner" shall mean the individual or Legal Entity that
+      actually owns the copyright in the Work, or in the relevant part
+      of the Work or of a Contribution.
+
+      "Licensor" shall mean the Copyright Owner, or an individual or
+      Legal Entity that the Copyright Owner has authorized to grant the
+      License on the Copyright Owner's behalf, that is granting the
+      License. Being the Licensor does not by itself make a person the
+      Copyright Owner. A Licensor that is not the Copyright Owner acts
+      only within, and grants only, the authority the Copyright Owner
+      has given it, and acquires no ownership of the Work by acting as
+      Licensor.
 
       "Legal Entity" shall mean the union of the acting entity and all
       other entities that control, are controlled by, or are under
@@ -64,9 +74,9 @@ All-purpose Software License, Version 1.0.
       "Contribution" shall mean any work of authorship, including the
       original version of the Work and any modifications or additions
       to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright
-      owner or by an individual or Legal Entity authorized to submit on
-      behalf of the copyright owner. For the purposes of this
+      submitted to Licensor for inclusion in the Work by the Copyright
+      Owner or by an individual or Legal Entity authorized to submit on
+      behalf of the Copyright Owner. For the purposes of this
       definition, "submitted" means any form of electronic, verbal, or
       written communication sent to the Licensor or its representatives,
       including but not limited to communication on electronic mailing
@@ -74,20 +84,26 @@ All-purpose Software License, Version 1.0.
       that are managed by, or on behalf of, the Licensor for the
       purpose of discussing and improving the Work, but excluding
       communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a
+      designated in writing by the Copyright Owner as "Not a
       Contribution."
 
       "Contributor" shall mean Licensor and any individual or Legal
       Entity on behalf of whom a Contribution has been received by
-      Licensor and subsequently incorporated within the Work.
+      Licensor and subsequently incorporated within the Work. Being a
+      Contributor does not by itself make a person the Copyright Owner
+      of the Contribution; a Contributor's grants under this License
+      extend only to rights that Contributor owns or is legally
+      authorized to license.
 
    2. Grant of Copyright License. Subject to the terms and conditions
-      of this License, each Contributor hereby grants to You a
-      perpetual, worldwide, non-exclusive, no-charge, royalty-free,
-      irrevocable copyright license to use, copy, reproduce, modify,
-      merge, prepare Derivative Works of, publicly display, publicly
-      perform, publish, sublicense, sell, and distribute the Work and
-      such Derivative Works in Source or Object form.
+      of this License, each Contributor hereby grants to You, under the
+      copyright rights that Contributor owns or is legally authorized
+      to license, a perpetual, worldwide, non-exclusive, no-charge,
+      royalty-free, irrevocable (except as stated in Section 11)
+      copyright license to use, copy, reproduce, modify, merge, prepare
+      Derivative Works of, publicly display, publicly perform, publish,
+      sublicense, sell, and distribute the Work and such Derivative
+      Works in Source or Object form.
 
       This License permits both commercial and non-commercial use.
       Without limiting the foregoing, You may use the Work and
@@ -105,10 +121,23 @@ All-purpose Software License, Version 1.0.
       restrictions, no commercial approval requirements, and no
       mandatory payment conditions.
 
-      Each Contributor grants only the rights in their own Work and
-      Contributions. This License does not purport to grant You rights
-      that belong to third parties and are not owned or controlled by a
-      Contributor.
+      Each Contributor grants only the rights it owns or is legally
+      authorized to license. A Licensor that is not the Copyright Owner
+      grants this License only as the Copyright Owner's authorized
+      representative and only to the extent of that authority; where
+      such authority exists, the grant is effective as the grant of the
+      Copyright Owner, and the Licensor does not thereby become the
+      owner of, or grant rights in, anything it does not own or is not
+      authorized to license. This License does not purport to grant You
+      rights that belong to third parties and are not owned or
+      controlled by a Contributor or authorized to be licensed by it.
+
+      Third-party materials. This License applies only to the Work and
+      to the rights described above. Software, content, or other
+      materials of third parties that are distributed with, depended on
+      by, or incorporated into the Work remain subject to their own
+      licenses and terms, which continue to apply to You, and nothing in
+      this License grants rights in them.
 
    3. Grant of Patent License. Subject to the terms and conditions of
       this License, each Contributor hereby grants to You a perpetual,
@@ -203,33 +232,49 @@ All-purpose Software License, Version 1.0.
       otherwise, any Contribution intentionally submitted for inclusion
       in the Work by You to the Licensor shall be under the terms and
       conditions of this License, without any additional terms or
-      conditions. You retain copyright ownership of Your Contributions;
-      submitting a Contribution is a license, not an assignment, and it
-      does not transfer ownership of the Contribution to the Licensor
-      or to anyone else. You may exclude material from this rule by
-      conspicuously marking it as "Not a Contribution" at the time of
-      submission. Notwithstanding the above, nothing herein shall
-      supersede or modify the terms of any separate license agreement
-      you may have executed with Licensor regarding such Contributions.
+      conditions. A Contribution may be submitted by its Copyright
+      Owner or by someone authorized to submit it on the Copyright
+      Owner's behalf, such as an employee, contractor, or
+      representative. In every case, the license that applies to a
+      Contribution under this License is a grant only of the rights
+      that the submitter owns or is legally authorized to license; this
+      License does not state or assume that every submitter owns the
+      copyright in what it submits. Where the submitter is not the
+      Copyright Owner of a Contribution, the Copyright Owner keeps
+      ownership of it and the submitter grants only the rights it is
+      authorized to grant. Submitting a Contribution is a license, not
+      an assignment: it does not transfer ownership of the Contribution
+      to the Licensor or to anyone else, and no assignment of copyright
+      arises unless a separate written agreement signed by the
+      Copyright Owner expressly says so. You may exclude material from
+      this rule by conspicuously marking it as "Not a Contribution" at
+      the time of submission. Notwithstanding the above, nothing herein
+      shall supersede or modify the terms of any separate license
+      agreement you may have executed with Licensor regarding such
+      Contributions.
 
    6. Ownership. This License grants permissions; it does not transfer
-      copyright ownership. Each copyright owner retains whatever rights
-      they actually own: the Licensor retains ownership of the original
-      Work, each Contributor retains ownership of their Contributions,
-      and You retain ownership of software and modifications that You
+      copyright ownership. Each Copyright Owner retains whatever rights
+      it actually owns: the Copyright Owner of the original Work retains
+      ownership of the rights it owns in the Work, the Copyright Owner
+      of each Contribution retains ownership of that Contribution, and
+      You retain ownership of software and modifications that You
       independently author, subject to the rights of others in any
-      material You incorporate. Modifying a Work does not by itself give
-      You ownership of the original Work, and no one can grant or
-      receive under this License rights they do not own. Applying this
-      License to software does not transfer ownership of that software
-      to the authors of this License, the Licensor, or any Contributor,
-      and does not give any of them any ownership of or rights in that
-      software that they did not already own. Recipients receive only
-      the permissions that the applicable copyright owner grants under
-      this License. Contributing or submitting code does not by itself
-      transfer copyright ownership; any license a Contributor grants
-      in a Contribution is the license stated in Section 5 and this
-      License, not an assignment.
+      material You incorporate. A Licensor that is not the Copyright
+      Owner does not acquire ownership of the Work merely by acting as
+      Licensor or by granting this License. Modifying a Work does not by
+      itself give You ownership of the original Work, and no one can
+      grant or receive under this License rights they do not own or are
+      not authorized to license. Applying this License to software does
+      not transfer ownership of that software to the authors of this
+      License, the Licensor, or any Contributor, and does not give any
+      of them any ownership of or rights in that software that they did
+      not already own. Recipients receive only the permissions that the
+      applicable Copyright Owner, or its authorized Licensor, grants
+      under this License. Contributing or submitting code does not by
+      itself transfer copyright ownership; any license a Contributor
+      grants in a Contribution is the license stated in Section 5 and
+      this License, not an assignment.
 
    7. Trademarks. This License does not grant permission to use the
       trade names, trademarks, service marks, logos, or product names
@@ -299,7 +344,7 @@ All-purpose Software License, Version 1.0.
        period in which the terminated rights remain active. If You do
        not cure the violation within that window, Your rights remain
        terminated, and further exercise of rights in the Work requires
-       a new grant from the relevant copyright owners.
+       a new grant from the relevant Copyright Owners.
 
        Termination of Your rights under this section does not terminate
        the rights of any recipient who received the Work or Derivative
@@ -345,13 +390,25 @@ All-purpose Software License, Version 1.0.
 
    ABOUT THIS DOCUMENT: COPYRIGHT IN THE NASL TEXT
 
-      Copyright (c) 2026 [OWNER OF THE NASL LICENSE TEXT - TO BE
-      CONFIRMED BEFORE OFFICIAL RELEASE]
+      Copyright © 2026 [ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE
+      OFFICIAL RELEASE].
+      All rights reserved.
 
-      The text of this License is a copyrighted work. The name in the
-      notice above is a placeholder: the owner of the copyright in the
-      NASL text has not yet been formally confirmed, and no legal
-      entity or owner is stated or implied until it is.
+      The NASL license text is protected by copyright.
+
+      Permission is granted to reproduce and distribute verbatim,
+      unmodified copies of this license document for the purpose of
+      applying the Nova All-purpose Software License (NASL), Version
+      1.0, to software.
+
+      Modification, alteration, or distribution of an altered version
+      of this license text as the official NASL license is not
+      permitted without prior written authorization from the copyright
+      owner.
+
+      The name in the notice above is a placeholder. The owner of the
+      copyright in the NASL text has not yet been formally confirmed,
+      and no legal entity or owner is stated or implied until it is.
 
       Permission to reproduce the official text. Anyone may reproduce
       and distribute the official, complete, unmodified text of the
@@ -380,4 +437,6 @@ All-purpose Software License, Version 1.0.
       from, and does not limit, the permissions this License grants to
       recipients of software licensed under it, and it does not make
       the authors of this License owners of any software that adopts
-      it.
+      it. Permission to reproduce this document is not permission to
+      modify software that is licensed under it; the software
+      permissions are those stated in Sections 2 through 4.
