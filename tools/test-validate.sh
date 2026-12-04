@@ -9,6 +9,7 @@
 # cannot pass because of some unrelated failure. Positive fixtures are
 # valid variations that must NOT be rejected (false-positive guards).
 set -u
+# Optional sharding for slow environments: SHARDS=4 SHARD=0 (run each shard 0..3). Default runs everything.
 # Requires GNU sed and tar (the mutations use `sed -i`). CI runs on Ubuntu.
 if ! sed --version >/dev/null 2>&1; then echo "test-validate.sh needs GNU sed"; exit 2; fi
 here="$(cd "$(dirname "$0")/.." && pwd)"
@@ -39,6 +40,7 @@ PY
 expect_fail() { # expect_fail <FAIL text that must appear> <description> <mutation run inside the copy>
   local want="$1" desc="$2"; shift 2
   n=$((n + 1))
+  if [ -n "${SHARD:-}" ] && [ $((n % ${SHARDS:-1})) -ne "$SHARD" ]; then return; fi
   fresh
   (cd "$work/r" && eval "$@") >/dev/null 2>&1
   out="$(cd "$work/r" && bash tools/validate.sh 2>&1)"; rc=$?
@@ -56,6 +58,7 @@ expect_fail() { # expect_fail <FAIL text that must appear> <description> <mutati
 expect_pass() { # expect_pass <description> <harmless mutation>
   local desc="$1"; shift
   n=$((n + 1))
+  if [ -n "${SHARD:-}" ] && [ $((n % ${SHARDS:-1})) -ne "$SHARD" ]; then return; fi
   fresh
   (cd "$work/r" && eval "$@") >/dev/null 2>&1
   if runs_ok; then echo "accepted: $desc"; else
@@ -152,11 +155,31 @@ s=open('LICENSE',encoding='utf-8').read()
 s=s.replace('under the copyright rights that Contributor owns or is\n      legally authorized','under the copyright rights that Contributor\n      owns or is legally authorized')
 open('LICENSE','w',encoding='utf-8').write(s)
 PY"
+expect_fail "LICENSE sections appear in order" "Section 3 and 4 swapped in order" "python3 - <<'PY'
+s=open('LICENSE',encoding='utf-8').read()
+a=s.index('   3. Grant of Patent'); b=s.index('   4. Redistribution.'); c=s.index('   5. Submission')
+s=s[:a]+s[b:c]+s[a:b]+s[c:]
+open('LICENSE','w',encoding='utf-8').write(s)
+PY"
+expect_fail "no document or LICENSE text restricts" "README says commercial use is not permitted" "printf '\n%s\n' 'Commercial use is prohibited under NASL.' >> README.md"
+expect_fail "no document or LICENSE text restricts" "FAQ says evaluation only" "printf '\n%s\n' 'NASL grants an evaluation period of ninety days.' >> docs/faq.md"
+expect_fail "workflow is least privilege" "workflow asks for write permission" "sed -i 's/contents: read/contents: write/' .github/workflows/validate.yml"
+expect_fail "workflow is least privilege" "workflow uses secrets" "sed -i 's#run: bash tools/validate.sh#run: bash tools/validate.sh \${{ secrets.TOKEN }}#' .github/workflows/validate.yml"
+expect_fail "reference source URLs" "NOTICE loses the MIT source URL" "sed -i 's#https://opensource.org/license/mit#the MIT site#' NOTICE"
+expect_fail "reference source URLs" "SOURCES loses the Apache URL" "sed -i 's#https://www.apache.org/licenses/LICENSE-2.0.txt#unknown#' references/SOURCES.md"
+expect_fail "docs/change-report.md has" "change report loses the LICENSE statement" "sed -i 's/LICENSE unchanged/status omitted/' docs/change-report.md"
+expect_fail "docs/change-report.md has" "change report loses the starting SHA" "sed -i 's/^Starting SHA:.*/Starting SHA: unknown/' docs/change-report.md"
+expect_fail "audit inventory" "inventory row loses the new columns" "sed -i 's/| CORRECTED | Corrected in this audit | No, changed |/| CORRECTED |/' docs/full-repository-audit.md"
+expect_fail "no document says the repository is uncommitted" "audit says changes are uncommitted" "printf '\n%s\n' 'All audit changes are uncommitted and unpushed.' >> docs/open-issues.md"
+expect_fail "no document says the repository is uncommitted" "doc says no CI run exists" "printf '\n%s\n' 'There is no CI run for the new commit.' >> docs/release-readiness.md"
+expect_fail "no document says the repository is uncommitted" "audit loses the committed-state section" "sed -i 's/## Repository state after the audit was committed/## Other/' docs/full-repository-audit.md"
+expect_fail "audit inventory" "duplicate inventory row" "sed -i '0,/^| \`README.md\` |/{/^| \`README.md\` |/p}' docs/full-repository-audit.md"
+expect_fail "docs/change-report.md has" "change report records a stale LICENSE hash" "sed -i -E 's/after [0-9a-f]{16}/after 0000000000000000/' docs/change-report.md"
 expect_pass "negated status sentences are not claims" "printf '%s\n' 'The website has not been verified. NASL is not OSI-approved and has no legal approval. Qualified legal review has not been performed.' >> docs/faq.md"
 expect_pass "a question about lawyer review is not a claim" "printf '\n## Was it reviewed by a lawyer?\n\nNo.\n' >> docs/faq.md"
 expect_pass "lifecycle state names mentioning legal review are not claims" "printf '%s\n' 'Lifecycle states include legally reviewed candidate.' >> docs/versioning.md"
 expect_pass "the word company in lower case is not an invented entity" "printf '%s\n' 'Ask the Nova company for details.' >> docs/faq.md"
-expect_pass "a new document with a valid link and anchor" "printf '# Extra\n\n[ok](../README.md#contents)\n' > docs/extra.md; sed -i 's/^| \`docs\/faq.md\` |/| \`docs\/extra.md\` | Extra | Yes | VERIFIED | none | test | none |\n| \`docs\/faq.md\` |/' docs/full-repository-audit.md"
+expect_pass "a new document with a valid link and anchor" "printf '# Extra\n\n[ok](../README.md#contents)\n' > docs/extra.md; sed -i 's/^| \`docs\/faq.md\` |/| \`docs\/extra.md\` | Extra | Yes | VERIFIED | No | Yes | none | test | none |\n| \`docs\/faq.md\` |/' docs/full-repository-audit.md"
 expect_pass "workflow gains an extra harmless comment" "sed -i '1i # extra comment' .github/workflows/validate.yml"
 
 # Restoring correct content must pass again.
