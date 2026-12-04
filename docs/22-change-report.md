@@ -1,0 +1,67 @@
+# Change report
+
+Starting SHA: f20e9c8ec2d1ed16f5b78bdabdef74a9acd0c877
+Audit commit: c8116bd86f2292e5660f773505ca288e8935f1f7 (first audit pass, preceded by 1598e87 and 988db45). The compliance pass lands in the commit that contains this file. A file cannot hold its own SHA, so read it from `git log` for this file.
+Date: 2026-12-04
+
+This report covers the repository audit (three commits, c8116bd last) and
+the strict compliance pass that followed it.
+
+## LICENSE
+
+LICENSE changed by the owner's decision. SHA-256 prefix before 7aebe7e0ee14926c, after 90421eba39c31b78. The project owner declared that Nova Inc. owns the copyright in the NASL text and decided the license questions without a lawyer. Changes, each recorded in `docs/decision-register.md` with its rationale:
+
+- Document notice: "Copyright © 2026 Nova Inc." in place of the placeholder, stated as owner-declared and not independently verified, with no address or registration detail.
+- A8: Section 2 "Direct license" paragraph.
+- C1: Section 3 defines "that Work" and limits affiliate claims to those filed by You or at Your direction.
+- C2: Sections 3 and 11 say only Section 3 ends patent licenses.
+- C5: Section 2 "while You meet the conditions of this License".
+- C7: Section 7 expressly permits the adopter statement.
+- C9: Section 9 covers the Licensor, Contributors and authors of the License.
+- C12: Section 5 added to the Section 11 survival list.
+- Owner declaration on names (docs only, no LICENSE text change): Nova Inc. owns the copyright and the Nova and license names, including NASL. Recorded in `docs/ownership-verification.md` and `docs/trademark-review.md` as owner-declared and not independently verified. No registration or clearance is claimed, and the findings about the other NASL registrant are kept.
+- Kept unchanged by decision: A5, C3, C4, C8, C10, C11, C14.
+- C13: new Section 12, Governing Law and Venue (also added to the survival list). The owner chose United States law and Delaware. The owner removed the Nigeria courts forum and the Licensor additional-forum paragraph. Section 12 has exclusive Delaware courts and a sentence that mandatory law is not limited. 6 Del. C. 2708 is not relied on.
+
+These are decisions by owner declaration. They are not legal review, not a trademark clearance, and not a claim of enforceability.
+
+## Files changed
+
+LICENSE, README.md, CHANGELOG.md, docs/legal-review-findings.md, docs/open-issues.md, docs/adoption-guide.md, docs/comparison.md,
+docs/full-repository-audit.md, docs/license-analysis.md,
+docs/ownership-verification.md, docs/trademark-review.md,
+docs/release-readiness.md, docs/validation.md, tools/validate.sh,
+tools/validate_extra.py, tools/test-validate.sh. Reasons: findings
+AF-12 to AF-17 in `docs/full-repository-audit.md`, plus the earlier audit
+edits to FAQ, open issues, versioning, findings and checklists.
+
+## Files created
+
+docs/change-report.md (this file), docs/full-repository-audit.md,
+docs/license-analysis.md, docs/decision-register.md, tools/validate_extra.py.
+
+## Files unchanged
+
+NOTICE, CODE_OF_CONDUCT.md, CONTRIBUTING.md, SECURITY.md,
+references/*, templates/*, .github/* . Reason: read in full, no change needed. The inventory in `docs/full-repository-audit.md` gives the
+reason per file.
+
+## Tests run
+
+See `docs/validation.md` for what each check covers. Totals from a clean
+export run on 2026-12-04: `tools/validate.sh` 126 checks, 126 passed, 0 failed. `tools/test-validate.sh` 93 of 93 passed (1 baseline, 84 negative fixtures each matched to a named failing check, 7 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
+GitHub Actions: the run for the pushed state c8116bd succeeded,
+https://github.com/segz7448/NASL/actions/runs/47365495901. Two earlier
+intermediate runs failed (47365354420, 47365436624) because the upload
+produced three commits. The run for the compliance-pass commit is shown in the Actions tab for that commit.
+
+## Remaining decisions, evidence and counsel questions
+
+- Owner decisions: `docs/decision-register.md` (A5, A8, C1 to C14). All decided by owner declaration, C13 included.
+- Ownership evidence: `docs/ownership-verification.md`. Nova Inc. is owner-declared and not independently verified. Independent evidence is still needed before an official release.
+- Trademark clearance: `docs/trademark-review.md`. Professional clearance required.
+- Website: `license.novamail.store` had no DNS on 2026-12-04. Gates G and H open.
+- Repository settings: no ruleset or branch protection found. Owner action.
+- History: the first audit pass is three commits (1598e87, 988db45, c8116bd) instead of one, with two red CI runs. Fixing that needs a force push, which was not done.
+- Sponsor and donate link: waiting for the owner's handle.
+- No legal review, OSI approval, SPDX identifier or enforceability claim is made.
