@@ -115,11 +115,21 @@ All-purpose Software License, Version 1.0.
       service, a managed service, or a software-as-a-service offering;
       and You may redistribute and modify the Work commercially. The
       rights granted under this License are granted free of charge and
-      royalty-free; exercising them requires no additional permission
-      from, and no payment to, the Licensor, any Contributor, or the
-      authors of this License. This License contains no field-of-use
+      royalty-free; exercising them, while You meet the conditions of this
+      License, requires no additional permission from, and no payment
+      to, the Licensor, any Contributor, or the authors of this
+      License. This License contains no field-of-use
       restrictions, no commercial approval requirements, and no
       mandatory payment conditions.
+
+      Direct license. Each recipient of the Work or of a Derivative Work
+      receives the licenses in Sections 2 and 3 directly from each
+      Contributor, under this License, and not as a sublicensee of the
+      person from whom the recipient obtained the copy. The right to
+      sublicense lets You grant additional or different terms for Your
+      own modifications as stated in Section 4; it does not let You
+      grant rights in the Work that are broader than, or inconsistent
+      with, this License.
 
       Each Contributor grants only the rights it owns or is legally
       authorized to license. A Licensor that is not the Copyright Owner
@@ -158,7 +168,11 @@ All-purpose Software License, Version 1.0.
       Work or a Contribution incorporated within the Work constitutes
       direct or contributory patent infringement, then any patent
       licenses granted to You under this License for that Work shall
-      terminate as of the date You institute that litigation. You
+      terminate as of the date You institute that litigation. "That
+      Work" means the Work alleged to infringe, including every version
+      of it that You received under this License. A claim filed by an
+      entity that is part of Your Legal Entity counts as Your claim
+      only if it is filed by You or at Your direction. You
       institute patent litigation on the date You file a patent
       infringement claim, cross-claim, or counterclaim in a court or
       other tribunal; that filing date is the termination date.
@@ -169,7 +183,9 @@ All-purpose Software License, Version 1.0.
       not by itself terminate Your copyright license under Section 2.
       Termination under this section is separate from termination
       under Section 11 and is not subject to the cure period in
-      Section 11.
+      Section 11. A violation of Section 4 or another condition of
+      this License does not by itself terminate patent licenses; they
+      end only as stated in this section.
 
    4. Redistribution. You may reproduce and distribute copies of the
       Work or Derivative Works thereof in any medium, with or without
@@ -282,7 +298,10 @@ All-purpose Software License, Version 1.0.
       including the names "Nova", "Nova All-purpose Software License",
       and "NASL" as a product brand, except as required for reasonable
       and customary use in describing the origin of the Work and
-      reproducing the content of the NOTICE file. Nothing in this
+      reproducing the content of the NOTICE file. You may
+      truthfully state that Your software is "Licensed under the Nova
+      All-purpose Software License (NASL), Version 1.0", and doing so
+      is permitted. Nothing in this
       License gives You ownership of the NASL name, and nothing in this
       section claims trademark registration or other trademark rights
       that have not been established.
@@ -304,14 +323,14 @@ All-purpose Software License, Version 1.0.
    9. Limitation of Liability. In no event and under no legal theory,
       whether in tort (including negligence), contract, or otherwise,
       unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect,
+      negligent acts) or agreed to in writing, shall any Licensor, any Contributor,
+      or any author of this License be liable to You for damages, including any direct, indirect,
       special, incidental, or consequential damages of any character
       arising as a result of this License or out of the use or
       inability to use the Work (including but not limited to damages
       for loss of goodwill, work stoppage, computer failure or
       malfunction, or any and all other commercial damages or losses),
-      even if such Contributor has been advised of the possibility of
+      even if such person has been advised of the possibility of
       such damages. This limitation applies to the fullest extent
       permitted by applicable law, and it does not apply where the law
       of an applicable jurisdiction does not allow it.
@@ -355,8 +374,23 @@ All-purpose Software License, Version 1.0.
        that section alone, takes effect on the filing date stated
        there, and is not subject to the cure period in this section.
 
-       Sections 1, 6, 7, 8, 9, 10, and this section survive any
+       A violation under this section ends the copyright license in
+       Section 2 only. It does not by itself end patent licenses under
+       Section 3, which end only as stated in Section 3.
+
+       Sections 1, 5, 6, 7, 8, 9, 10, 12, and this section survive any
        termination of the rights granted under this License.
+
+   12. Governing Law and Venue. This License and any dispute arising
+       out of or relating to it are governed by the laws of the State of
+       Delaware and applicable United States federal law, without
+       regard to conflict-of-laws rules. The state and federal courts
+       located in Delaware have exclusive jurisdiction over any such
+       dispute, and You and the Licensor each consent to personal
+       jurisdiction and venue there.
+
+       Nothing in this License limits any mandatory law that cannot be
+       waived.
 
    END OF TERMS AND CONDITIONS
 
@@ -390,8 +424,7 @@ All-purpose Software License, Version 1.0.
 
    ABOUT THIS DOCUMENT: COPYRIGHT IN THE NASL TEXT
 
-      Copyright © 2026 [ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE
-      OFFICIAL RELEASE].
+      Copyright © 2026 Nova Inc.
       All rights reserved.
 
       The NASL license text is protected by copyright.
@@ -406,9 +439,10 @@ All-purpose Software License, Version 1.0.
       permitted without prior written authorization from the copyright
       owner.
 
-      The name in the notice above is a placeholder. The owner of the
-      copyright in the NASL text has not yet been formally confirmed,
-      and no legal entity or owner is stated or implied until it is.
+      Nova Inc. is named as the owner of the copyright in the NASL text
+      on the owner's own declaration. That declaration has not been
+      independently verified. This notice gives no address,
+      registration number, or other detail about the owner.
 
       Permission to reproduce the official text. Anyone may reproduce
       and distribute the official, complete, unmodified text of the

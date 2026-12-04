@@ -6,9 +6,16 @@ reviewed candidate, owner-approved release, official NASL release) is
 defined in `docs/versioning.md`. Nothing on this page is an official
 release.
 
+## Owner declaration and license decisions - 2026-12-04 (draft, not released)
+
+- Owner declaration: Nova Inc. is named as copyright owner of the NASL text. Owner-declared, not independently verified; no address or registration detail.
+- `LICENSE` changed for decisions A8, C1, C2, C5, C7, C9, C12 and C13 (see `docs/decision-register.md`). A5, C3, C4, C8, C10, C11 and C14 were decided to keep the text. C13: Section 12 (Governing Law and Venue) added by the owner's decision: Delaware and United States federal law, and exclusive Delaware courts. The Nigeria forum was removed at the owner's direction.
+- Owner declaration on names: Nova Inc. is the only owner of the Nova and license names, including NASL. Owner-declared and not independently verified. No registration is recorded and the register findings about other registrants stay as recorded facts.
+- Decisions are by owner declaration, with no legal review, no trademark clearance and no claim of enforceability.
+
 ## Compliance pass - 2026-12-04 (draft, not released)
 
-- `LICENSE` unchanged. Drafting questions stay open for the owner and counsel.
+- `LICENSE` unchanged in the compliance pass above.
 - README: website now labelled as the intended address with publication unverified, quick summary, canonical license section, questions and comparison pointers, and required-before-release section.
 - Added `docs/change-report.md`. Extended the audit inventory, ownership roles, trademark categories, license analysis and release-readiness settings check.
 - Validators: section order, commercial-permission, least-privilege workflow, source URL and change-report checks, and a YAML fallback.
