@@ -34,12 +34,12 @@ identify, and does not make you, the owner of the NASL license text.
 
 Copy the LICENSE verbatim. You may reproduce and distribute the
 official, complete, unmodified NASL text for adoption (see the final
-section of LICENSE). Filling in the placeholders is expected. Altering
+section of LICENSE). Filling in the placeholders is expected. The `[YEAR] [COPYRIGHT HOLDER]` placeholder is yours to fill and intentionally remains in the file you copy; it is a different thing from the license document's own notice, which names Nova Inc. Altering
 the license text, or distributing an altered document as "NASL", is not
 covered by that permission.
 
 Two different copyrights are involved. The NASL document is protected by
-copyright (Nova is the intended owner, not yet verified), and you may
+copyright (Nova Inc. is the owner by the owner's declaration, not independently verified), and you may
 reproduce it unchanged to adopt the license. The software you release
 under NASL is yours (or its actual owner's), and the permissions NASL
 grants to its recipients are a separate matter from the permission to

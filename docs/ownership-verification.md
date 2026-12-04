@@ -64,8 +64,8 @@ repository: record only where the evidence is kept and who checked it.
 | Treatment of MIT and Apache 2.0 influence | The draft was prepared with reference to those texts (see `NOTICE`). Counsel should confirm the attribution is adequate. | `NOTICE`, `references/SOURCES.md` | Provided (unverified) | None | None |
 | Contributions by contractors or other third parties | Contractor work is not owned by default in many places. | Not provided | Not provided | None | None |
 | All rights assigned or licensed to the publisher | Shows what the publisher may license. | Not provided | Not provided | None | None |
-| Whether Nova owns the names and marks (Nova, NASL) | Section 7 and the notice refer to them. | Not provided (see `docs/trademark-review.md`) | Not provided | None | None |
-| Final notice text with the exact legal name | Replaces the placeholder in `LICENSE` and every document that quotes it. | Not provided | Not provided | None | None |
+| Whether Nova owns the names and marks (Nova, NASL) | Section 7 and the notice refer to them. | Owner declaration only (see `docs/trademark-review.md`) | Owner-declared, not independently verified | None | None |
+| Final notice text matches the registered legal name | `LICENSE` names Nova Inc. by owner declaration. This row confirms the name against the registered entity. | `LICENSE` notice (owner-declared) | Owner-declared, not independently verified | None | None |
 
 The profile page of the repository owner on GitHub shows a company field.
 That is profile text only. It is not used here as a legal name or as
@@ -82,12 +82,17 @@ evidence of ownership.
 | GitHub repository maintainer | The account `segz7448` owns the repository on GitHub | Establishes repository access only, not copyright |
 
 Release stays blocked while any of the evidence above is missing. The
-placeholder in `LICENSE` stays until it is provided.
+owner's declaration names Nova Inc. in the `LICENSE` notice. It does not
+replace the evidence above.
 
 ## What the repository does meanwhile
 
-- States that Nova is the intended owner and that this is unverified.
-- Keeps the placeholder in `LICENSE`.
+- States that Nova Inc. is named as owner by the owner's declaration and
+  that this is not independently verified. No address, registration
+  number or ownership evidence has been established.
+- Names Nova Inc. in the `LICENSE` document notice. The adopter
+  placeholder `[YEAR] [COPYRIGHT HOLDER]` is a different placeholder. It
+  belongs to adopters, intentionally remains, and is not this notice.
 - Describes no legal entity as owner and no agreement as existing.
 - Keeps this question visible in `docs/open-issues.md` and
   `docs/legal-review-checklist.md`.
