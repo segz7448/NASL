@@ -5,6 +5,12 @@ name is the **Nova All-purpose Software License**, abbreviated **NASL**.
 Version 1.0 is the first version. The license identifies itself as
 "NASL, Version 1.0".
 
+## Project links
+
+- Company: **Nova**
+- Company website: https://novamail.store
+- Official NASL website: https://license.novamail.store (not yet live)
+
 ## Why NASL was created
 
 NASL was drafted from the actual published texts of two proven licenses:
@@ -84,16 +90,19 @@ the NASL authors, the licensor, and contributors no ownership of it
 
 ## Copyright in the NASL text
 
-The NASL license document is itself a copyrighted work. The owner of that
-copyright has **not yet been formally confirmed**; the LICENSE carries a
-clearly marked placeholder (`[OWNER OF THE NASL LICENSE TEXT - TO BE
-CONFIRMED BEFORE OFFICIAL RELEASE]`) and no owner is stated or implied
-until it is confirmed. The LICENSE grants everyone permission to
-reproduce and distribute the official, complete, unmodified text
-verbatim to adopt NASL. That permission does not cover altering the text
-or presenting an altered document as the official NASL, and it grants no
-trademark rights. This is separate from the broad software permissions
-NASL grants to recipients of software licensed under it. See the final
+The official NASL license text is protected by copyright. **Nova** is
+the intended copyright owner of the NASL license document. The
+copyright notice in `LICENSE` must use Nova's exact registered legal
+name; that name is not yet confirmed (`[NOVA'S EXACT REGISTERED LEGAL
+NAME - TO BE CONFIRMED]`), so the notice keeps the clearly marked
+placeholder `[OWNER OF THE NASL LICENSE TEXT - TO BE CONFIRMED BEFORE
+OFFICIAL RELEASE]` until it is. The LICENSE grants everyone permission
+to reproduce and distribute the official, complete, unmodified NASL 1.0
+text verbatim to adopt the license. Altered versions must not be
+presented as the official NASL, and the reproduction permission grants
+no trademark rights. This document copyright is separate from the broad
+software permissions NASL grants to recipients of software licensed
+under it: adopters keep copyright in their own software. See the final
 section of `LICENSE`.
 
 ## Warranty and liability
@@ -127,8 +136,8 @@ The full adoption walkthrough is in `docs/adoption-guide.md`.
 
 ## Project status
 
-- NASL 1.0 is a **draft** awaiting owner review. It has not been
-  committed, tagged, published, or officially released. The release
+- NASL 1.0 is a **draft** awaiting owner review and legal review. It
+  has not been tagged, published, or officially released. The release
   lifecycle is documented in `docs/versioning.md`.
 - NASL is **not** OSI-approved and makes no claim of OSI approval.
 - NASL has **no SPDX identifier** and makes no claim of one.
