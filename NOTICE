@@ -20,10 +20,10 @@ Verbatim copies of both reference texts are preserved in the
 references/ directory of this project, with sources and SHA-256
 checksums in references/SOURCES.md.
 
-Licensing of this repository's other files (default, not yet confirmed
-by the owner): the documentation, scripts, templates and examples in this
-repository are licensed under NASL itself (docs/decision-register.md, C15).
+Licensing of this repository's other files (owner-confirmed
+2026-12-04): the documentation, scripts, templates and examples in this
+repository are licensed under NASL itself (docs/decision-register.md, C16).
 The LICENSE text keeps its separate copyright notice, which names Nova Inc.
 by the owner's declaration (not independently verified). The adopter
 placeholders in the header and templates are intentionally unfilled. The
-owner may change this default.
+owner may change this decision later.
