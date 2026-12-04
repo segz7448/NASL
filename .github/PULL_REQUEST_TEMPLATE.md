@@ -5,16 +5,16 @@
 ## Does it touch legally operative text?
 
 - [ ] This PR changes `LICENSE` or wording quoted from it in templates
-- [ ]       or docs.
+      or docs.
 
-- [ ]   If yes: license-text changes require explicit project owner approval
-- [ ]   before merge (`docs/project-governance.md`). State where that approval
-- [ ]   was given.
+If yes: license-text changes require explicit project owner approval
+before merge (`docs/project-governance.md`). State where that approval
+was given.
 
-- [ ]   ## Checklist
+## Checklist
 
-- [ ]   - [ ] `tools/validate.sh` passes locally.
-- [ ]   - [ ] Docs updated if the change affects them.
-- [ ]   - [ ] `CHANGELOG.md` updated for user-visible changes.
-- [ ]   - [ ] No claim of OSI approval, SPDX identifier, or legal review was
-- [ ]         added.
+- [ ] `tools/validate.sh` passes locally.
+- [ ] Docs updated if the change affects them.
+- [ ] `CHANGELOG.md` updated for user-visible changes.
+- [ ] No claim of OSI approval, SPDX identifier, or legal review was
+      added.
