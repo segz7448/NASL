@@ -30,6 +30,26 @@ mirrors of registry data and from web search.
 | 2026-12-04 | Web search | Nova | Not searched in depth. The word is very common, including in software. | Inconclusive. Needs a professional search by class and country. |
 | not performed | USPTO, EUIPO, WIPO, UKIPO, CIPO registers | all three terms | Not performed by this project. | Required before release. |
 
+Updated 2026-12-04 (compliance pass). The Canadian register page
+https://ised-isde.canada.ca/cipo/trademark-search/1479164 (an official
+source) shows NASL, registration TMA920340, registered and live, owned by
+North American Soccer League, LLC, for clothing and soccer events and
+television. Mirror pages show further live NASL registrations
+(4355616 and 4026662, education and entertainment services) for the same
+owner. For NOVA, mirrors show registration 6290182 held by Panic Inc and
+registration 5928124 held by Nationwide Mutual Insurance Company, both in
+computer or software related categories. Other NOVA records exist and
+were not read. These are mirrors, except the CIPO page.
+
+| Category | Term | Applies |
+| --- | --- | --- |
+| Search not performed | USPTO, EUIPO, WIPO, UKIPO official registers; common-law use | Yes |
+| Performed but inconclusive | "Nova All-purpose Software License" | Yes |
+| Potentially conflicting marks found | NASL; Nova | Yes |
+| Professional clearance required | NASL; Nova; the full name | Yes |
+| Ownership evidence required | Nova and NASL names | Yes |
+| Approved only after verification | None | Nothing approved |
+
 Classification used here: NASL is **conflicts found, professional
 clearance required**. The full name and "Nova" are **inconclusive**. An
 official register search has **not been performed**.
