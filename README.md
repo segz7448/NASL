@@ -1,5 +1,7 @@
 # Nova All-purpose Software License (NASL), Version 1.0
 
+<img src="https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg" alt="NOVA INC." width="168" height="36">
+
 [![validate](https://github.com/segz7448/NASL/actions/workflows/validate.yml/badge.svg)](https://github.com/segz7448/NASL/actions/workflows/validate.yml)
 
 The **Nova All-purpose Software License (NASL)**, Version 1.0, is an
@@ -36,6 +38,7 @@ as "NASL, Version 1.0". It is created for **Nova**.
 - [Contributing and governance](#contributing-and-governance)
 - [Documentation index](#documentation-index)
 - [Repository layout](#repository-layout)
+- [License](#license)
 
 ## Quick summary
 
@@ -195,6 +198,9 @@ What must be confirmed before official publication is listed in
 4. **Reference NASL in your docs**, for example: "Licensed under the
    Nova All-purpose Software License (NASL), Version 1.0. See LICENSE."
    Optional per-file headers are in [templates/](templates/README.md).
+   To show the Nova identity, copy the branding snippet from
+   [templates/readme-license-snippet.md](templates/readme-license-snippet.md)
+   into your README under `## License` ([branding](docs/branding.md)).
 5. **Third-party dependencies** keep their own licenses. Check each one
    separately; NASL does not decide compatibility.
 6. **Mark your modifications** to others' NASL files with change notices
@@ -308,6 +314,7 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Legal review checklist](docs/legal-review-checklist.md) | Questions for counsel |
 | [Legal review findings](docs/legal-review-findings.md) | Clause-by-clause drafting review |
 | [Trademark review](docs/trademark-review.md) | Naming and clearance needs |
+| [Branding](docs/branding.md) | The NOVA INC. logo and its adopter snippet |
 | [Open issues](docs/open-issues.md) | Unresolved matters |
 | [Release readiness](docs/release-readiness.md) | What is needed for an official release |
 | [Full repository audit](docs/full-repository-audit.md) | File-by-file inventory and audit evidence |
@@ -329,8 +336,17 @@ CONTRIBUTING.md          how to propose changes
 SECURITY.md              how to report security issues
 CODE_OF_CONDUCT.md       expected behavior
 references/              MIT and Apache 2.0 texts, unchanged, with checksums
-templates/               source file header templates
+assets/                  the animated NOVA INC. logo (SVG)
+templates/               source file header templates and the README license snippet
 docs/                    guides, policies, legal review and release documents
 tools/validate.sh        automated consistency checks
 .github/                 CODEOWNERS, issue and PR templates, validate workflow
 ```
+
+## License
+
+<img src="https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg" alt="NOVA INC." width="168" height="36">
+
+**Nova All-purpose Software License (NASL), Version 1.0.** The files in this repository, including its documentation, scripts, templates and examples, are licensed under NASL itself (decision register C16, owner-confirmed 2026-12-04). The [LICENSE](LICENSE) file is the only controlling text. It keeps its own separate copyright notice, and the adopter placeholders in it are intentionally unfilled.
+
+The animated NOVA INC. logo is the visual identity the owner chose for NASL. It is not part of the license text, and showing it does not claim or imply a trademark registration, a trademark clearance, legal review or endorsement. See [branding](docs/branding.md) for the copyable snippet.
