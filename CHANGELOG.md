@@ -6,6 +6,13 @@ reviewed candidate, owner-approved release, official NASL release) is
 defined in `docs/versioning.md`. Nothing on this page is an official
 release.
 
+## Compliance pass - 2026-12-04 (draft, not released)
+
+- `LICENSE` unchanged. Drafting questions stay open for the owner and counsel.
+- README: website now labelled as the intended address with publication unverified, quick summary, canonical license section, questions and comparison pointers, and required-before-release section.
+- Added `docs/change-report.md`. Extended the audit inventory, ownership roles, trademark categories, license analysis and release-readiness settings check.
+- Validators: section order, commercial-permission, least-privilege workflow, source URL and change-report checks, and a YAML fallback.
+
 ## 1.0 - draft (not released)
 
 Current status: **draft**, awaiting owner review. No tag, no release, no

@@ -45,3 +45,15 @@ records its evidence, who verified it and when. All are open now.
 | H | Canonical download | Open | A downloadable `LICENSE` at a stable URL whose checksum equals the repository file. | Not available. Depends on gate G. |
 | I | Archive integrity | Open | Checksums published for the release archive. | No archive exists. |
 | J | Owner authorization | Open | Explicit written owner approval to tag, release, publish and announce. | None. |
+
+## CI and repository settings check (2026-12-04)
+
+Read-only check of the repository settings page while signed in as the
+repository owner. Nothing was changed.
+
+- Rulesets: none ("You haven't created any rulesets").
+- Branch protection rules: none listed on the Branches settings page.
+- Tag protection: deprecated page, no rule shown. No tag ruleset exists.
+- Consequence: `main` is not protected, no review or status check is required before a push, and nothing in the repository settings stops someone with write access from creating a tag or a release. The workflow itself creates no release, uses no secrets, and has read-only contents permission.
+- Recommendation for the owner (not done): add a ruleset that requires pull request review and the `validate` check on `main`, require a second reviewer for `LICENSE`, and add a tag ruleset so releases need approval.
+

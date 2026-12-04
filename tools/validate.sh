@@ -49,7 +49,7 @@ for f in LICENSE README.md NOTICE CHANGELOG.md CONTRIBUTING.md SECURITY.md \
          docs/ownership-verification.md docs/legal-review-findings.md \
          docs/trademark-review.md docs/release-readiness.md \
          docs/full-repository-audit.md docs/license-analysis.md \
-         docs/decision-register.md \
+         docs/decision-register.md docs/change-report.md \
          tools/validate.sh tools/validate_extra.py tools/test-validate.sh; do
   check "$f exists and is non-empty" test -s "$f"
 done
@@ -189,9 +189,8 @@ check "header templates match the Appendix notice" x templates
 
 echo "== GitHub workflow integrity =="
 check "workflow triggers, permissions, pinned maintained checkout, no hidden failures" x workflow
-check "workflow file is valid YAML when a parser is available" bash -c '
-  python3 -c "import yaml" 2>/dev/null || exit 0
-  python3 -c "import yaml,sys; yaml.safe_load(open(\".github/workflows/validate.yml\"))"'
+check "workflow file is valid YAML (parser or structural fallback)" x yaml
+check "workflow is least privilege: read-only, no secrets, all actions pinned" x leastpriv
 
 echo "== Audit-round checks: decisions, evidence, gates, trademark, inventory =="
 check "LICENSE has no NSAL or source-available language; NASL is never merged with NSAL" x no-nsal
@@ -205,6 +204,11 @@ check "ownership evidence table is complete and nothing is Verified without a ve
 check "release gates A to J are present and none passes without evidence" x gates
 check "trademark review has a search record, says not cleared, requires professional clearance" x trademark
 check "audit inventory lists exactly the files in the repository with valid statuses" x audit
+check "LICENSE sections appear in order 1 to 11" x order
+check "no document or LICENSE text restricts commercial use, and Section 2 permits it" x commercial
+check "no document says the repository is uncommitted, unpushed or without CI" x staterepo
+check "reference source URLs appear in SOURCES.md and NOTICE" x urls
+check "docs/change-report.md has starting SHA, LICENSE statement, tests and open questions" x changereport
 
 echo "== Validation documentation matches this script =="
 check "docs/validation.md states the real number of checks ($((total + 1)))" \

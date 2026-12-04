@@ -118,7 +118,7 @@ def cmd_readme_nav():
             "CODE_OF_CONDUCT.md", "templates/README.md", "references/SOURCES.md",
             "docs/ownership-verification.md", "docs/legal-review-findings.md",
             "docs/trademark-review.md", "docs/release-readiness.md",
-            "docs/full-repository-audit.md", "docs/license-analysis.md",
+            "docs/full-repository-audit.md", "docs/license-analysis.md", "docs/change-report.md",
             "docs/decision-register.md"]
     missing = [n for n in need if "](%s)" % n not in text]
     if missing:
@@ -356,7 +356,11 @@ def cmd_ownership_table():
     head = "| Evidence item | Why required | Evidence location | Status | Verified by | Verification date |"
     if head not in t:
         fail("ownership evidence table header is missing or changed")
-    rows = [l for l in t.split(head, 1)[1].splitlines()[2:] if l.startswith("|")]
+    rows = []
+    for l in t.split(head, 1)[1].splitlines()[2:]:
+        if not l.startswith("|"):
+            break
+        rows.append(l)
     if len(rows) < 8:
         fail("ownership evidence table is too short")
     for l in rows:
@@ -397,7 +401,11 @@ def cmd_audit():
         fail("audit lacks the starting SHA")
     if not re.search(r"Audit date[^\n]*\d{4}-\d{2}-\d{2}", t):
         fail("audit lacks the audit date")
-    listed = set(re.findall(r"(?m)^\| `([^`]+)` \|", t))
+    rows_found = re.findall(r"(?m)^\| `([^`]+)` \|", t)
+    dups = sorted({r for r in rows_found if rows_found.count(r) > 1})
+    if dups:
+        fail("duplicate inventory entries: %s" % ", ".join(dups[:5]))
+    listed = set(rows_found)
     actual = set()
     for dp, dn, fn in os.walk("."):
         dn[:] = [d for d in dn if d != ".git"]
@@ -415,8 +423,101 @@ def cmd_audit():
         m = re.match(r"\| `([^`]+)` \|(.*)\|$", l)
         if m:
             cells = [c.strip() for c in l.strip("|").split("|")]
-            if len(cells) != 7 or cells[3] not in allowed:
+            if len(cells) != 9 or cells[3] not in allowed:
                 fail("inventory row for %s has a bad status or shape" % m.group(1))
+
+
+def cmd_changereport():
+    t = read("docs/change-report.md")
+    if not re.search(r"Starting SHA[^\n]*\b[0-9a-f]{40}\b", t):
+        fail("change report lacks the starting SHA")
+    if not re.search(r"(?i)LICENSE (was )?(not changed|unchanged)", t):
+        fail("change report does not state whether LICENSE changed")
+    import hashlib
+    m = re.search(r"after ([0-9a-f]{16})", t)
+    actual = hashlib.sha256(open("LICENSE", "rb").read()).hexdigest()[:16]
+    if not m or m.group(1) != actual:
+        fail("change report records LICENSE hash %s but LICENSE is %s" % (m.group(1) if m else "none", actual))
+    for h in ("Files changed", "Files created", "Files unchanged", "Tests run", "Remaining decisions"):
+        if h not in t:
+            fail("change report lacks the section: %s" % h)
+
+
+def cmd_order():
+    body = read("LICENSE").split("TERMS AND CONDITIONS FOR USE", 1)[1]
+    body = body.split("END OF TERMS AND CONDITIONS", 1)[0]
+    nums = [int(n) for n in re.findall(r"(?m)^ {3}(\d{1,2})\. ", body)]
+    if nums != list(range(1, 12)):
+        fail("LICENSE sections are not in order 1 to 11: %s" % nums)
+
+
+def cmd_commercial():
+    bad = re.compile(r"(?i)(non-?commercial use only|personal use only|evaluation (period|only)|"
+                     r"commercial use (is )?(prohibited|forbidden|not permitted)|source-available|"
+                     r"license fee (is )?(due|required)|royalt(y|ies) (is|are) (due|required|payable))")
+    files = ["LICENSE", "README.md", "NOTICE"] + [f for f in md_files() if f.startswith("docs/")]
+    for f in files:
+        for sent in re.split(r"(?<=[.!?])\s+|\n", read(f)):
+            if bad.search(sent) and not re.search(r"(?i)\b(no|not|never|without|does not|nor|NSAL|separate)\b|\?", sent):
+                fail("%s contradicts the commercial permissions: %s" % (f, sent[:80]))
+    if "permits both commercial and non-commercial use" not in sections()[2]:
+        fail("Section 2 no longer permits commercial use expressly")
+
+
+def cmd_staterepo():
+    """Fail on wording that describes the repository as uncommitted, unpushed or without CI."""
+    bad = re.compile(r"(?i)(uncommitted|unpushed|not (yet )?(been )?pushed|nothing is (committed|pushed)|"
+                     r"not (yet )?committed|no ci run|local(ly)? only|against the working tree)")
+    for f in ["README.md", "CHANGELOG.md"] + [x for x in md_files() if x.startswith("docs/")]:
+        for i, line in enumerate(read(f).splitlines(), 1):
+            if bad.search(line):
+                fail("%s:%d has stale state wording: %s" % (f, i, line.strip()[:80]))
+    t = read("docs/full-repository-audit.md")
+    if "## Repository state after the audit was committed" not in t:
+        fail("audit lacks the section on the committed repository state")
+    sec = t.split("## Repository state after the audit was committed", 1)[1].split("\n## ", 1)[0]
+    for need in ("c8116bd86f2292e5660f773505ca288e8935f1f7", "47365495901", "success", "Committed", "Pushed"):
+        if need not in sec:
+            fail("committed-state section lacks: %s" % need)
+
+
+def cmd_leastpriv():
+    t = read(".github/workflows/validate.yml")
+    code = "\n".join(l.split("#", 1)[0] for l in t.splitlines())
+    if re.search(r":\s*write\b", code):
+        fail("workflow requests a write permission")
+    if "pull_request_target" in code or "secrets." in code:
+        fail("workflow uses pull_request_target or secrets")
+    if not re.search(r"(?m)^permissions:\s*\n\s+contents:\s*read\s*$", code):
+        fail("workflow lacks top-level permissions limited to contents: read")
+    for u in re.findall(r"uses:\s*(\S+)", code):
+        if not re.search(r"@[0-9a-f]{40}$", u):
+            fail("action is not pinned to a commit: %s" % u)
+
+
+def cmd_urls():
+    src = read("references/SOURCES.md")
+    notice = read("NOTICE")
+    for u in ("https://opensource.org/license/mit", "https://www.apache.org/licenses/LICENSE-2.0.txt"):
+        if u not in src:
+            fail("references/SOURCES.md lacks source URL %s" % u)
+        if u not in notice:
+            fail("NOTICE lacks source URL %s" % u)
+
+
+def cmd_yaml():
+    try:
+        import yaml
+    except ImportError:
+        print("PyYAML missing: using structural fallback")
+        t = read(".github/workflows/validate.yml")
+        for k in ("name:", "on:", "jobs:", "steps:", "runs-on:"):
+            if not re.search(r"(?m)^\s*" + k, t):
+                fail("workflow lacks %s" % k)
+        if "\t" in t:
+            fail("workflow contains tab characters")
+        return
+    yaml.safe_load(read(".github/workflows/validate.yml"))
 
 
 CMDS = {k[4:]: v for k, v in globals().items() if k.startswith("cmd_")}

@@ -151,3 +151,44 @@ warranties and non-waivable liability, whether perpetual irrevocable
 grants are valid in each place, whether termination rules are mandatory
 locally, and "work made for hire" concepts that exist only in some
 systems. No provision is claimed to work in every jurisdiction.
+
+## Compliance pass additions (2026-12-04)
+
+These notes read the current `LICENSE` text. They change nothing in it.
+
+### Option A versus Option B for A8 (direct license or sublicensing)
+
+| Point | A: direct license from each Contributor (current text) | B: sublicensing chain |
+| --- | --- | --- |
+| Redistribution | The recipient gets the grant from each Contributor. Section 4 conditions apply to what is redistributed. | The redistributor would pass rights down as a sublicensor. |
+| Termination | A violator's own rights end (Section 11). Section 11 says this does not end rights of a downstream recipient who stays compliant. | A broken chain link could cut off recipients. Needs extra wording to protect them. |
+| Downstream recipients | Hold their own direct grant, so they do not depend on the redistributor. | Depend on the redistributor's authority. |
+| Authorized representatives | A Licensor who is not the Copyright Owner grants only within the owner's authority (Sections 1 and 2). | The same limit would have to be restated for each link. |
+| Status | Not decided. Owner decision and counsel review needed. | Not inserted. |
+
+### Section 7 distinctions
+
+| Concept | What Section 7 does |
+| --- | --- |
+| Descriptive identification | Allowed: reasonable and customary use to describe the origin of the Work. |
+| False endorsement | Not granted. No permission to use names or marks of the Licensor, a Contributor or the license authors. |
+| Nova branding | Names "Nova" and the license name are not licensed as a product brand. |
+| NASL as a mark | Section 7 gives You no ownership of the NASL name and claims no registration. Trademark rights are unestablished (see `docs/trademark-review.md`). |
+| Reproduction permission | The NOTICE content may be reproduced. Separate from any mark permission. |
+
+### Who Sections 8, 9 and 10 protect
+
+- **Section 8** names the Licensor and each Contributor, so a Licensor that is not a Contributor is covered.
+- **Section 9** names only "any Contributor". A Licensor that is not a Contributor is not named. This is a gap for counsel (C9). No change made.
+- **Section 10** lets a redistributor take on extra obligations only for itself, with an indemnity in favor of each Contributor. It names no Licensor. Obligations arise only for a redistributor that chooses to offer such terms.
+
+### Section 11 ambiguity points
+
+Timeline: violation, then termination of rights on that date, then awareness, then a 30-day window to cure counted from awareness, then reinstatement on the cure date, or no cure and termination stays until a new grant. Ambiguities: the text does not say who decides when awareness occurred, whether notice is needed, or how conduct between violation and cure is treated (it says the window does not keep the rights active). The survival list names Sections 1, 6, 7, 8, 9, 10 and 11. It does not name Section 5 or third-party rights, and whether it should is a question for counsel.
+
+### Governing law: benefits, disadvantages, why counsel must review
+
+- Benefit of adding a clause: predictable law and venue. Disadvantage: it favors one place, may conflict with mandatory local law, and may deter adopters elsewhere.
+- Benefit of staying silent: matches MIT and Apache 2.0 and avoids choosing a place. Disadvantage: disputes fall to general conflict rules.
+- A lawyer must review because the right choice depends on the owner's location, which is unknown until ownership evidence exists.
+

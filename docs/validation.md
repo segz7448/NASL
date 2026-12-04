@@ -6,7 +6,7 @@ approval, and nothing here claims legal review has occurred.
 
 ## 1. What runs
 
-- `tools/validate.sh` runs 119 checks. It calls `tools/validate_extra.py`
+- `tools/validate.sh` runs 126 checks. It calls `tools/validate_extra.py`
   for the wording checks that need more than a one-line `grep`.
 - `tools/test-validate.sh` runs regression tests for the validator. For
   each deliberate defect (a negative fixture) it copies the repository to
@@ -62,8 +62,10 @@ Matters that need manual review are tracked in
   sources: the Apache text matched apache.org byte for byte (same
   SHA-256); the MIT text matches the OSI and SPDX wording, differing
   only in typographic quote characters, as published on the OSI page.
-- The official website URL is stated as given by the project owner. The
-  checks do not test that it is reachable.
+- The website `https://license.novamail.store` is the owner's intended
+  address. The validator does not test the network. A manual check on
+  2026-12-04 found no DNS record for it, so it is unverified
+  (`docs/release-readiness.md`, gate G).
 - The workflow's checkout action was verified against the action's
   published release (v7.0.1, Node 24) before pinning its commit.
 

@@ -30,7 +30,7 @@ NASL provisions will be read exactly as the MIT or Apache originals are.
 | Section 10, accepting warranty or liability | none | Section 9 | Retained; added that offering such terms does not bind other Contributors without their authority. |
 | Section 11, termination and cure | none | none (Apache 2.0 has no general termination clause) | Independently introduced. Automatic termination on violation; 30-day cure window measured from awareness, with reinstatement as of the cure date; the cure period is not a period of continued rights; downstream recipients unaffected; Section 3 retaliation excluded from cure; protective sections survive. The cure-window approach follows the model used by later licenses (GPLv3 section 8) as a concept, not copied text. |
 | Final section, copyright in the NASL text | none | none | Independently introduced: the NASL text is protected by copyright; verbatim reproduction for adoption is permitted; altered versions cannot be presented as official NASL; no trademark rights. Owner placeholder until confirmed. |
-| Appendix, how to apply | MIT's adoption practice | Appendix | Adapted from Apache's appendix; points to the project's LICENSE file (NASL has no published URL yet). |
+| Appendix, how to apply | MIT's adoption practice | Appendix | Adapted from Apache's appendix; points to the project's LICENSE file (no canonical URL is verified yet; see `docs/release-readiness.md`, gate G). |
 
 ## Concepts excluded
 
@@ -55,3 +55,30 @@ NASL provisions will be read exactly as the MIT or Apache originals are.
 - NASL Section 11 is new; intended to give a predictable breach rule
   without the harshness of permanent termination for an honest, promptly
   cured mistake.
+
+## NASL text versus the reference texts
+
+- **NASL's own text** is the root `LICENSE`. It is the only controlling
+  license in this repository.
+- **MIT reference** (`references/MIT.txt`) and **Apache 2.0 reference**
+  (`references/Apache-2.0.txt`) are unchanged copies kept for study.
+  Their checksums are in `references/SOURCES.md`. They are not options
+  for adopters and NASL is not offered under them.
+
+## Material differences from each reference
+
+| Area | MIT | Apache 2.0 | NASL 1.0 |
+| --- | --- | --- | --- |
+| Defined terms | None | Yes | Yes, plus "Copyright Owner" |
+| Express patent grant | No | Yes | Yes, limited to claims the Contributor owns or may license |
+| Patent retaliation | No | Yes | Yes, triggered by filing, scoped to the Work in suit |
+| Termination | None stated | Patent retaliation only | Automatic on violation, reinstated if cured within 30 days after awareness (Section 11) |
+| Authority to license | Not addressed | Not addressed | Grants limited to rights owned or authorized |
+
+## Unverified compatibility questions
+
+No compatibility with any other license has been assessed or is claimed.
+Open questions include whether NASL code can be combined with MIT code,
+Apache 2.0 code, or copyleft code in one work, and in which direction.
+Each combination needs its own review. NASL has no OSI approval and no
+SPDX identifier, so tools that rely on either will not recognize it.
