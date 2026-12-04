@@ -6,6 +6,18 @@ reviewed candidate, owner-approved release, official NASL release) is
 defined in `docs/versioning.md`. Nothing on this page is an official
 release.
 
+## Documentation sync after review - 2026-12-04 (draft, not released)
+
+- New decision C15 (default, not yet confirmed by the owner): the repository's own documentation, scripts, templates and examples are licensed under NASL itself. Stated in the decision register, README and NOTICE. The `LICENSE` notice stays separate.
+- Validator: new checks for gate C against the register, the survival list, the section count, stale governing-law wording, the recorded main commit, and C15. Each has a negative fixture.
+
+- `LICENSE` unchanged in this pass (SHA-256 prefix 90421eba39c31b78).
+- Owner declaration (Nova Inc., not independently verified) now matches in the README, FAQ, adoption guide, comparison, ownership verification, governance, checklist, release readiness and validation docs. The adopter placeholder is explained as a different thing that intentionally remains.
+- Governing law (Delaware, Section 12) and the A8, C2 and C7 decisions are marked owner-decided in every document. Legal review and enforceability stay unresolved.
+- The survival list in the register and findings now matches `LICENSE`. Release gate C is Passed.
+- Validator: new checks for gate and register agreement, survival list, section count, pending-governing-law wording, adopter placeholder wording and the recorded main commit. Outdated checks reworded. New regression fixtures.
+- `.github/CODEOWNERS`: the TODO was removed. No GitHub setting was changed. Steps for branch protection are in `docs/release-readiness.md`.
+
 ## Owner declaration and license decisions - 2026-12-04 (draft, not released)
 
 - Owner declaration: Nova Inc. is named as copyright owner of the NASL text. Owner-declared, not independently verified; no address or registration detail.
