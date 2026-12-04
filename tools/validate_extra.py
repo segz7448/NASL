@@ -533,8 +533,39 @@ def cmd_branding():
             fail("%s must say the logo implies no trademark registration" % f)
         if "not part of the license text" not in t:
             fail("%s must say the logo is not part of the license text" % f)
-    # Never in license texts
-    for f in ["LICENSE", "NOTICE"] + sorted(os.path.join("references", x) for x in os.listdir("references")):
+    # The LICENSE text makes the logo display a mandatory adoption condition,
+    # as text only: the raw URL is required, markup is forbidden.
+    lic = flat(read("LICENSE"))
+    if RAW_LOGO not in lic:
+        fail("LICENSE must state the required logo display with the raw logo URL")
+    for needle in ("must show the logo", "may not remove, alter, hide, or replace",
+                   "mandatory condition", "thirty (30) days",
+                   "You must make the Nova identity display",
+                   "Nova identity display duty",
+                   "does not claim or imply a trademark registration"):
+        if needle not in lic:
+            fail("LICENSE logo condition lacks: %s" % needle)
+    if re.search(r"(?i)<svg|<img", lic):
+        fail("LICENSE must not contain image markup")
+    cr = read("templates/nova-identity-credits.txt")
+    if RAW_LOGO not in cr or "Nova All-purpose Software License (NASL), Version 1.0" not in cr \
+            or "not remove, alter, hide, or replace" not in cr:
+        fail("templates/nova-identity-credits.txt must carry the logo URL, the statement and the non-removal rule")
+    # Snippet and adoption guide must present the display as required and non-removable.
+    snf = flat(sn)
+    if not re.search(r"(?i)required|mandatory", snf) or not re.search(r"(?i)(may|do) not (remove|alter)", snf):
+        fail("templates/readme-license-snippet.md must say the display is required and may not be removed or altered")
+    if "## Showing the Nova identity (required)" not in read("docs/adoption-guide.md"):
+        fail("docs/adoption-guide.md must present the Nova identity display as required")
+    rlines = read("README.md").splitlines()
+    li = [k for k, l in enumerate(rlines) if l == "## License"][0]
+    licsec = "\n".join(rlines[li:])
+    if "\n## " in licsec[1:]:
+        licsec = licsec[1:].split("\n## ", 1)[0]
+    if not re.search(r"(?i)condition", licsec):
+        fail("README License section must state the logo display is a license condition")
+    # Never in the other license texts
+    for f in ["NOTICE"] + sorted(os.path.join("references", x) for x in os.listdir("references")):
         t = read(f)
         if re.search(r"(?i)<svg|<img|raw\.githubusercontent|nova-inc-logo", t):
             fail("%s must not contain the logo or image markup" % f)
@@ -544,7 +575,7 @@ def cmd_branding():
 
 def cmd_register():
     t = read("docs/decision-register.md")
-    for i in ["A5", "A8", "C1", "C2", "C7", "C9", "C10", "C11", "C12", "C13", "C16"]:
+    for i in ["A5", "A8", "C1", "C2", "C7", "C9", "C10", "C11", "C12", "C13", "C16", "C17", "C18"]:
         rows = [l for l in t.splitlines() if l.startswith("| %s |" % i)]
         if len(rows) != 1:
             fail("decision register needs exactly one row for %s" % i)
