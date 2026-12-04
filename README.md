@@ -12,12 +12,14 @@ as "NASL, Version 1.0". It is created for **Nova**.
 > [Project status](#project-status).
 
 - Company: **Nova**, https://novamail.store
-- Official NASL website: https://license.novamail.store
+- Intended official website (publication not verified): https://license.novamail.store
 - Repository: https://github.com/segz7448/NASL
 
 ## Contents
 
+- [Quick summary](#quick-summary)
 - [Project links](#project-links)
+- [Canonical license text](#canonical-license-text)
 - [Project status](#project-status)
 - [What NASL is](#what-nasl-is)
 - [What NASL permits](#what-nasl-permits)
@@ -27,18 +29,37 @@ as "NASL, Version 1.0". It is created for **Nova**.
 - [Quick adoption guide](#quick-adoption-guide)
 - [Examples](#examples)
 - [Reporting a defect](#reporting-a-defect)
+- [Questions and comparison](#questions-and-comparison)
+- [Required before an official release](#required-before-an-official-release)
 - [Patent provisions, termination, warranty, liability](#patent-provisions-termination-warranty-liability)
 - [Ownership and contributions](#ownership-and-contributions)
 - [Contributing and governance](#contributing-and-governance)
 - [Documentation index](#documentation-index)
 - [Repository layout](#repository-layout)
 
+## Quick summary
+
+This summary follows the actual text of [LICENSE](LICENSE). It does not
+replace it.
+
+| Topic | Summary |
+| --- | --- |
+| Commercial use | Permitted under the license terms (Section 2). |
+| Closed-source applications | Permitted under the license terms. No copyleft. The Section 4 conditions still apply to copies you distribute. |
+| Modification | Permitted under the license terms. |
+| Redistribution | Permitted, subject to the Section 4 conditions. |
+| SaaS and hosting | Section 2 expressly permits providing the Work or Derivative Works as a hosting, managed or SaaS offering. Its legal effect is flagged for counsel. |
+| Royalties | Rights are granted free of charge and royalty-free (Section 2). |
+| Patents | Limited grant with termination if You file patent litigation (Section 3). |
+| Termination | Automatic on violation, reinstated if cured within 30 days after You become aware of it (Section 11). |
+| Status | Draft 1.0. Not legally reviewed. Not OSI-approved. No official release. |
+
 ## Project links
 
 | Item | Link | Status |
 | --- | --- | --- |
 | Company website (Nova) | https://novamail.store | Responded successfully when last checked |
-| Official NASL website | https://license.novamail.store | Official website for NASL |
+| Intended official website | https://license.novamail.store | Publication not verified. Intended location only; see [release readiness](docs/release-readiness.md), gate G |
 | GitHub repository | https://github.com/segz7448/NASL | Live |
 | License text | [LICENSE](LICENSE) | Draft 1.0 |
 
@@ -56,6 +77,13 @@ as "NASL, Version 1.0". It is created for **Nova**.
 
 Passing the automated checks or CI is not legal approval. Release
 requirements are in the [release readiness checklist](docs/release-readiness.md).
+
+## Canonical license text
+
+The only controlling text is [LICENSE](LICENSE) in this repository, on
+`main`. No website copy is verified (see [release readiness](docs/release-readiness.md),
+gates G and H). A copy elsewhere is not canonical unless it matches this
+file byte for byte.
 
 ## What NASL is
 
@@ -151,10 +179,11 @@ What must be confirmed before official publication is listed in
 
 ## Quick adoption guide
 
-1. **Get the text.** From the official website
-   (https://license.novamail.store) or from [LICENSE](LICENSE) in this
-   repository. Do not treat the current draft as final until a release
-   is announced.
+1. **Get the text.** From [LICENSE](LICENSE) in this repository. The
+   intended official website (https://license.novamail.store) is not
+   verified as published, so it is not yet a source for the canonical
+   text. Do not treat the current draft as final until a release is
+   announced.
 2. **Include it unchanged.** Put the complete `LICENSE` text in your
    project root. Do not edit operative provisions.
 3. **Fill in your own copyright line.** Replace `[YEAR]` and
@@ -210,6 +239,22 @@ repository. Describe the section, the problem and the effect. A defect
 report does not change the license. Changes to the legal terms need
 explicit owner authorization. Security issues go through
 [SECURITY.md](SECURITY.md).
+
+## Questions and comparison
+
+Read the [FAQ](docs/faq.md) for short answers. The
+[comparison](docs/comparison.md) shows which MIT and Apache 2.0 provisions
+informed NASL, where it differs, and which compatibility questions are
+unverified. NASL is its own text. It is not MIT, not Apache 2.0, and not
+a dual license.
+
+## Required before an official release
+
+Ownership evidence, a trademark clearance, owner decisions, qualified
+legal review, a verified website and canonical download, archive
+checksums, and the owner's written authorization. Each is a gate in the
+[release readiness](docs/release-readiness.md) checklist. The open drafting
+questions are in the [decision register](docs/decision-register.md).
 
 ## Patent provisions, termination, warranty, liability
 
@@ -267,6 +312,7 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Full repository audit](docs/full-repository-audit.md) | File-by-file inventory and audit evidence |
 | [License analysis](docs/license-analysis.md) | Worked explanations and options for open drafting questions |
 | [Decision register](docs/decision-register.md) | Open decisions for the owner and counsel |
+| [Change report](docs/change-report.md) | What changed, tests run, open decisions |
 | [Validation](docs/validation.md) | What the automated checks do and do not prove |
 | [Header templates](templates/README.md) | Source file headers |
 | [Reference materials](references/SOURCES.md) | Unchanged MIT and Apache 2.0 texts, with checksums |
