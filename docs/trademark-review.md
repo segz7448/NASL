@@ -9,7 +9,7 @@ no registration or exclusive right is claimed for any name here.
 
 The project owner declared (2026-12-04) that Nova Inc. owns rights in the Nova and license names, including "NASL". This is a declaration of rights, **owner-declared and not independently verified**. It does not say, and the repository does not claim, that any name is registered or trademarked. No registration number, filing, or certificate for Nova Inc. has been provided or found, so the repository records no registration. The declaration does not change the findings below: the register records show another registrant for NASL and other registrants for NOVA. They stay here as recorded facts. This document is not a clearance, and professional clearance is still required.
 
-The animated NOVA INC. logo (`assets/nova-inc-logo.svg`, see `docs/branding.md`) is shown as the owner's visual identity for NASL. Showing it is not a registration, not a clearance and not legal review, and it does not resolve the NOVA marks held by other parties recorded below.
+The animated NOVA INC. logo (`assets/nova-inc-logo.svg`, see `docs/branding.md`) is shown as the owner's visual identity for NASL. By the owner's decision (decision register C17, 2026-12-04) the logo is part of the licensing identity the owner declares for the license, and displaying it is a mandatory condition of adopting the license text (`LICENSE`, "About this document" section). This is an owner declaration of rights in the mark, not a registration: showing or requiring the logo is not a registration, not a clearance and not legal review, and it does not resolve the NOVA marks held by other parties recorded below.
 
 ## Names in use
 

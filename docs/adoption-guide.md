@@ -96,9 +96,14 @@ to add project-specific terms; put them in your own documents. To mark
 your changes to someone else's NASL-licensed files, use change notices in
 those files (Section 4b), not edits to the license document.
 
-## Showing the Nova identity (optional)
+## Showing the Nova identity (required)
 
-Copy the snippet in `templates/readme-license-snippet.md` into your README under `## License`. It shows the animated NOVA INC. logo and the license name. Do not put the logo in your `LICENSE` file. See `docs/branding.md` for what the logo does and does not mean.
+Showing the animated NOVA INC. logo is a mandatory condition stated in the license text itself (decision register C17 and C18). Two duties:
+
+- Your README: copy the snippet in `templates/readme-license-snippet.md` into your README under `## License`. It shows the logo and the statement "Licensed under the Nova All-purpose Software License (NASL), Version 1.0". This is the adoption condition (`LICENSE`, "About this document" section).
+- Everywhere you present the software: Section 4 condition (e) requires the logo and the statement wherever you present the software, its license, its documentation, or its credits to others, including About or Credits screens, user interfaces, websites, and package pages, and including hosted or SaaS presentations. Carry `templates/nova-identity-credits.txt` into those places.
+
+You may not remove, alter, hide, or replace the logo or the statement while your project is presented as licensed under the NASL. Dropping the display ends the permission to reproduce the license text and violates the software license; curing the omission within thirty (30) days after becoming aware of it reinstates the permission, consistent with Section 11. Do not put the logo in your `LICENSE` file. `tools/add-nasl-logo.py` inserts the README block, appends the credits notice with `--credits`, and `--check` verifies either form. See `docs/branding.md` for what the logo does and does not mean.
 
 ## Common mistakes to avoid
 
@@ -112,6 +117,8 @@ Copy the snippet in `templates/readme-license-snippet.md` into your README under
   must not be presented as the official NASL.
 - Confusing permission to copy the license text with permission to modify
   the software it covers. They are separate.
+- Removing or hiding the NOVA INC. logo from your README, About screen,
+  or package page. It is a required condition, not decoration.
 
 ## Worked examples
 

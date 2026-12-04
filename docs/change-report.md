@@ -18,6 +18,8 @@ Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9 (PR #3, NASL roun
 
 ## Documentation sync after review
 
+Round 8: new owner decisions C17 and C18 (owner-decided 2026-12-04). LICENSE changed: the animated NOVA INC. logo display is now a mandatory condition stated in the license text, binding both adopters of the license text (Section 7 "Display of the Nova identity" paragraph and the "About this document" "Required Nova identity display" condition, C17) and everyone who uses, copies, modifies, distributes, hosts, or ships the software (Section 4 condition (e), the extended hosted/SaaS sentence, and the "Nova identity display" paragraph, C18). No markup placed in LICENSE. SHA-256 prefix before 90421eba39c31b78, after 7508ca38db2c8a32. The grant sections 2 and 3 are unchanged; purely private use carries no display duty. New tool `tools/add-nasl-logo.py` inserts the README block, appends the credits notice (new `templates/nova-identity-credits.txt`) and checks either form. Snippet, branding doc, adoption guide, redistribution guide, FAQ, comparison, trademark review, register, changelog and this report updated. Validator extended (branding condition and Section 4 duty checks, credits template check, register C17 and C18, tool check) with new fixtures.
+
 Round 7: the animated NOVA INC. logo was added (`assets/nova-inc-logo.svg`, `docs/branding.md`, `templates/readme-license-snippet.md`, README title and `## License` section, adoption guide). LICENSE is unchanged and carries no markup. The branding check and its fixtures were added.
 
 Round 6 (review of main 72a13ee): the repository-licensing decision has the unique ID C16 (the compatibility finding C15 in `docs/legal-review-findings.md` is unchanged) and is owner-confirmed 2026-12-04. The GitHub settings state, the trademark wording and the current verification record were synchronized. The tag ruleset is recorded as absent and the website as unverified. LICENSE is unchanged.
@@ -68,7 +70,7 @@ reason per file.
 ## Tests run
 
 See `docs/validation.md` for what each check covers. Totals from a clean
-export run on 2026-12-04: `tools/validate.sh` 138 checks, 138 passed, 0 failed. `tools/test-validate.sh` 123 of 123 passed (1 baseline, 111 negative fixtures each matched to a named failing check, 10 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
+export run on 2026-12-04: `tools/validate.sh` 141 checks, 141 passed, 0 failed. `tools/test-validate.sh` 134 of 134 passed (1 baseline, 121 negative fixtures each matched to a named failing check, 11 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
 GitHub Actions: the run for the pushed state c8116bd succeeded,
 https://github.com/segz7448/NASL/actions/runs/47365495901. Two earlier
 intermediate runs failed (47365354420, 47365436624) because the upload

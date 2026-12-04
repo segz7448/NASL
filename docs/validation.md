@@ -6,7 +6,7 @@ approval, and nothing here claims legal review has occurred.
 
 ## 1. What runs
 
-- `tools/validate.sh` runs 138 checks. It calls `tools/validate_extra.py`
+- `tools/validate.sh` runs 141 checks. It calls `tools/validate_extra.py`
   for the wording checks that need more than a one-line `grep`.
 - `tools/test-validate.sh` runs regression tests for the validator. For
   each deliberate defect (a negative fixture) it copies the repository to
@@ -34,6 +34,7 @@ approval, and nothing here claims legal review has occurred.
 | Versions and status | NASL version is 1.0 everywhere; the changelog names it; no unsupported claim of legal approval, OSI approval, SPDX registration, universal compatibility, official release, or a live website. |
 | Links | Every relative Markdown link and anchor resolves; the README links to every required document. |
 | Templates | The four header templates match the Appendix notice. |
+| Branding | The logo is a valid animated SVG with no scripts or external references; the README carries it under the title and under `## License`; `LICENSE` states the mandatory display condition (C17) and the Section 4 display duty (C18) with the raw URL and carries no markup; `NOTICE` and `references/` carry no logo at all; the snippet, the credits template and the adoption guide present the display as required and non-removable; no document implies a trademark registration; `tools/add-nasl-logo.py --check` confirms this README carries the block. |
 | Workflow | Triggers on push and pull request, read-only permissions, runs the validator and the regression tests, uses a maintained (Node 24) checkout pinned to a full commit SHA, and hides no failures. |
 | Decisions and evidence | The decision register has one complete row for each decision, the register and findings survival lists match `LICENSE`, no document calls a decided item pending, and documents agree with the section count. No finding is marked closed. The ownership evidence table has its columns and no row is Verified without a verifier and date. Release gates A to J are present and each is Open or Passed with named evidence. Gate C must agree with the register: Passed when every entry is decided. The trademark record table exists, says not cleared, and requires professional clearance. |
 | Inventory | `docs/full-repository-audit.md` lists exactly the files in the repository, each with a valid status, and states the starting SHA and audit date. |
