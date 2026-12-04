@@ -2,18 +2,24 @@
 
 This document records what is known and unknown about who owns the
 copyright in the NASL license document. It invents no entity, agreement,
-or evidence. The LICENSE keeps the placeholder
-`[ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]`
-until every item below is confirmed.
+or evidence. The project owner declared that the copyright in the NASL
+text belongs to Nova Inc. The `LICENSE` notice names Nova Inc. on that
+declaration only. The declaration is not independently verified, and
+the repository holds no registration, address, agreement or other
+evidence. The items below stay open until evidence is added.
+
+## Owner declaration on the names
+
+The project owner declared (2026-12-04) that Nova Inc. is the only owner, that Nova Inc. owns the copyright in the NASL text, and that Nova Inc. owns the Nova and license names, including "NASL". This is **owner-declared and not independently verified**. The repository holds no registration, certificate, agreement or other evidence for it. It is not a trademark clearance and not a statement that any mark is registered. The recorded register findings about other registrants stay in [trademark-review.md](trademark-review.md) as facts.
 
 ## Terms kept distinct
 
 | Concept | Current state |
 | --- | --- |
 | Intended project owner | Nova (project brief; company website https://novamail.store). |
-| Intended copyright owner | Nova, as stated by the project owner. This is an intention, not proof. |
-| Actual legal copyright owner | **Not confirmed.** |
-| Exact registered legal entity | **Not confirmed.** "Nova" is a brand name here; it is not assumed to be a registered entity name. No company-type suffix is added to "Nova" anywhere in this repository. |
+| Declared copyright owner | Nova Inc., by declaration of the project owner. **Owner-declared, not independently verified.** |
+| Actual legal copyright owner | **Not independently verified.** |
+| Exact registered legal entity | **Not independently verified.** The name "Nova Inc." is as declared by the owner. No address, jurisdiction of registration or registration number is stated or assumed. |
 | Person who authored the document | **Not recorded in the repository.** |
 | Employee within scope of employment | **Not established.** |
 | Written work made for hire agreement | **Not established.** No such agreement is claimed to exist. |
@@ -23,7 +29,7 @@ until every item below is confirmed.
 The statement that the license was created for Nova is not treated as
 proof of a copyright assignment.
 
-## What must be confirmed before official publication
+## What remains unverified
 
 1. Nova's exact registered legal name and jurisdiction of registration.
 2. Who wrote the NASL text, and any contribution by others (including
@@ -34,9 +40,7 @@ proof of a copyright assignment.
    assignment, or another valid arrangement, with copies kept.
 4. That the person approving publication is authorized to act for the
    owner.
-5. The final notice text, with the exact legal name replacing the
-   placeholder, in `LICENSE`, and a matching update of any document that
-   quotes it.
+5. That the name in the `LICENSE` notice matches the registered legal name, and a matching update of any document that quotes it if it does not.
 
 ## Evidence checklist
 

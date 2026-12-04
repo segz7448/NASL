@@ -7,9 +7,9 @@ marked "Done" are verified in this repository; everything else is open.
 | # | Requirement | Status | Evidence or what is needed |
 | --- | --- | --- | --- |
 | 1 | Final operative license text | Open | Draft text exists. Owner review and legal review must settle it (`docs/legal-review-findings.md`). |
-| 2 | Copyright owner confirmation | Open | `docs/ownership-verification.md`. Owner not yet confirmed; placeholder remains in LICENSE. |
+| 2 | Copyright owner confirmation | Open | `docs/ownership-verification.md`. Owner declared as Nova Inc.; not independently verified. No registration or address stated. |
 | 3 | Ownership documentation | Open | Employment, work made for hire, assignment, or other basis, as the owner supplies. |
-| 4 | Trademark review | Open | `docs/trademark-review.md`. A preliminary search found conflicts for "NASL"; professional clearance is required. |
+| 4 | Trademark review | Open | `docs/trademark-review.md`. The owner declared Nova Inc. owns the names; this is not independently verified and no registration is recorded. A preliminary search found conflicts for "NASL"; professional clearance is required. |
 | 5 | Qualified legal review | Open | `docs/legal-review-checklist.md`. Not performed. |
 | 6 | Documentation completion | Done for this draft | README, guides, policies, review documents are present and cross-checked by `tools/validate.sh`. Must be re-checked after any legal change. |
 | 7 | Automated validation | Done for this draft | `tools/validate.sh`. Proves consistency only (`docs/validation.md`). |
@@ -37,7 +37,7 @@ records its evidence, who verified it and when. All are open now.
 | --- | --- | --- | --- | --- |
 | A | Technical validation | Open | `tools/validate.sh` and `tools/test-validate.sh` pass on the release commit, and the CI run is linked. | The audit ran both locally (see `docs/full-repository-audit.md`). A release-commit run does not exist yet. |
 | B | Documentation consistency | Open | README, guides, findings and register agree with the final text. | Checked by the validator for consistency only. Manual read needed at release. |
-| C | Owner decisions | Open | A written owner decision for each entry in `docs/decision-register.md`. | None recorded. |
+| C | Owner decisions | Open | A written owner decision for each entry in `docs/decision-register.md`. | Decided by owner declaration: all entries including C13 (Section 12, Delaware). |
 | D | Ownership evidence | Open | Every row of the checklist in `docs/ownership-verification.md` is Verified. | None provided. |
 | E | Trademark clearance | Open | Official register searches and professional clearance (`docs/trademark-review.md`). | Preliminary search only. Conflicts found for "NASL". |
 | F | Legal review | Open | Written review by a qualified lawyer, and resolution of the counsel items. | Not performed. |
