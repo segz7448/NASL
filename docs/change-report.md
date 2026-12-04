@@ -9,14 +9,37 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9 (PR #3, NASL round 5). CI run 47399841622 on that commit completed with success (job `validate`). Tags 0, releases 0. The `protect-main` ruleset is active and no tag ruleset exists. LICENSE SHA-256 prefix 90421eba39c31b78 (unchanged since PR #2). A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`.
+Verified main commit: `9e77b4cde0303235d10859741c6dc9d4b68f790a` (PR #6, NASL round 8). State verified 2026-12-04 from the public GitHub API (repository, Actions and rulesets endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone.
+
+| Item | Verified result |
+|---|---|
+| Main branch | `main` |
+| Main commit | `9e77b4cde0303235d10859741c6dc9d4b68f790a` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47431880374> |
+| CI commit | `9e77b4cde0303235d10859741c6dc9d4b68f790a` |
+| CI conclusion | Success |
+| Required job | `validate` |
+| Repository validation | `141/141` |
+| Regression tests | `134/134` |
+| Tracked files | `46` |
+| Tags | `0` |
+| Releases | `0` |
+| Main ruleset | `protect-main` (active) |
+| Required status check | `validate` required on `main` |
+| Tag ruleset | none exists |
+| LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` |
+
+This table is the last verified main snapshot. A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is reported in the correction report after GitHub produces it; it is not recorded here.
 
 ### Historical records (superseded)
 
+- Historical main commit 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9 (PR #3, NASL round 5). Its run, 47399841622, completed with success (job `validate`). Superseded by the record above. At that commit: tags 0, releases 0, the `protect-main` ruleset active, no tag ruleset, LICENSE SHA-256 prefix 90421eba39c31b78.
 - Historical main commit 027f19ba2600e30ee570ef5f35285557809471c4 (PR #2). Its run, 47386238577, succeeded. Superseded by the record above.
-- Historical: 126 checks and 93 tests at that commit. Current counts are in the Tests run section.
+- Historical: 126 checks and 93 tests at the PR #2 commit. Current counts are in the table above and in the Tests run section.
 
 ## Documentation sync after review
+
+Round 9 (final correction pass, owner-assigned 2026-12-04): the current verification record above was synchronized to main `9e77b4cde0303235d10859741c6dc9d4b68f790a` (PR #6, CI run 47431880374, conclusion success, job `validate`); the stale round 5 record moved to the historical list. `docs/open-issues.md` now separates A5 and A8, C1 to C14, the C15 compatibility finding, the owner-confirmed C16 decision and the C17/C18 display decisions. `docs/release-readiness.md` records the settings state as verified 2026-12-04 after the round 8 merge. The main-record validator was redesigned: it parses the current verification record and rejects missing, duplicate, malformed, internally inconsistent, stale or obsolete-format records, checks the recorded LICENSE SHA-256 against the file, checks local git existence and ancestry, and verifies the record against the public GitHub API when `NASL_ONLINE=1`. New regression fixtures cover each defect. `LICENSE` is unchanged in this pass.
 
 Round 8: new owner decisions C17 and C18 (owner-decided 2026-12-04). LICENSE changed: the animated NOVA INC. logo display is now a mandatory condition stated in the license text, binding both adopters of the license text (Section 7 "Display of the Nova identity" paragraph and the "About this document" "Required Nova identity display" condition, C17) and everyone who uses, copies, modifies, distributes, hosts, or ships the software (Section 4 condition (e), the extended hosted/SaaS sentence, and the "Nova identity display" paragraph, C18). No markup placed in LICENSE. SHA-256 prefix before 90421eba39c31b78, after 7508ca38db2c8a32. The grant sections 2 and 3 are unchanged; purely private use carries no display duty. New tool `tools/add-nasl-logo.py` inserts the README block, appends the credits notice (new `templates/nova-identity-credits.txt`) and checks either form. Snippet, branding doc, adoption guide, redistribution guide, FAQ, comparison, trademark review, register, changelog and this report updated. Validator extended (branding condition and Section 4 duty checks, credits template check, register C17 and C18, tool check) with new fixtures.
 
@@ -48,7 +71,9 @@ These are decisions by owner declaration. They are not legal review, not a trade
 
 ## Files changed
 
-LICENSE, README.md, CHANGELOG.md, docs/legal-review-findings.md, docs/open-issues.md, docs/adoption-guide.md, docs/comparison.md,
+Round 9 (this correction pass): CHANGELOG.md, docs/change-report.md (this file), docs/open-issues.md, docs/release-readiness.md, docs/validation.md, tools/validate.sh, tools/validate_extra.py, tools/test-validate.sh. Reasons: the current verification record was stale (round 5 values), the open-issues summary did not record C16, the release-readiness settings section named the wrong verification round, and the main-record validator passed stale records. `LICENSE` is unchanged.
+
+Earlier rounds: LICENSE, README.md, CHANGELOG.md, docs/legal-review-findings.md, docs/open-issues.md, docs/adoption-guide.md, docs/comparison.md,
 docs/full-repository-audit.md, docs/license-analysis.md,
 docs/ownership-verification.md, docs/trademark-review.md,
 docs/release-readiness.md, docs/validation.md, tools/validate.sh,
@@ -70,7 +95,7 @@ reason per file.
 ## Tests run
 
 See `docs/validation.md` for what each check covers. Totals from a clean
-export run on 2026-12-04: `tools/validate.sh` 141 checks, 141 passed, 0 failed. `tools/test-validate.sh` 134 of 134 passed (1 baseline, 121 negative fixtures each matched to a named failing check, 11 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
+export run on 2026-12-04: `tools/validate.sh` 141 checks, 141 passed, 0 failed. `tools/test-validate.sh` 151 of 151 passed (1 baseline, 137 negative fixtures each matched to a named failing check, 12 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
 GitHub Actions: the run for the pushed state c8116bd succeeded,
 https://github.com/segz7448/NASL/actions/runs/47365495901. Two earlier
 intermediate runs failed (47365354420, 47365436624) because the upload

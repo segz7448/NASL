@@ -2,7 +2,7 @@
 
 The full-name question is resolved: the official name is the **Nova
 All-purpose Software License (NASL)**. The reproduction-permission and
-copyright-owner policy is also decided (item 1). The owner has also decided the license drafting questions (A5, A8 and C1 to C14, including governing law). Items that remain open are evidence, legal review, enforceability, trademark clearance and the website. Nothing here invents legal facts. Clause-level detail
+copyright-owner policy is also decided (item 1). The owner has decided the license drafting questions A5, A8 and C1 to C14, including the governing-law decision. C15 remains the separate compatibility finding and is not part of those decisions. C16 is the owner-confirmed decision that the repository's other files are licensed under NASL itself. C17 and C18 (owner-decided 2026-12-04) make the Nova identity display a binding license condition. Items that remain open concern evidence, legal review, enforceability, trademark clearance and the website. Nothing here invents legal facts. Clause-level detail
 is in `docs/legal-review-findings.md`.
 
 ## Ownership and authority

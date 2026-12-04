@@ -46,9 +46,9 @@ records its evidence, who verified it and when. Gate C has passed. Every other g
 | I | Archive integrity | Open | Checksums published for the release archive. | No archive exists. |
 | J | Owner authorization | Open | Explicit written owner approval to tag, release, publish and announce. | None. |
 
-## CI and repository settings (state recorded 2026-12-04)
+## CI and repository settings (state verified 2026-12-04, after the round 8 merge)
 
-Earlier in the day a read-only check found no rulesets and no branch protection. That is historical. The owner then approved and applied a main branch ruleset. The current state, read from the public GitHub rulesets API on 2026-12-04 after the round 5 merge:
+Earlier in the day a read-only check found no rulesets and no branch protection. That is historical. The owner then approved and applied a main branch ruleset. The current state, read again from the public GitHub rulesets API on 2026-12-04 after the round 8 merge (main `9e77b4c`):
 
 - One ruleset exists: `protect-main`, enforcement active, target the default branch (`main`).
 - It restricts deletions, blocks force pushes, requires a pull request before merging with 0 required approvals, no code-owner review and no second reviewer, and requires the status check `validate` (GitHub Actions).
