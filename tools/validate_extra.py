@@ -117,7 +117,9 @@ def cmd_readme_nav():
             "docs/open-issues.md", "docs/validation.md", "CONTRIBUTING.md", "SECURITY.md",
             "CODE_OF_CONDUCT.md", "templates/README.md", "references/SOURCES.md",
             "docs/ownership-verification.md", "docs/legal-review-findings.md",
-            "docs/trademark-review.md", "docs/release-readiness.md"]
+            "docs/trademark-review.md", "docs/release-readiness.md",
+            "docs/full-repository-audit.md", "docs/license-analysis.md",
+            "docs/decision-register.md"]
     missing = [n for n in need if "](%s)" % n not in text]
     if missing:
         fail("README lacks links to: %s" % ", ".join(missing))
@@ -145,7 +147,10 @@ def cmd_templates():
 
 
 def cmd_workflow():
-    w = read(".github/workflows/validate.yml")
+    raw = read(".github/workflows/validate.yml")
+    w = "\n".join(l for l in raw.splitlines() if not l.lstrip().startswith("#"))
+    if re.search(r"(?m)^\s*if:\s*(false|\$\{\{\s*false\s*\}\})", w):
+        fail("workflow has a disabled step or job")
     must = [r"(?m)^on:", r"(?m)^\s+push:", r"(?m)^\s+pull_request:", r"permissions:\s*\n\s+contents: read",
             r"run: bash tools/validate\.sh", r"run: bash tools/test-validate\.sh"]
     for pat in must:
@@ -206,18 +211,31 @@ def cmd_claims():
             r"NASL (is|has been) (legally (approved|enforceable|cleared)|trademark.cleared)",
             r"NASL is compatible with (all|every|any)",
             r"(official )?(NASL )?website is (now )?(live|published|available)",
-            r"NASL (1\.0 )?(has been|was) (officially )?(released|published|announced)"]
+            r"NASL (1\.0 )?(has been|was) (officially )?(released|published|announced)",
+            r"(website|web site|site)[^.\n]{0,30}\b(is|are|went|now)\s+(now\s+)?(live|online|up and running|operational)"]
+    sent_pats = [
+        r"\b(has|have|had|is|was|are|now|been) (been )?(now )?(legally|lawyer|counsel|attorney)[ -](reviewed|approved|cleared|vetted)",
+        r"(reviewed|approved|vetted|cleared) by (our |a |the )?(qualified )?(lawyer|lawyers|counsel|attorney|attorneys|legal team)",
+        r"(passed|completed|received) (a )?(qualified )?legal (review|approval)",
+        r"(trademark|name) (is|has been) (cleared|available)|no (trademark )?conflicts (were )?found"]
+    neg = re.compile(r"\b(not|no|never|neither|nor|pending|required|until|before|without|unless|if|whether|cannot|yet)\b|\?$", re.I)
     for f in list(md_files()) + ["LICENSE", "NOTICE"]:
         t = flat(read(f))
         for p in pats:
             if re.search(p, t, re.I):
                 fail("unsupported claim in %s: %s" % (f, p))
+        for sentence in re.split(r"(?<=[.?!])\s+", t):
+            if neg.search(sentence):
+                continue
+            for p in sent_pats:
+                if re.search(p, sentence, re.I):
+                    fail("unsupported claim in %s: %s" % (f, sentence[:100]))
     if "https://license.novamail.store" not in read("README.md"):
         fail("README does not link the official website")
 
 
 def cmd_no_invented_entity():
-    pat = re.compile(r"Nova\s+(Inc|LLC|Ltd|Limited|Corp|Corporation|GmbH|Technologies|Labs|Software)\b\.?", re.I)
+    pat = re.compile(r"Nova\s+((?i:Inc|LLC|L\.L\.C|Ltd|Limited|Corp|Corporation|GmbH|AG|SA|BV|Pty|PLC|LLP)\b|(?:Company|Holdings|Group|Systems|Technologies|Technology|Labs|Software|Foundation|Ventures|Studios|Solutions)\b)")
     for f in list(md_files()) + ["LICENSE", "NOTICE"]:
         if pat.search(read(f)):
             fail("invented legal entity name in %s" % f)
@@ -290,6 +308,115 @@ def cmd_licensor_terms():
     d = flat(read("docs/faq.md") + read("README.md") + read("docs/adoption-guide.md"))
     if re.search(r"the licensor (owns|retains ownership)", d, re.I):
         fail("docs treat the Licensor as automatic owner")
+
+
+def cmd_no_nsal():
+    for f in ["LICENSE"] + list(md_files()):
+        t = flat(read(f))
+        if f == "LICENSE" and re.search(r"Source[- ]Available|NSAL", t):
+            fail("LICENSE contains NSAL or source-available language")
+        if re.search(r"NASL\)?,? (is|means|stands for) (the )?(Nova )?Source[- ]Available", t):
+            fail("%s defines NASL as the source-available license" % f)
+        if re.search(r"NSAL[^.]{0,40}(is|are) (part of|the same as|included in) NASL", t):
+            fail("%s merges NSAL into NASL" % f)
+
+
+def cmd_placeholder():
+    want = "[ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]"
+    for f in ["LICENSE"] + list(md_files()):
+        t = flat(read(f))
+        for m in re.finditer(r"\[ACTUAL COPYRIGHT OWNER", t):
+            if not t[m.start():].startswith(want):
+                fail("%s has a malformed owner placeholder" % f)
+    lic = flat(read("LICENSE"))
+    if lic.count("[YEAR] [COPYRIGHT HOLDER]") != 2:
+        fail("LICENSE must carry the adopter placeholder exactly twice (header and Appendix)")
+
+
+def cmd_register():
+    t = read("docs/decision-register.md")
+    for i in ["A5", "A8", "C1", "C2", "C7", "C9", "C10", "C11", "C12", "C13"]:
+        rows = [l for l in t.splitlines() if l.startswith("| %s |" % i)]
+        if len(rows) != 1:
+            fail("decision register needs exactly one row for %s" % i)
+        cells = [c.strip() for c in rows[0].strip("|").split("|")]
+        if len(cells) != 8 or not all(cells):
+            fail("decision register row %s is incomplete" % i)
+    f = read("docs/legal-review-findings.md")
+    for i in ["A5", "A8"] + ["C%d" % n for n in range(1, 15)]:
+        if not re.search(r"\| %s[ ,|]" % i, f.split("## Reconciliation", 1)[-1]) and i not in ("C1",):
+            fail("findings reconciliation lacks %s" % i)
+    rec = f.split("## Reconciliation", 1)[-1]
+    if re.search(r"\| CLOSED", rec):
+        fail("a finding is marked CLOSED without closure evidence")
+
+
+def cmd_ownership_table():
+    t = read("docs/ownership-verification.md")
+    head = "| Evidence item | Why required | Evidence location | Status | Verified by | Verification date |"
+    if head not in t:
+        fail("ownership evidence table header is missing or changed")
+    rows = [l for l in t.split(head, 1)[1].splitlines()[2:] if l.startswith("|")]
+    if len(rows) < 8:
+        fail("ownership evidence table is too short")
+    for l in rows:
+        c = [x.strip() for x in l.strip("|").split("|")]
+        if len(c) != 6:
+            fail("malformed evidence row: %s" % l[:60])
+        if c[3] == "Verified" and (c[4] in ("None", "", "-") or c[5] in ("None", "", "-")):
+            fail("evidence row marked Verified without verifier and date: %s" % c[0])
+
+
+def cmd_gates():
+    t = read("docs/release-readiness.md")
+    for g in "ABCDEFGHIJ":
+        rows = [l for l in t.splitlines() if l.startswith("| %s |" % g)]
+        if len(rows) != 1:
+            fail("release gate %s must appear exactly once" % g)
+        c = [x.strip() for x in rows[0].strip("|").split("|")]
+        if len(c) != 5:
+            fail("gate %s row is malformed" % g)
+        if not (c[2] == "Open" or re.match(r"Passed \(evidence: .{8,}\)$", c[2])):
+            fail("gate %s status %r needs 'Open' or 'Passed (evidence: ...)'" % (g, c[2]))
+
+
+def cmd_trademark():
+    t = read("docs/trademark-review.md")
+    head = "| Date | Database or source | Term | Result | Limits |"
+    if head not in t:
+        fail("trademark search record table is missing")
+    if not re.search(r"(?i)not cleared", t):
+        fail("trademark review does not say the names are not cleared")
+    if not re.search(r"(?i)professional (clearance|search)", t):
+        fail("trademark review does not require professional clearance")
+
+
+def cmd_audit():
+    t = read("docs/full-repository-audit.md")
+    if not re.search(r"Starting SHA[^\n]*\b[0-9a-f]{40}\b", t):
+        fail("audit lacks the starting SHA")
+    if not re.search(r"Audit date[^\n]*\d{4}-\d{2}-\d{2}", t):
+        fail("audit lacks the audit date")
+    listed = set(re.findall(r"(?m)^\| `([^`]+)` \|", t))
+    actual = set()
+    for dp, dn, fn in os.walk("."):
+        dn[:] = [d for d in dn if d != ".git"]
+        for f in fn:
+            actual.add(os.path.normpath(os.path.join(dp, f)))
+    missing = sorted(actual - listed)
+    extra = sorted(listed - actual)
+    if missing:
+        fail("files missing from the audit inventory: %s" % ", ".join(missing[:5]))
+    if extra:
+        fail("audit lists files that do not exist: %s" % ", ".join(extra[:5]))
+    allowed = {"VERIFIED", "CORRECTED", "OPEN OWNER DECISION", "OPEN LEGAL REVIEW",
+               "OPEN EXTERNAL EVIDENCE", "NOT APPLICABLE"}
+    for l in t.splitlines():
+        m = re.match(r"\| `([^`]+)` \|(.*)\|$", l)
+        if m:
+            cells = [c.strip() for c in l.strip("|").split("|")]
+            if len(cells) != 7 or cells[3] not in allowed:
+                fail("inventory row for %s has a bad status or shape" % m.group(1))
 
 
 CMDS = {k[4:]: v for k, v in globals().items() if k.startswith("cmd_")}

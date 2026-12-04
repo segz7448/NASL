@@ -4,8 +4,13 @@
 # deliberate defect, and requires tools/validate.sh to FAIL there. Then it
 # confirms the untouched copy still passes. The real working tree is never
 # modified. A passing run proves the validator detects these defects; it is
-# not legal review.
+# not legal review. Each negative fixture also names the check that must
+# report the failure (a FAIL line containing the given text), so a test
+# cannot pass because of some unrelated failure. Positive fixtures are
+# valid variations that must NOT be rejected (false-positive guards).
 set -u
+# Requires GNU sed and tar (the mutations use `sed -i`). CI runs on Ubuntu.
+if ! sed --version >/dev/null 2>&1; then echo "test-validate.sh needs GNU sed"; exit 2; fi
 here="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -31,56 +36,128 @@ open(f, "w", encoding="utf-8").write(s2)
 PY
 }
 
-expect_fail() { # expect_fail <description> <mutation command run inside the copy>
+expect_fail() { # expect_fail <FAIL text that must appear> <description> <mutation run inside the copy>
+  local want="$1" desc="$2"; shift 2
+  n=$((n + 1))
+  fresh
+  (cd "$work/r" && eval "$@") >/dev/null 2>&1
+  out="$(cd "$work/r" && bash tools/validate.sh 2>&1)"; rc=$?
+  if [ "$rc" -eq 0 ]; then
+    echo "NOT DETECTED: $desc"; fail=1
+  elif [ -n "${DISCOVER:-}" ]; then
+    echo "detected: $desc"; echo "$out" | grep '^FAIL' | sed 's/^/    /'
+  elif echo "$out" | grep -qF "FAIL: $want"; then
+    echo "detected: $desc"
+  else
+    echo "WRONG REASON: $desc (expected a failing check containing: $want)"; echo "$out" | grep '^FAIL' | sed 's/^/    /'; fail=1
+  fi
+}
+
+expect_pass() { # expect_pass <description> <harmless mutation>
   local desc="$1"; shift
   n=$((n + 1))
   fresh
   (cd "$work/r" && eval "$@") >/dev/null 2>&1
-  if runs_ok; then
-    echo "NOT DETECTED: $desc"; fail=1
-  else
-    echo "detected: $desc"
-  fi
+  if runs_ok; then echo "accepted: $desc"; else
+    echo "FALSE POSITIVE: $desc"; (cd "$work/r" && bash tools/validate.sh 2>&1 | grep '^FAIL' | sed 's/^/    /'); fail=1; fi
 }
 
 n=$((n + 1))
 fresh
 if runs_ok; then echo "baseline: untouched copy passes"; else echo "BASELINE FAILS"; fail=1; fi
 
-expect_fail "required file removed"                rm docs/faq.md
-expect_fail "empty required file"                  ': > docs/patent-policy.md'
-expect_fail "broken internal link"                 "echo '[x](docs/nope.md)' >> docs/faq.md"
-expect_fail "broken anchor"                        "echo '[x](README.md#no-such-section)' >> docs/faq.md"
-expect_fail "reference checksum changed"           "sed -i 's/[0-9a-f]\{64\}/0000000000000000000000000000000000000000000000000000000000000000/' references/SOURCES.md"
-expect_fail "MIT reference text altered"           "echo 'NASL' >> references/MIT.txt"
-expect_fail "Apache reference text altered"        "echo 'x' >> references/Apache-2.0.txt"
-expect_fail "stale NASL version reference"         "sed -i '0,/NASL 1.0/s//NASL 1.1/' docs/faq.md; echo 'Nova All-purpose Software License, Version 1.1' >> docs/faq.md"
-expect_fail "Licensor treated as owner (Section 6)" "sed -i 's/the Copyright Owner of the original Work retains/the Licensor retains ownership of the original Work, and the owner retains/' LICENSE"
-expect_fail "Section 5 assumes every submitter owns" "mut LICENSE 'does not state or assume that every submitter owns' 'states that every submitter owns'"
-expect_fail "Copyright Owner definition removed"   "sed -i 's/\"Copyright Owner\" shall mean/\"Owner\" shall mean/' LICENSE"
-expect_fail "Section 2 grant no longer limited"    "mut LICENSE 'under the copyright rights that Contributor owns or is legally authorized to license,' 'under all copyright rights,'"
-expect_fail "invented legal entity in README"      "echo 'Copyright owner: Nova Inc.' >> README.md"
-expect_fail "owner placeholder replaced in LICENSE" "mut LICENSE '[ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]' 'Nova'"
-expect_fail "All rights reserved removed"          "sed -i 's/All rights reserved\./Some rights reserved./' LICENSE"
-expect_fail "verbatim reproduction permission removed" "mut LICENSE 'reproduce and distribute verbatim, unmodified copies' 'do nothing with copies'"
-expect_fail "ownership claimed as confirmed in FAQ" "echo 'Ownership has been confirmed.' >> docs/faq.md"
-expect_fail "stale undecided reproduction question" "echo 'Reproduction permission is undecided.' >> docs/open-issues.md"
-expect_fail "stale 'not committed' status line"    "echo 'It has not been committed.' >> docs/versioning.md"
-expect_fail "OSI approval claimed"                 "echo 'NASL is OSI-approved.' >> docs/faq.md"
-expect_fail "SPDX registration claimed"            "echo 'NASL has been assigned an SPDX identifier.' >> README.md"
-expect_fail "legal approval claimed"               "echo 'NASL has been legally approved.' >> docs/faq.md"
-expect_fail "website claimed live"                 "echo 'The official website is live.' >> README.md"
-expect_fail "official website link removed"        "sed -i 's#https://license.novamail.store#https://example.invalid#g' README.md"
-expect_fail "dual-license language added"          "sed -i 's/Throughout this document/You may choose between this License and the MIT License. Throughout this document/' LICENSE"
-expect_fail "competing root license file"          "cp LICENSE COPYING"
-expect_fail "header template differs from Appendix" "sed -i 's/AS IS/AS-IS/' templates/header-hash.txt"
-expect_fail "README link to a required doc removed" "sed -i 's#(docs/faq.md)#(docs/faq-missing.md)#' README.md"
-expect_fail "CI badge points at the wrong workflow" "sed -i 's#workflows/validate.yml/badge.svg#workflows/other.yml/badge.svg#' README.md"
-expect_fail "workflow reverts to deprecated checkout" "sed -i -E 's#actions/checkout@[0-9a-f]{40} +\# v7.0.1#actions/checkout@v4#' .github/workflows/validate.yml"
-expect_fail "workflow stops running the validator"  "sed -i 's#bash tools/validate.sh#echo skipped#' .github/workflows/validate.yml"
-expect_fail "workflow hides failures"               "sed -i 's#run: bash tools/validate.sh#run: bash tools/validate.sh || true#' .github/workflows/validate.yml"
-expect_fail "validation doc states a wrong check count" "sed -i -E 's/[0-9]+ checks/3 checks/g' docs/validation.md"
-expect_fail "document copyright mixed up with software" "mut LICENSE 'Permission to reproduce this document is not permission to modify software that is licensed under it' 'Permission to reproduce this document is permission to modify its software'"
+# ---- Negative fixtures: structure, files, links, references
+expect_fail "docs/faq.md exists" "required file removed (docs/faq.md)" rm docs/faq.md
+expect_fail "LICENSE exists" "missing LICENSE" rm LICENSE
+expect_fail "docs/patent-policy.md exists" "empty required file" ': > docs/patent-policy.md'
+expect_fail "all relative links" "broken internal link" "echo '[x](docs/nope.md)' >> docs/faq.md"
+expect_fail "all relative Markdown links and anchors" "broken anchor" "echo '[x](README.md#no-such-section)' >> docs/faq.md"
+expect_fail "MIT.txt matches SOURCES.md checksum" "reference checksum changed" "sed -i '0,/[0-9a-f]\{64\}/s//0000000000000000000000000000000000000000000000000000000000000000/' references/SOURCES.md"
+expect_fail "MIT.txt matches SOURCES.md checksum" "MIT reference text altered" "echo 'altered' >> references/MIT.txt"
+expect_fail "Apache-2.0.txt matches SOURCES.md checksum" "Apache reference text altered" "echo 'x' >> references/Apache-2.0.txt"
+expect_fail "no competing root license files" "competing root license file" "cp LICENSE COPYING"
+expect_fail "README links to every required document" "README link to a required doc removed" "sed -i 's#(docs/faq.md)#(docs/faq-missing.md)#' README.md"
+
+# ---- Negative fixtures: license identity and text
+expect_fail "LICENSE names Nova All-purpose Software License" "wrong license name" "sed -i 's/Nova All-purpose Software License (NASL)/Nova All-purpose Software Licence (NASL)/g' LICENSE"
+expect_fail "LICENSE identifies Version 1.0" "wrong version in LICENSE" "sed -i 's/Version 1\.0/Version 2.0/g' LICENSE"
+expect_fail "NASL version is 1.0 everywhere" "stale NASL version reference in a doc" "echo 'Nova All-purpose Software License (NASL), Version 1.1' >> docs/faq.md"
+expect_fail "LICENSE has exactly sections 1-11" "duplicated section number" "sed -i 's/^   7\. Trademarks\./   6. Trademarks./' LICENSE"
+expect_fail "LICENSE has exactly sections 1-11" "missing section (Section 7 title changed)" "sed -i 's/^   7\. Trademarks\./   7. Marks./' LICENSE"
+expect_fail "owner placeholder is exact everywhere and the adopter placeholder appears twice" "wrong adopter placeholder" "sed -i '0,/\[COPYRIGHT HOLDER\]/s//[HOLDER NAME]/' LICENSE"
+expect_fail "owner placeholder is exact" "malformed owner placeholder in LICENSE" "sed -i 's/TO BE CONFIRMED BEFORE OFFICIAL RELEASE\]/TO BE CONFIRMED]/' docs/ownership-verification.md"
+expect_fail "no invented legal entity" "owner placeholder replaced with a name" "mut LICENSE '[ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]' 'Nova'"
+expect_fail "no invented legal entity" "invented Nova entity (Inc.)" "echo 'Copyright owner: Nova Inc.' >> README.md"
+expect_fail "no invented legal entity" "invented Nova entity (Holdings, not in the old suffix list)" "echo 'Owned by Nova Holdings.' >> docs/faq.md"
+expect_fail "LICENSE has no NSAL" "NSAL language inside LICENSE" "sed -i 's/Throughout this document/This is the Nova Source Available License. Throughout this document/' LICENSE"
+expect_fail "LICENSE has no NSAL" "NASL defined as the source-available license" "echo 'NASL is the Nova Source Available License.' >> README.md"
+expect_fail "no accidental dual licensing" "MIT-or-Apache language in LICENSE" "sed -i 's/Throughout this document/You may choose between this License and the MIT License. Throughout this document/' LICENSE"
+expect_fail "Section 2: third-party materials" "Section 2 third-party statement altered" "mut LICENSE 'remain subject to their own licenses and terms' 'are covered by this License'"
+expect_fail "Section 2 third-party statement is complete" "Section 2 third-party no-rights sentence removed" "mut LICENSE 'and nothing in this License grants rights in them' 'and may be used freely'"
+expect_fail "Section 2: grant limited" "Section 2 grant no longer limited" "mut LICENSE 'under the copyright rights that Contributor owns or is legally authorized to license,' 'under all copyright rights,'"
+expect_fail "Section 2: irrevocable grant excepts Section 11" "irrevocable without the Section 11 exception" "mut LICENSE 'irrevocable (except as stated in Section 11)' 'irrevocable'"
+expect_fail "Section 5: does not assume" "Section 5 assumes every submitter owns" "mut LICENSE 'does not state or assume that every submitter owns' 'states that every submitter owns'"
+expect_fail "Section 6: no longer says" "Licensor treated as owner (Section 6)" "sed -i 's/the Copyright Owner of the original Work retains/the Licensor retains ownership of the original Work, and the owner retains/' LICENSE"
+expect_fail "Section 1 defines Copyright Owner" "Copyright Owner definition removed" "sed -i 's/\"Copyright Owner\" shall mean/\"Owner\" shall mean/' LICENSE"
+expect_fail "Section 7 claims no trademark registration" "Section 7 registration disclaimer removed" "mut LICENSE 'nothing in this section claims trademark registration or other trademark rights that have not been established' 'the names are registered marks'"
+expect_fail "Section 11 keeps the 30-day cure" "Section 11 cure period changed" "mut LICENSE 'within thirty (30) days' 'within ninety (90) days'"
+expect_fail "Section 11 keeps patent termination outside" "Section 11 patent cure carve-out removed" "mut LICENSE 'is not subject to the cure period in this section' 'is subject to the cure period in this section'"
+expect_fail "Section 3 trigger is filing" "patent trigger changed" "mut LICENSE 'that filing date is the termination date' 'service of the claim is the termination date'"
+
+# ---- Negative fixtures: document copyright and reproduction permission
+expect_fail "LICENSE notice" "All rights reserved removed" "sed -i 's/All rights reserved\./Some rights reserved./' LICENSE"
+expect_fail "LICENSE permits verbatim reproduction" "missing reproduction permission" "mut LICENSE 'reproduce and distribute the official, complete, unmodified text' 'read the text'"
+expect_fail "LICENSE: verbatim reproduction permitted" "reproduction permission wording removed" "mut LICENSE 'Permission is granted to reproduce and distribute verbatim, unmodified copies' 'Nothing is granted for copies'"
+expect_fail "LICENSE excludes altered documents" "altered official statement" "mut LICENSE 'nor distributing an altered document as though it were the official NASL' 'or distributing a changed copy'"
+expect_fail "LICENSE: reproduction permission is not permission" "document copyright mixed up with software" "mut LICENSE 'Permission to reproduce this document is not permission to modify software that is licensed under it' 'Permission to reproduce this document is permission to modify its software'"
+
+# ---- Negative fixtures: claims and status
+expect_fail "ownership stays unconfirmed" "ownership claimed as confirmed" "echo 'Ownership has been confirmed.' >> docs/faq.md"
+expect_fail "no stale settled questions" "stale undecided reproduction question" "echo 'Reproduction permission is undecided.' >> docs/open-issues.md"
+expect_fail "no stale settled questions" "stale 'not committed' status line" "echo 'It has not been committed.' >> docs/versioning.md"
+expect_fail "no unsupported claims" "OSI approval claimed" "echo 'NASL is now OSI-approved.' >> docs/faq.md"
+expect_fail "no unsupported claims" "SPDX registration claimed" "echo 'NASL has been assigned an SPDX identifier.' >> README.md"
+expect_fail "no unsupported claims" "legal approval claimed" "echo 'NASL has been legally approved.' >> docs/faq.md"
+expect_fail "no unsupported claims" "lawyer review claimed (different wording)" "echo 'The text was reviewed by our counsel last week.' >> docs/faq.md"
+expect_fail "no unsupported claims" "website falsely live" "echo 'The official website is live.' >> README.md"
+expect_fail "no unsupported claims" "website falsely live (different wording)" "echo 'The NASL site went live today.' >> README.md"
+expect_fail "no unsupported claims" "trademark falsely cleared" "echo 'The name has been cleared.' >> docs/trademark-review.md"
+expect_fail "README links the official website" "official website link removed" "sed -i 's#https://license.novamail.store#https://example.invalid#g' README.md"
+expect_fail "header templates match" "header template differs from Appendix" "sed -i 's/AS IS/AS-IS/' templates/header-hash.txt"
+expect_fail "CI badge points" "CI badge points at the wrong workflow" "sed -i 's#workflows/validate.yml/badge.svg#workflows/other.yml/badge.svg#' README.md"
+
+# ---- Negative fixtures: workflow
+expect_fail "workflow triggers" "workflow reverts to deprecated checkout" "sed -i -E 's#actions/checkout@[0-9a-f]{40} +\# v7.0.1#actions/checkout@v4#' .github/workflows/validate.yml"
+expect_fail "workflow triggers" "workflow stops running the validator" "sed -i 's#bash tools/validate.sh#echo skipped#' .github/workflows/validate.yml"
+expect_fail "workflow triggers" "workflow skips the regression tests" "sed -i 's#run: bash tools/test-validate.sh#run: echo skipped#' .github/workflows/validate.yml"
+expect_fail "workflow triggers" "workflow hides failures" "sed -i 's#run: bash tools/validate.sh#run: bash tools/validate.sh || true#' .github/workflows/validate.yml"
+expect_fail "workflow triggers" "workflow validator step only commented out" "sed -i 's#^\\( *\\)run: bash tools/validate.sh#\\1run: true\\n\\1\# run: bash tools/validate.sh#' .github/workflows/validate.yml"
+expect_fail "workflow triggers" "workflow step disabled with if: false" "sed -i 's#^\\( *\\)run: bash tools/test-validate.sh#\\1if: false\\n\\1run: bash tools/test-validate.sh#' .github/workflows/validate.yml"
+
+# ---- Negative fixtures: documentation and evidence
+expect_fail "docs/validation.md states the real number of checks" "wrong validation count" "sed -i -E 's/[0-9]+ checks/3 checks/g' docs/validation.md"
+expect_fail "decision register and findings" "decision register row removed" "sed -i '/^| C10 |/d' docs/decision-register.md"
+expect_fail "decision register and findings" "finding closed without evidence" "sed -i '0,/| C5 | VERIFIED INTERNALLY/s//| C5 | CLOSED/' docs/legal-review-findings.md"
+expect_fail "ownership evidence table" "ownership row Verified without a verifier" "sed -i '0,/| Not provided | Not provided | None | None |/s//| Not provided | Verified | None | None |/' docs/ownership-verification.md"
+expect_fail "release gates A to J" "release gate passed without evidence" "sed -i 's/^| G | Website | Open |/| G | Website | Passed |/' docs/release-readiness.md"
+expect_fail "release gates A to J" "release gate removed" "sed -i '/^| J |/d' docs/release-readiness.md"
+expect_fail "trademark review has a search record" "trademark search record removed" "sed -i '/^| Date | Database or source/d' docs/trademark-review.md"
+expect_fail "audit inventory" "file missing from the audit inventory" "echo x > docs/extra-unlisted.md"
+expect_fail "audit inventory" "audit lists a file that does not exist" "rm templates/header-xml.txt"
+
+# ---- Positive fixtures: valid variations that must be accepted
+expect_pass "license text reflowed to a different line width" "python3 - <<'PY'
+import re
+s=open('LICENSE',encoding='utf-8').read()
+s=s.replace('under the copyright rights that Contributor owns or is\n      legally authorized','under the copyright rights that Contributor\n      owns or is legally authorized')
+open('LICENSE','w',encoding='utf-8').write(s)
+PY"
+expect_pass "negated status sentences are not claims" "printf '%s\n' 'The website has not been verified. NASL is not OSI-approved and has no legal approval. Qualified legal review has not been performed.' >> docs/faq.md"
+expect_pass "a question about lawyer review is not a claim" "printf '\n## Was it reviewed by a lawyer?\n\nNo.\n' >> docs/faq.md"
+expect_pass "lifecycle state names mentioning legal review are not claims" "printf '%s\n' 'Lifecycle states include legally reviewed candidate.' >> docs/versioning.md"
+expect_pass "the word company in lower case is not an invented entity" "printf '%s\n' 'Ask the Nova company for details.' >> docs/faq.md"
+expect_pass "a new document with a valid link and anchor" "printf '# Extra\n\n[ok](../README.md#contents)\n' > docs/extra.md; sed -i 's/^| \`docs\/faq.md\` |/| \`docs\/extra.md\` | Extra | Yes | VERIFIED | none | test | none |\n| \`docs\/faq.md\` |/' docs/full-repository-audit.md"
+expect_pass "workflow gains an extra harmless comment" "sed -i '1i # extra comment' .github/workflows/validate.yml"
 
 # Restoring correct content must pass again.
 n=$((n + 1))

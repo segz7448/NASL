@@ -15,6 +15,9 @@ fail=0
 total=0
 passed=0
 x() { python3 tools/validate_extra.py "$@"; }
+# SHA-256 that works with GNU coreutils (sha256sum) and BSD/macOS (shasum).
+sha() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d" " -f1; else shasum -a 256 "$1" | cut -d" " -f1; fi; }
+export -f sha 2>/dev/null || true
 check() { # check <description> <command...>
   local desc="$1"; shift
   total=$((total + 1))
@@ -45,6 +48,8 @@ for f in LICENSE README.md NOTICE CHANGELOG.md CONTRIBUTING.md SECURITY.md \
          .github/ISSUE_TEMPLATE/license-text.md \
          docs/ownership-verification.md docs/legal-review-findings.md \
          docs/trademark-review.md docs/release-readiness.md \
+         docs/full-repository-audit.md docs/license-analysis.md \
+         docs/decision-register.md \
          tools/validate.sh tools/validate_extra.py tools/test-validate.sh; do
   check "$f exists and is non-empty" test -s "$f"
 done
@@ -67,11 +72,11 @@ check "no competing root license files" \
 echo "== Reference integrity =="
 check "MIT.txt matches SOURCES.md checksum" bash -c '
   recorded=$(grep "MIT.txt" references/SOURCES.md | grep -o "[0-9a-f]\{64\}")
-  actual=$(sha256sum references/MIT.txt | cut -d" " -f1)
+  actual=$(sha references/MIT.txt)
   test -n "$recorded" && test "$recorded" = "$actual"'
 check "Apache-2.0.txt matches SOURCES.md checksum" bash -c '
   recorded=$(grep "Apache-2.0.txt" references/SOURCES.md | grep -o "[0-9a-f]\{64\}")
-  actual=$(sha256sum references/Apache-2.0.txt | cut -d" " -f1)
+  actual=$(sha references/Apache-2.0.txt)
   test -n "$recorded" && test "$recorded" = "$actual"'
 check "MIT.txt is the real MIT grant" \
   grep -q "Permission is hereby granted, free of charge" references/MIT.txt
@@ -99,7 +104,8 @@ check "all relative links resolve" bash -c '
     grep -o "](\([^) )]*\))" "$f" | sed "s/^](//; s/)$//" | while read -r link; do
       case "$link" in
         http*|"#"*|"mailto:"*) ;;
-        *) test -e "$d/$link" || { echo "broken: $f -> $link"; exit 1; } ;;
+        *) target="${link%%#*}"
+           test -z "$target" || test -e "$d/$target" || { echo "broken: $f -> $link"; exit 1; } ;;
       esac
     done || bad=1
   done < <(find . -name "*.md" -not -path "./references/*" -print0)
@@ -186,6 +192,19 @@ check "workflow triggers, permissions, pinned maintained checkout, no hidden fai
 check "workflow file is valid YAML when a parser is available" bash -c '
   python3 -c "import yaml" 2>/dev/null || exit 0
   python3 -c "import yaml,sys; yaml.safe_load(open(\".github/workflows/validate.yml\"))"'
+
+echo "== Audit-round checks: decisions, evidence, gates, trademark, inventory =="
+check "LICENSE has no NSAL or source-available language; NASL is never merged with NSAL" x no-nsal
+check "owner placeholder is exact everywhere and the adopter placeholder appears twice" x placeholder
+check "Section 2 third-party statement is complete" x sec-has 2 "nothing in this License grants rights in them"
+check "Section 7 claims no trademark registration" x sec-has 7 "nothing in this section claims trademark registration or other trademark rights that have not been established"
+check "Section 11 keeps the 30-day cure and reinstatement" x sec-has 11 "within thirty (30) days after the date You become aware of it, Your rights are automatically reinstated"
+check "Section 11 keeps patent termination outside the cure period" x sec-has 11 "is not subject to the cure period in this section"
+check "decision register and findings reconciliation are complete, none closed without evidence" x register
+check "ownership evidence table is complete and nothing is Verified without a verifier" x ownership-table
+check "release gates A to J are present and none passes without evidence" x gates
+check "trademark review has a search record, says not cleared, requires professional clearance" x trademark
+check "audit inventory lists exactly the files in the repository with valid statuses" x audit
 
 echo "== Validation documentation matches this script =="
 check "docs/validation.md states the real number of checks ($((total + 1)))" \
