@@ -35,6 +35,6 @@ Changes of state are recorded in `CHANGELOG.md`.
 
 ## Current status
 
-NASL 1.0 is a **draft**. It has not been committed, tagged, published,
-or officially released. No OSI approval, SPDX identifier, or legal
+NASL 1.0 is a **draft**. It has not been tagged, published, or
+officially released. No OSI approval, SPDX identifier, or legal
 approval exists or is claimed.

@@ -2,14 +2,19 @@
 
 ## Who owns the copyright in the NASL license text?
 
-Not yet confirmed. The LICENSE has a marked placeholder for the owner.
-See `docs/open-issues.md`.
+Nova is the intended copyright owner of the NASL license document. That
+is not yet verified: Nova's exact registered legal name and the
+ownership basis are unconfirmed, and the LICENSE keeps a marked
+placeholder until they are. See `docs/ownership-verification.md`.
 
 ## Can I copy the NASL text into my project?
 
-Yes. You may reproduce and distribute the official, complete, unmodified
-text verbatim to adopt NASL. You may not alter it or present an altered
-text as the official NASL, and the permission grants no trademark rights.
+Yes. The NASL text is protected by copyright, and you may reproduce and
+distribute the official, complete, unmodified text verbatim to adopt NASL.
+You may not alter it or present an altered text as the official NASL, and
+the permission grants no trademark rights. That permission concerns the
+license document only. It is separate from the permissions NASL gives you
+for the software released under it.
 
 ## What is NASL?
 
@@ -66,15 +71,25 @@ the violation within 30 days of becoming aware of it and your rights are
 reinstated as of the fix date (Section 11). People who received the
 software from you keep their own rights while they comply.
 
+## What is the difference between a Licensor and the copyright owner?
+
+The Licensor is the copyright owner or someone the owner authorized to
+grant the License. An authorized Licensor does not become the owner by
+licensing, and it grants only rights the owner has authorized (Sections
+1, 2, 6).
+
 ## Do I own my modifications?
 
-Yes. NASL transfers no ownership (Section 6). You own what you
-independently author; the original owners keep what they own.
+Yes, to the extent you own them. NASL transfers no ownership (Section
+6). You own what you independently author; the original owners keep what
+they own.
 
 ## If I contribute to a NASL project, do I lose my copyright?
 
 No. Submitting a contribution licenses it under NASL; it does not assign
-it (Section 5). You keep your copyright.
+it (Section 5). The copyright owner keeps ownership. If you submit
+something as an employee or contractor, you license only the rights you
+are authorized to license, and the actual owner keeps the rest.
 
 ## Can I call my product "NASL-powered" or use the Nova name?
 
@@ -82,6 +97,15 @@ No, not as branding. Section 7 keeps "Nova", "Nova All-purpose Software
 License", "NASL", and contributor marks out of product branding.
 Ordinary attribution, saying your project is licensed under NASL 1.0, is
 fine.
+
+## Is NASL compatible with other licenses?
+
+Unknown. No compatibility analysis has been done and none is claimed.
+Check each combination yourself or with counsel.
+
+## Where is the official NASL website?
+
+https://license.novamail.store
 
 ## Is NASL OSI-approved? Does it have an SPDX identifier?
 

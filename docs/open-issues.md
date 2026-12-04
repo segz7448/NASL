@@ -1,24 +1,28 @@
 # Open issues for NASL 1.0
 
 The full-name question is resolved: the official name is the **Nova
-All-purpose Software License (NASL)**. The issues below remain open. None
-of them is decided in the draft, and nothing here invents legal facts.
+All-purpose Software License (NASL)**. The reproduction-permission and
+copyright-owner-intent policy is also decided (item 1). The issues below
+remain open, and nothing here invents legal facts. Clause-level detail
+is in `docs/legal-review-findings.md`.
 
 ## Ownership and authority
 
-1. **Ownership of the copyright in the NASL license text.** The LICENSE
-   now carries a copyright notice with a placeholder owner, plus a
-   verbatim-reproduction permission for adopters. The actual owner is not
-   confirmed and must be supplied by the project owner before official
-   release. No entity has been invented.
-2. **Legal identity of the publishing entity.** The project owner is
-   described as "Nova", subject to verification of the appropriate legal
-   identity and ownership details. The legal entity behind Nova is not
-   verified.
-3. **Authority to publish and maintain NASL.** Who is authorized to approve
-   versions, accept legal-text changes, and act for the project is defined
-   as the project owner in `docs/project-governance.md`, but the person or
-   entity behind that role is not yet recorded.
+1. **Confirmation of ownership of the NASL license text.** Decided
+   policy: the NASL text is protected by copyright; Nova is the
+   intended copyright owner; verbatim reproduction of the complete,
+   unchanged text is permitted for adoption; altered versions cannot be
+   presented as the official NASL; no trademark rights are granted.
+   Still open: Nova's exact registered legal name, and the ownership
+   basis (employment, work made for hire, assignment, or other). The
+   LICENSE keeps the placeholder `[ACTUAL COPYRIGHT OWNER - TO BE
+   CONFIRMED BEFORE OFFICIAL RELEASE]`. See
+   `docs/ownership-verification.md`.
+2. **Legal identity of the publishing entity.** "Nova" is a brand name
+   here. The registered legal entity behind it is not verified.
+3. **Authority to publish and maintain NASL.** The project owner role is
+   defined in `docs/project-governance.md`, but the person or entity
+   behind that role is not yet recorded.
 
 ## Legal review items
 
@@ -31,8 +35,11 @@ of them is decided in the draft, and nothing here invents legal facts.
    should confirm the clarifications do not narrow or widen the grant
    unintentionally.
 6. **Contribution provision review.** Section 5 is drafted as a license,
-   not an assignment. A lawyer should confirm it cannot be read as a CLA or
-   a transfer, and that it is enough for the project's needs.
+   not an assignment, and recognizes that submitters may be employees,
+   contractors, or representatives who do not own what they submit. A
+   lawyer should confirm it cannot be read as a CLA or a transfer. Policy
+   decision: whether to require submitters to represent that they own or
+   may license their contribution.
 7. **Termination and cure review.** Section 11 is new drafting (no direct
    model in MIT or Apache 2.0). The 30-day cure measured from awareness,
    and reinstatement as of the cure date, need legal review.
@@ -53,3 +60,18 @@ of them is decided in the draft, and nothing here invents legal facts.
     pursued, it is a separate owner decision after legal review.
 13. **SPDX registration.** Not requested, not assigned, not claimed. Same
     handling as OSI.
+
+## Drafting items added by the Licensor and ownership review
+
+14. **Sublicense versus direct license.** Section 2 permits sublicensing,
+    while Section 11 and the guides treat recipients as holding rights
+    under the License. Owner decision and legal review needed
+    (`docs/legal-review-findings.md` A8).
+15. **Patent rights after a Section 4 violation.** Whether violating the
+    conditions should end the patent license is not clearly decided
+    (finding C2).
+16. **Descriptive trademark use.** Whether "Licensed under NASL" is
+    clearly permitted under Section 7 (finding C7).
+17. **Authorized-agent grant effect.** Counsel should confirm that a
+    grant by an authorized Licensor is effective as the Copyright Owner's
+    grant (finding A2).

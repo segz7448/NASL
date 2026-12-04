@@ -46,6 +46,15 @@ The portions of the original work you carry into your derivative remain
 under NASL, and recipients get rights in those portions from the
 original copyright owners under NASL.
 
+## Not the same as copying the license text
+
+Section 4 concerns copies of the licensed software. Reproducing the NASL
+license document itself is covered by a separate permission at the end
+of `LICENSE`: complete, unchanged copies only, no altered text presented
+as official NASL, no trademark rights. Neither permission substitutes for
+the other. Third-party materials in your distribution keep their own
+licenses.
+
 ## Practical checklist
 
 - [ ] LICENSE file included in the distribution.

@@ -1,5 +1,9 @@
 # Adopting NASL 1.0 in your project
 
+NASL 1.0 is currently a draft and has not been released or reviewed by a
+lawyer. Adopt it with that in mind. The official website is
+https://license.novamail.store.
+
 This guide walks through adopting the Nova All-purpose Software License
 (NASL), Version 1.0. The controlling text is the `LICENSE` file in the
 root of this project; this guide explains it but does not replace it.
@@ -32,6 +36,13 @@ official, complete, unmodified NASL text for adoption (see the final
 section of LICENSE). Filling in the placeholders is expected. Altering
 the license text, or distributing an altered document as "NASL", is not
 covered by that permission.
+
+Two different copyrights are involved. The NASL document is protected by
+copyright (Nova is the intended owner, not yet verified), and you may
+reproduce it unchanged to adopt the license. The software you release
+under NASL is yours (or its actual owner's), and the permissions NASL
+grants to its recipients are a separate matter from the permission to
+copy the license text.
 
 ## Step 3: optionally add source file headers
 
@@ -69,6 +80,21 @@ attribution notices into your distributions (Section 4d).
   product brand.
 - Accept the warranty disclaimer and liability limit (Sections 8 and 9).
 
+## Third-party dependencies
+
+Dependencies and bundled third-party material keep their own licenses.
+NASL does not grant rights in them (Section 2). Check each dependency's
+license and obligations separately, and do not assume compatibility
+between NASL and any other license.
+
+## Referencing NASL in your documentation
+
+For example: "Licensed under the Nova All-purpose Software License
+(NASL), Version 1.0. See the LICENSE file." Do not alter the license text
+to add project-specific terms; put them in your own documents. To mark
+your changes to someone else's NASL-licensed files, use change notices in
+those files (Section 4b), not edits to the license document.
+
 ## Common mistakes to avoid
 
 - Replacing the LICENSE file with only a source header.
@@ -77,3 +103,7 @@ attribution notices into your distributions (Section 4d).
 - Assuming the copyright placeholder names the NASL authors. It names
   your project.
 - Assuming adoption transfers ownership. It does not (Section 6).
+- Editing the license text and still calling it NASL. Altered versions
+  must not be presented as the official NASL.
+- Confusing permission to copy the license text with permission to modify
+  the software it covers. They are separate.

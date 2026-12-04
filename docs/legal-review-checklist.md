@@ -1,7 +1,8 @@
 # Legal review checklist for NASL 1.0
 
 For the qualified intellectual property lawyer reviewing NASL 1.0 before
-any official release. Each item names the section to read and the
+any official release. Clause-level drafting findings are in
+`docs/legal-review-findings.md`. Each item names the section to read and the
 question to answer. Nothing in the project claims this review has
 happened.
 
@@ -27,6 +28,19 @@ happened.
 - [ ] Document versus software copyright: confirm the copyright notice
       correctly distinguishes Nova's copyright in the NASL document
       from the copyright of software adopters in their own software.
+
+## Licensor, authority, and ownership (Sections 1, 2, 5, 6)
+
+- [ ] Do the "Copyright Owner" and "Licensor" definitions keep copyright
+      ownership and authority to grant clearly separate, and do Sections
+      2, 5, and 6 stay consistent with them?
+- [ ] Is a grant by an authorized Licensor effective as the Copyright
+      Owner's grant, as Section 2 states?
+- [ ] Does Section 5 correctly handle submitters who are employees,
+      contractors, or representatives, with no unintended assignment?
+      Should submitters be required to represent that they own or may
+      license a contribution (policy decision)?
+- [ ] Is the Section 2 third-party materials paragraph adequate?
 
 ## Grants
 
@@ -99,5 +113,6 @@ happened.
       verbatim reproduction permission, no alteration, no trademark
       grant) work as intended? Confirm alongside Nova's exact
       registered legal name for the notice.
-- [ ] Does the rewritten Section 6 last sentence avoid giving Nova, the
-      Licensor, or Contributors any ownership of adopters' software?
+- [ ] Does Section 6 avoid giving Nova, the Licensor, or Contributors
+      any ownership of adopters' software, and avoid treating an
+      authorized Licensor as the owner?

@@ -8,7 +8,8 @@ open items are listed at the end.
 
 - **Project owner.** The owner of the NASL project, described in the
   project brief as Nova, subject to verification of the appropriate
-  legal identity and ownership details. The owner approves license-text
+  legal identity and ownership details. Nova is the intended, not yet
+  verified, copyright owner of the NASL text. The owner approves license-text
   changes, new versions, legal review outcomes, and official releases.
 - **Maintainers.** People the owner authorizes to review and merge
   routine changes (documentation, templates, validation, typos).
@@ -48,12 +49,17 @@ an ambiguous patent trigger). They get priority review by the owner.
 
 Per Section 5 of the license: submissions are licensed under NASL unless
 the contributor states otherwise; submission is a license, not an
-assignment. The project does not operate a CLA and claims no commercial
+assignment, and a submitter grants only rights it owns or is authorized
+to license. A pull request alone never changes the official license
+text: only explicit project owner approval, recorded with a version
+decision, does. The project does not operate a CLA and claims no commercial
 relicensing rights.
 
 ## Open organizational information (owner to supply)
 
-- The legal identity behind "Nova" and its registration details.
+- The legal identity behind "Nova" and its registration details, and the
+  basis on which Nova owns the copyright in the NASL text
+  (`docs/ownership-verification.md`).
 - Who is authorized to act as project owner in practice.
 - Governing law and venue, if the owner wants them specified.
 - How legal review will be engaged and recorded.
