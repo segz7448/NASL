@@ -51,6 +51,39 @@ the change still needs counsel review where marked.
 | C14 | all | International application: moral rights, statutory warranties, non-waivable liability, perpetual irrevocable grants, and "work made for hire" concepts differ by jurisdiction. | Provisions may not work as written everywhere. | None. Needs jurisdiction-specific review. | No | Yes | Yes | Open |
 | C15 | all | Compatibility with other licenses is not assessed. | Adopters may combine code under incompatible terms. | Documents state that compatibility must be assessed individually and that none is claimed. | Yes (docs) | No | Yes for any claim | Corrected in docs |
 
+## Reconciliation against the current LICENSE
+
+Each open finding was re-read against the `LICENSE` at the audit commit
+(see [full-repository-audit.md](full-repository-audit.md)). Allowed
+statuses: CORRECTED IN DRAFT, VERIFIED INTERNALLY, OWNER DECISION
+REQUIRED, EXTERNAL EVIDENCE REQUIRED, COUNSEL REVIEW REQUIRED, CLOSED
+(only with closure evidence). No finding is CLOSED. "Verified" below
+means the project re-read its own text. It is not legal review.
+
+| ID | Current status | What the current text shows | Next step |
+| --- | --- | --- | --- |
+| A1 to A4, A6, A7 | CORRECTED IN DRAFT | The defined term "Copyright Owner" and the limiting sentences are present in Sections 1, 2, 5 and 6. | Counsel confirmation. |
+| A5 | OWNER DECISION REQUIRED | Section 5 has no representation. | [Decision register](decision-register.md), A5. |
+| A8 | OWNER DECISION REQUIRED, COUNSEL REVIEW REQUIRED | Section 2 grants "to You" and lists "sublicense". Section 11 protects compliant recipients. | A8 in [license-analysis.md](license-analysis.md). |
+| B1, B2 | CORRECTED IN DRAFT | Notice and reproduction wording present at the end of `LICENSE`. | Counsel confirmation. |
+| B3 | EXTERNAL EVIDENCE REQUIRED | Owner placeholder still in `LICENSE`. | [Ownership verification](ownership-verification.md). |
+| B4 | VERIFIED INTERNALLY | The text says filling the placeholders is not a modification. | None. |
+| C1 | COUNSEL REVIEW REQUIRED | Trigger and scope as described in the finding. Unchanged. | Decision register C1. |
+| C2 | OWNER DECISION REQUIRED, COUNSEL REVIEW REQUIRED | Unchanged. | Decision register C2. |
+| C3 | COUNSEL REVIEW REQUIRED | Hosted-provision sentence unchanged. Examples written. | Section 4 examples in the analysis. |
+| C4 | COUNSEL REVIEW REQUIRED | 4(c) is limited to Source form of Derivative Works. Examples written. | Section 4 examples in the analysis. |
+| C5 | VERIFIED INTERNALLY | Section 2 opens "Subject to the terms and conditions of this License", so the no-extra-permission sentence is qualified. | Counsel may still prefer a clearer sentence. |
+| C6 | CORRECTED IN DRAFT | Third-party paragraph present in Section 2. | None. |
+| C7 | OWNER DECISION REQUIRED, COUNSEL REVIEW REQUIRED | Section 7 has no express permission for the adopter statement. | Decision register C7. |
+| C8 | COUNSEL REVIEW REQUIRED | Unchanged. | Jurisdiction review. |
+| C9 | OWNER DECISION REQUIRED, COUNSEL REVIEW REQUIRED | Section 9 names Contributors only. | Decision register C9. |
+| C10 | OWNER DECISION REQUIRED, COUNSEL REVIEW REQUIRED | Apache indemnity condition kept. | Decision register C10. |
+| C11 | OWNER DECISION REQUIRED, COUNSEL REVIEW REQUIRED | Timeline in the analysis shows the gap. | Decision register C11. |
+| C12 | OWNER DECISION REQUIRED | Survival list is 1, 6, 7, 8, 9, 10, 11. | Decision register C12. |
+| C13 | OWNER DECISION REQUIRED, COUNSEL REVIEW REQUIRED | No governing law. No jurisdiction invented. | Decision register C13. |
+| C14 | COUNSEL REVIEW REQUIRED | No analysis by jurisdiction exists. | Counsel. |
+| C15 | CORRECTED IN DRAFT | Docs claim no compatibility. | None. |
+
 ## What this review cannot settle
 
 Enforceability, jurisdiction-specific effect, and the adequacy of any

@@ -25,7 +25,8 @@ and an earlier state never proves a later one.
 3. **Legal-review candidate.** Sent to a qualified intellectual property
    lawyer. The review checklist is `docs/legal-review-checklist.md`.
 4. **Legally reviewed candidate.** Legal review is complete and its
-   outcome is recorded in `docs/project-governance.md` records.
+   outcome is recorded as described under Legal review in
+   `docs/project-governance.md`.
 5. **Owner-approved release.** The project owner has explicitly approved
    the reviewed text for release.
 6. **Official NASL release.** Published with a version tag. Only at this

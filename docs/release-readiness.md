@@ -9,7 +9,7 @@ marked "Done" are verified in this repository; everything else is open.
 | 1 | Final operative license text | Open | Draft text exists. Owner review and legal review must settle it (`docs/legal-review-findings.md`). |
 | 2 | Copyright owner confirmation | Open | `docs/ownership-verification.md`. Owner not yet confirmed; placeholder remains in LICENSE. |
 | 3 | Ownership documentation | Open | Employment, work made for hire, assignment, or other basis, as the owner supplies. |
-| 4 | Trademark review | Open | `docs/trademark-review.md`. |
+| 4 | Trademark review | Open | `docs/trademark-review.md`. A preliminary search found conflicts for "NASL"; professional clearance is required. |
 | 5 | Qualified legal review | Open | `docs/legal-review-checklist.md`. Not performed. |
 | 6 | Documentation completion | Done for this draft | README, guides, policies, review documents are present and cross-checked by `tools/validate.sh`. Must be re-checked after any legal change. |
 | 7 | Automated validation | Done for this draft | `tools/validate.sh`. Proves consistency only (`docs/validation.md`). |
@@ -26,3 +26,22 @@ marked "Done" are verified in this repository; everything else is open.
 Do not create a tag, GitHub release, website, or announcement without
 explicit authorization from the project owner. The lifecycle is in
 `docs/versioning.md`.
+
+## Release gates
+
+An official release needs every gate below to pass with named
+evidence. No gate passes because tests or CI are green. Each gate
+records its evidence, who verified it and when. All are open now.
+
+| Gate | Requirement | Status | Evidence needed | Evidence today |
+| --- | --- | --- | --- | --- |
+| A | Technical validation | Open | `tools/validate.sh` and `tools/test-validate.sh` pass on the release commit, and the CI run is linked. | The audit ran both locally (see `docs/full-repository-audit.md`). A release-commit run does not exist yet. |
+| B | Documentation consistency | Open | README, guides, findings and register agree with the final text. | Checked by the validator for consistency only. Manual read needed at release. |
+| C | Owner decisions | Open | A written owner decision for each entry in `docs/decision-register.md`. | None recorded. |
+| D | Ownership evidence | Open | Every row of the checklist in `docs/ownership-verification.md` is Verified. | None provided. |
+| E | Trademark clearance | Open | Official register searches and professional clearance (`docs/trademark-review.md`). | Preliminary search only. Conflicts found for "NASL". |
+| F | Legal review | Open | Written review by a qualified lawyer, and resolution of the counsel items. | Not performed. |
+| G | Website | Open | DNS, HTTPS with a valid certificate, the canonical license text, version 1.0, and content matching this repository. | On 2026-12-04 at 7:11 AM PST, `license.novamail.store` had no DNS record (name not found), so nothing could be fetched. The apex `novamail.store` resolved and answered with HTTP 200. The site is not verified. |
+| H | Canonical download | Open | A downloadable `LICENSE` at a stable URL whose checksum equals the repository file. | Not available. Depends on gate G. |
+| I | Archive integrity | Open | Checksums published for the release archive. | No archive exists. |
+| J | Owner authorization | Open | Explicit written owner approval to tag, release, publish and announce. | None. |

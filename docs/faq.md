@@ -123,3 +123,20 @@ NASL (Nova All-purpose Software License) is permissive. NSAL (Nova
 Source Available License) is a separate, source-available project with a
 commercial permission requirement. The two share no terms and neither
 changes the other.
+
+## Can I ship a binary built from NASL software?
+
+Yes. Give recipients a copy of the License with the binary, for example
+in an about screen, a `licenses` folder or the installer, and carry
+applicable NOTICE text where notices normally appear (Section 4). Source
+notices (4c) are limited to the Source form of Derivative Works.
+
+## Does NASL cover my dependencies?
+
+No. Third-party software keeps its own license, and NASL grants no
+rights in it (Section 2). Check each dependency separately.
+
+## How do I report a defect in the license or the docs?
+
+Open an issue with the license-text or documentation template. A report
+does not change the license; changes need owner authorization.

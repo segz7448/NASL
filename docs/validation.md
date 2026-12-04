@@ -6,12 +6,16 @@ approval, and nothing here claims legal review has occurred.
 
 ## 1. What runs
 
-- `tools/validate.sh` runs 105 checks. It calls `tools/validate_extra.py`
+- `tools/validate.sh` runs 119 checks. It calls `tools/validate_extra.py`
   for the wording checks that need more than a one-line `grep`.
 - `tools/test-validate.sh` runs regression tests for the validator. For
-  each deliberate defect it copies the repository to a temporary
-  directory, applies the defect, and requires `tools/validate.sh` to
-  fail. It also checks that the untouched copy passes and that restoring
+  each deliberate defect (a negative fixture) it copies the repository to
+  a temporary directory, applies the defect, and requires
+  `tools/validate.sh` to fail with the check that is meant to catch it,
+  so an unrelated failure cannot make a test pass. Positive fixtures are
+  valid variations (a reflowed license, negated status sentences, a
+  question about lawyer review, a new valid document) that must be
+  accepted, which guards against false positives. It also checks that the untouched copy passes and that restoring
   correct content passes again. The real working tree is never changed.
 - The GitHub Actions workflow `.github/workflows/validate.yml` runs both
   on every push and pull request.
@@ -31,6 +35,9 @@ approval, and nothing here claims legal review has occurred.
 | Links | Every relative Markdown link and anchor resolves; the README links to every required document. |
 | Templates | The four header templates match the Appendix notice. |
 | Workflow | Triggers on push and pull request, read-only permissions, runs the validator and the regression tests, uses a maintained (Node 24) checkout pinned to a full commit SHA, and hides no failures. |
+| Decisions and evidence | The decision register has one complete row for each of A5, A8, C1, C2, C7, C9, C10, C11, C12 and C13. No finding is marked closed. The ownership evidence table has its columns and no row is Verified without a verifier and date. Release gates A to J are present and each is Open or Passed with named evidence. The trademark record table exists, says not cleared, and requires professional clearance. |
+| Inventory | `docs/full-repository-audit.md` lists exactly the files in the repository, each with a valid status, and states the starting SHA and audit date. |
+| NSAL and placeholders | `LICENSE` has no NSAL or source-available wording. The owner placeholder is exact wherever quoted. The adopter placeholder appears exactly twice in `LICENSE`. |
 | Documentation | This file states the real number of checks. |
 
 ## 3. What the checks cannot prove

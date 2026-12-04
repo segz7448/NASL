@@ -107,3 +107,16 @@ those files (Section 4b), not edits to the license document.
   must not be presented as the official NASL.
 - Confusing permission to copy the license text with permission to modify
   the software it covers. They are separate.
+
+## Worked examples
+
+- **Closed-source app.** You build a paid desktop app that uses a
+  NASL-licensed library. Keep your own code closed. Ship the License text
+  and applicable NOTICE text with the app (about screen or `licenses`
+  folder). Do not use "Nova" or "NASL" as your product brand.
+- **Binary distribution.** You compile a NASL-licensed tool and publish
+  the binary. Include the License text next to the download. If you
+  changed the source and also distribute it, mark the changed files.
+- **Third-party dependency.** Your NASL project depends on a library under
+  another license. That library keeps its license. List it in your own
+  notices and check its terms. NASL does not say the two are compatible.

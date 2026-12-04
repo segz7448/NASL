@@ -1,7 +1,9 @@
 # Trademark and naming review
 
-Status: **not cleared.** No trademark search has been run for this
-project, and no clearance, registration, or exclusive right is claimed.
+Status: **not cleared. Conflicts found for "NASL" (other owner, other
+goods). Professional clearance required.** A preliminary public-web
+search was run on 2026-12-04 (record below). It is not a clearance, and
+no registration or exclusive right is claimed for any name here.
 
 ## Names in use
 
@@ -11,6 +13,26 @@ project, and no clearance, registration, or exclusive right is claimed.
 | NASL | License abbreviation; Section 7 | Short acronym; may collide with other organizations' names or marks. |
 | Nova All-purpose Software License | Full license name | Combination with "Nova" and "License" should be searched as a whole. |
 | license.novamail.store | Official website | Depends on the company domain. |
+
+## Preliminary search record
+
+Run on 2026-12-04 by the project using web search and page fetches. It
+is not a professional search. The official USPTO search tool
+(https://tmsearch.uspto.gov) is an interactive application, and the
+project's tooling could fetch only its information page, so **no query
+was run in an official trademark database.** Results came from public
+mirrors of registry data and from web search.
+
+| Date | Database or source | Term | Result | Limits |
+| --- | --- | --- | --- | --- |
+| 2026-12-04 | Web search | NASL (trademark, USPTO) | Conflicts found. Registration 4158901 for NASL is held by North American Soccer League, LLC (Justia mirror, https://trademarks.justia.com/852/93/nasl-85293463.html): goods "soccer balls", class 28, status "Section 8 & 15 accepted and acknowledged". Registration 4396441 for NASL (https://trademarks.justia.com/778/73/nasl-77873687.html) shows status "Cancelled - Section 8". Other NASL records were listed (Trademarkia 85979187 and 77873695, Canadian record 1479164) and were not read. The North American Soccer League also runs a site at nasl.com. | Mirror data, not the official register. Goods are sports goods and services, not software, so a conflict in the software class is not shown, but it is not ruled out. Likelihood of confusion is a legal judgment this project does not make. Other countries and common-law use not searched. |
+| 2026-12-04 | Web search | "Nova All-purpose Software License" | No mark or license of that exact name found in the first results. Other licenses and terms that use the word Nova were found. | A web search is not a registry search. Inconclusive. |
+| 2026-12-04 | Web search | Nova | Not searched in depth. The word is very common, including in software. | Inconclusive. Needs a professional search by class and country. |
+| not performed | USPTO, EUIPO, WIPO, UKIPO, CIPO registers | all three terms | Not performed by this project. | Required before release. |
+
+Classification used here: NASL is **conflicts found, professional
+clearance required**. The full name and "Nova" are **inconclusive**. An
+official register search has **not been performed**.
 
 ## What is needed
 

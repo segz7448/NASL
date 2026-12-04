@@ -38,6 +38,32 @@ proof of a copyright assignment.
    placeholder, in `LICENSE`, and a matching update of any document that
    quotes it.
 
+## Evidence checklist
+
+Every row is open until evidence is shown and a named person records
+it. Status values: Not provided, Provided (unverified), Verified,
+Not applicable. Nothing in this table is filled in by guess. No private
+contract, signature or identity document belongs in this public
+repository: record only where the evidence is kept and who checked it.
+
+| Evidence item | Why required | Evidence location | Status | Verified by | Verification date |
+| --- | --- | --- | --- | --- | --- |
+| Exact registered legal name of the owner | The notice cannot name an owner that is only a brand. | Not provided | Not provided | None | None |
+| Legal form and jurisdiction of registration | Governs which law applies to ownership and to any governing-law choice. | Not provided | Not provided | None | None |
+| Registration number or equivalent public record | Shows the entity exists. Public registers can be cited without private data. | Not provided | Not provided | None | None |
+| Record of who authored the NASL text | Authorship decides who the first owner is. | Not provided | Not provided | None | None |
+| Contributions by others, including drafting assistance | Others may hold rights or need a license or assignment. | Not provided | Not provided | None | None |
+| Employment within scope, or a signed work-for-hire agreement where the law allows it | One possible ownership basis. | Not provided (kept privately by the owner if it exists) | Not provided | None | None |
+| Signed written assignment | Another possible basis. | Not provided (kept privately by the owner if it exists) | Not provided | None | None |
+| Other valid ownership arrangement | Covers any other basis. | Not provided | Not provided | None | None |
+| Authority of the person approving publication | Publication binds the owner. | Not provided | Not provided | None | None |
+| Treatment of MIT and Apache 2.0 influence | The draft was prepared with reference to those texts (see `NOTICE`). Counsel should confirm the attribution is adequate. | `NOTICE`, `references/SOURCES.md` | Provided (unverified) | None | None |
+| Final notice text with the exact legal name | Replaces the placeholder in `LICENSE` and every document that quotes it. | Not provided | Not provided | None | None |
+
+The profile page of the repository owner on GitHub shows a company field.
+That is profile text only. It is not used here as a legal name or as
+evidence of ownership.
+
 ## What the repository does meanwhile
 
 - States that Nova is the intended owner and that this is unverified.

@@ -26,10 +26,12 @@ is in `docs/legal-review-findings.md`.
 
 ## Legal review items
 
-4. **Trademark and name clearance.** No trademark search was run on "NASL",
-   "Nova", or "Nova All-purpose Software License". Section 7 reserves the
-   names but claims no registration. Clearance is needed before a public
-   release.
+4. **Trademark and name clearance.** A preliminary web search on
+   2026-12-04 found conflicts for "NASL" held by another owner in other
+   goods, and was inconclusive for "Nova" and the full name. No official
+   register search was run. Section 7 reserves the names but claims no
+   registration. Professional clearance is needed before a public
+   release (`docs/trademark-review.md`).
 5. **Patent clause review.** Section 3 follows the Apache 2.0 structure
    with an added ownership-limit sentence and a defined trigger. A lawyer
    should confirm the clarifications do not narrow or widen the grant
@@ -75,3 +77,14 @@ is in `docs/legal-review-findings.md`.
 17. **Authorized-agent grant effect.** Counsel should confirm that a
     grant by an authorized Licensor is effective as the Copyright Owner's
     grant (finding A2).
+
+## Added by the full repository audit
+
+18. **Decision register.** Ten open decisions (A5, A8, C1, C2, C7, C9,
+    C10, C11, C12, C13) are set out in `docs/decision-register.md`.
+    Each needs the owner and counsel.
+19. **Website verification.** The official website did not resolve in
+    DNS when checked on 2026-12-04 (`docs/release-readiness.md`, gate G).
+20. **Branch protection and second reviewer.** Not verifiable without
+    repository admin access; a second reviewer for `LICENSE` is
+    recommended (`docs/full-repository-audit.md`).
