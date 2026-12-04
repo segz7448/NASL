@@ -48,7 +48,7 @@ replace it.
 | Closed-source applications | Permitted under the license terms. No copyleft. The Section 4 conditions still apply to copies you distribute. |
 | Modification | Permitted under the license terms. |
 | Redistribution | Permitted, subject to the Section 4 conditions. |
-| SaaS and hosting | Section 2 expressly permits providing the Work or Derivative Works as a hosting, managed or SaaS offering. Its legal effect is flagged for counsel. |
+| SaaS and hosting | Section 2 expressly permits providing the Work or Derivative Works as a hosting, managed or SaaS offering. Its legal effect has not had legal review. |
 | Royalties | Rights are granted free of charge and royalty-free (Section 2). |
 | Patents | Limited grant with termination if You file patent litigation (Section 3). |
 | Termination | Automatic on violation, reinstated if cured within 30 days after You become aware of it (Section 11). |
@@ -71,7 +71,7 @@ replace it.
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
 | Ownership verification | **Not done.** Nova is the intended copyright owner of the NASL text. Nova's exact registered legal name and the ownership basis are unconfirmed ([ownership verification](docs/ownership-verification.md)). |
 | Qualified legal review | **Not done.** |
-| Trademark review | **Not done.** Only a preliminary search has been run, and it found conflicts for "NASL" ([trademark review](docs/trademark-review.md)). Professional clearance is required. |
+| Trademark review | Owner declaration: Nova Inc. owns the Nova and license names (not independently verified, no registration recorded). **Clearance not done.** Only a preliminary search has been run, and it found conflicts for "NASL" ([trademark review](docs/trademark-review.md)). Professional clearance is required. |
 | Official publication | **Not done.** No tag or release yet. |
 | OSI approval / SPDX identifier | **None.** NASL is not OSI-approved and has no SPDX identifier. Neither has been requested. |
 
@@ -160,13 +160,14 @@ official NASL text.
 
 ## Copyright in the NASL text
 
-- The official NASL license text is protected by copyright. **Nova** is
-  the intended copyright owner.
-- The copyright notice must use Nova's **exact registered legal name**.
-  That name is not confirmed. `LICENSE` keeps the marked placeholder
-  `[ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]`
-  until legal entity and ownership basis are confirmed. No company name
-  has been assumed.
+- The official NASL license text is protected by copyright. **Nova Inc.**
+  is the copyright owner by the owner's own declaration. That is the
+  intended owner statement, and it is not independently verified or
+  confirmed by any registration.
+- The `LICENSE` notice reads "Copyright © 2026 Nova Inc." and states no
+  address or registration detail. Ownership evidence is not yet
+  verified, so it is listed as unconfirmed in the
+  [ownership verification](docs/ownership-verification.md) document.
 - You may reproduce and distribute the complete, unchanged official
   NASL 1.0 text to adopt the license.
 - Altered versions cannot be represented as the official NASL.
@@ -250,11 +251,9 @@ a dual license.
 
 ## Required before an official release
 
-Ownership evidence, a trademark clearance, owner decisions, qualified
-legal review, a verified website and canonical download, archive
+Independent ownership evidence, a trademark clearance, the governing law and venue decision (C13), a verified website and canonical download, archive
 checksums, and the owner's written authorization. Each is a gate in the
-[release readiness](docs/release-readiness.md) checklist. The open drafting
-questions are in the [decision register](docs/decision-register.md).
+[release readiness](docs/release-readiness.md) checklist. The license decisions, by owner declaration, are in the [decision register](docs/decision-register.md).
 
 ## Patent provisions, termination, warranty, liability
 
@@ -311,7 +310,7 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Release readiness](docs/release-readiness.md) | What is needed for an official release |
 | [Full repository audit](docs/full-repository-audit.md) | File-by-file inventory and audit evidence |
 | [License analysis](docs/license-analysis.md) | Worked explanations and options for open drafting questions |
-| [Decision register](docs/decision-register.md) | Open decisions for the owner and counsel |
+| [Decision register](docs/decision-register.md) | License decisions by owner declaration |
 | [Change report](docs/change-report.md) | What changed, tests run, open decisions |
 | [Validation](docs/validation.md) | What the automated checks do and do not prove |
 | [Header templates](templates/README.md) | Source file headers |

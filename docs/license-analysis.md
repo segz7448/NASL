@@ -2,10 +2,7 @@
 
 This is a drafting aid by the project. It is not legal advice, not legal
 review, and not a statement that any clause is enforceable. It explains
-what the current `LICENSE` text says and sets out options for the open
-decisions. It changes no operative text. Every recommendation here
-needs owner approval and counsel review before it is acted on. The
-decision register is in [decision-register.md](decision-register.md).
+what the `LICENSE` text says and sets out the options for each decision. It changes no operative text itself. The owner, Nova Inc. (owner-declared, not independently verified), decided each item by declaration, and the choices are in [decision-register.md](decision-register.md). Parts of the analysis below describe the text as it stood before those decisions; the register and `LICENSE` are current. None of it is legal review.
 
 ## Contents
 
@@ -141,10 +138,7 @@ intended is for the owner and counsel.
 The license has no governing law or venue clause, as with MIT and
 Apache 2.0. Options: (1) leave none and let general conflict rules
 decide; (2) choose a jurisdiction and venue; (3) choose no venue but add
-a severability clause. This note invents no jurisdiction. Selecting one
-needs the owner, who has not named one, and counsel in that place. The
-location of the owning entity is unknown until the ownership evidence in
-[ownership-verification.md](ownership-verification.md) is collected.
+a severability clause. The owner chose option (2): United States law and Delaware (Section 12). It is not legal review and the owner may change it. Section 12 names exclusive Delaware courts and no other forum.
 
 International points for counsel (C14): moral rights, statutory
 warranties and non-waivable liability, whether perpetual irrevocable

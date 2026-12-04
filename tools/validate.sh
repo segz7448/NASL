@@ -60,8 +60,8 @@ check "LICENSE names Nova All-purpose Software License (NASL)" \
 check "LICENSE identifies Version 1.0" grep -q "Version 1.0" LICENSE
 check "LICENSE carries the adopter placeholder" \
   grep -q "Copyright (c) \[YEAR\] \[COPYRIGHT HOLDER\]" LICENSE
-check "LICENSE has 11 sections" \
-  bash -c 'test "$(grep -cE "^   (1?[0-9])\." LICENSE)" -eq 11'
+check "LICENSE has 12 sections" \
+  bash -c 'test "$(grep -cE "^   (1?[0-9])\." LICENSE)" -eq 12'
 check "LICENSE has the adoption appendix" \
   grep -q "APPENDIX: How to apply the NASL to your work" LICENSE
 
@@ -114,8 +114,8 @@ check "all relative links resolve" bash -c '
 echo "== Final draft corrections (document copyright, Section 6, Section 3) =="
 flat() { tr -s ' \n' ' ' < "$1"; }
 has() { flat "$2" | grep -qF -- "$1"; }
-check "LICENSE has document copyright section with confirm placeholder" \
-  has "ACTUAL COPYRIGHT OWNER - TO BE" LICENSE
+check "LICENSE has document copyright section naming the declared owner" \
+  has "Copyright © 2026 Nova Inc." LICENSE
 check "LICENSE permits verbatim reproduction for adoption" \
   has "reproduce and distribute the official, complete, unmodified text" LICENSE
 check "LICENSE excludes altered documents presented as official NASL" \
@@ -132,11 +132,11 @@ check "Section 3 trigger is filing, with filing date as termination date" \
   has "that filing date is the termination date" LICENSE
 check "no document says patent trigger is filing or serving" \
   bash -c '! grep -rIiE "filing or serving|or serving" --exclude-dir=references --exclude=validate.sh .'
-check "README documents the NASL text copyright and placeholder" \
-  grep -q "TO BE" README.md
+check "README documents the NASL text copyright and the declared owner" \
+  grep -q "Nova Inc." README.md
 
 echo "== Licensor, copyright owner, and contributions (Sections 1, 2, 5, 6) =="
-check "LICENSE has exactly sections 1-11 with the expected titles" x sections
+check "LICENSE has exactly sections 1-12 with the expected titles" x sections
 check "Section 1 defines Copyright Owner" x sec-has 1 '"Copyright Owner" shall mean the individual or Legal Entity that actually owns the copyright'
 check "Section 1: Licensor is the owner or an authorized grantor" x sec-has 1 "Licensor\" shall mean the Copyright Owner, or an individual or Legal Entity that the Copyright Owner has authorized to grant the License"
 check "Section 1: being Licensor does not make a person the owner" x sec-has 1 "Being the Licensor does not by itself make a person the Copyright Owner"
@@ -155,8 +155,8 @@ check "No role is treated as automatic owner anywhere in LICENSE or docs" x lice
 check "Section 6 recipients receive only what the owner or authorized Licensor grants" x sec-has 6 "applicable Copyright Owner, or its authorized Licensor, grants"
 
 echo "== NASL document copyright and reproduction policy =="
-check "LICENSE notice: Copyright (c) 2026 with owner placeholder, All rights reserved" \
-  has "Copyright © 2026 [ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]. All rights reserved." LICENSE
+check "LICENSE notice: Copyright (c) 2026 Nova Inc., All rights reserved" \
+  has "Copyright © 2026 Nova Inc. All rights reserved." LICENSE
 check "LICENSE: NASL text is protected by copyright" has "The NASL license text is protected by copyright." LICENSE
 check "LICENSE: verbatim reproduction permitted for applying NASL 1.0" \
   has "Permission is granted to reproduce and distribute verbatim, unmodified copies of this license document for the purpose of applying the Nova All-purpose Software License (NASL), Version 1.0, to software." LICENSE
@@ -164,7 +164,7 @@ check "LICENSE: altered versions not permitted as official NASL" \
   has "Modification, alteration, or distribution of an altered version of this license text as the official NASL license is not permitted without prior written authorization from the copyright owner." LICENSE
 check "LICENSE: reproduction permission is not permission to modify licensed software" \
   has "Permission to reproduce this document is not permission to modify software that is licensed under it" LICENSE
-check "no invented legal entity; placeholder kept in the document notice" x no-invented-entity
+check "owner is exactly Nova Inc., owner-declared and unverified, no invented details" x no-invented-entity
 check "ownership stays unconfirmed and 'intended' in every status document" x ownership
 check "no stale settled questions or false status statements" x stale
 check "document copyright is separated from software permissions in key docs" x distinction
@@ -204,7 +204,7 @@ check "ownership evidence table is complete and nothing is Verified without a ve
 check "release gates A to J are present and none passes without evidence" x gates
 check "trademark review has a search record, says not cleared, requires professional clearance" x trademark
 check "audit inventory lists exactly the files in the repository with valid statuses" x audit
-check "LICENSE sections appear in order 1 to 11" x order
+check "LICENSE sections appear in order 1 to 12" x order
 check "no document or LICENSE text restricts commercial use, and Section 2 permits it" x commercial
 check "no document says the repository is uncommitted, unpushed or without CI" x staterepo
 check "reference source URLs appear in SOURCES.md and NOTICE" x urls

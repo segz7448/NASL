@@ -9,17 +9,17 @@ is in `docs/legal-review-findings.md`.
 ## Ownership and authority
 
 1. **Confirmation of ownership of the NASL license text.** Decided
-   policy: the NASL text is protected by copyright; Nova is the
-   intended copyright owner; verbatim reproduction of the complete,
+   policy: the NASL text is protected by copyright; Nova Inc. is the
+   intended copyright owner by the owner's declaration (not independently verified); verbatim reproduction of the complete,
    unchanged text is permitted for adoption; altered versions cannot be
    presented as the official NASL; no trademark rights are granted.
-   Still open: Nova's exact registered legal name, and the ownership
-   basis (employment, work made for hire, assignment, or other). The
-   LICENSE keeps the placeholder `[ACTUAL COPYRIGHT OWNER - TO BE
-   CONFIRMED BEFORE OFFICIAL RELEASE]`. See
+   Still open: independent evidence of ownership, the registered legal
+   name, and the ownership basis (employment, work made for hire,
+   assignment, or other). The LICENSE names Nova Inc. on the owner's
+   declaration only. See
    `docs/ownership-verification.md`.
-2. **Legal identity of the publishing entity.** "Nova" is a brand name
-   here. The registered legal entity behind it is not verified.
+2. **Legal identity of the publishing entity.** "Nova Inc." is the
+   owner-declared name. The registered legal entity behind it is not verified.
 3. **Authority to publish and maintain NASL.** The project owner role is
    defined in `docs/project-governance.md`, but the person or entity
    behind that role is not yet recorded.
@@ -48,8 +48,7 @@ is in `docs/legal-review-findings.md`.
 8. **Warranty and liability review.** Sections 8 and 9 are limited "to the
    fullest extent permitted by applicable law". Enforceability varies by
    jurisdiction; Section 9 in particular is flagged for legal review.
-9. **Governing law and venue.** Not specified, matching MIT and Apache
-   practice. The owner may choose to add them; that is an owner decision.
+9. **Governing law and venue.** Section 12 now states Delaware and United States federal law, as the owner decided. The owner may change it.
 10. **International enforceability.** No jurisdiction-by-jurisdiction
     analysis has been done. No provision is claimed enforceable everywhere.
 
@@ -80,9 +79,10 @@ is in `docs/legal-review-findings.md`.
 
 ## Added by the full repository audit
 
-18. **Decision register.** Ten open decisions (A5, A8, C1, C2, C7, C9,
-    C10, C11, C12, C13) are set out in `docs/decision-register.md`.
-    Each needs the owner and counsel.
+18. **Decision register.** A5, A8 and C1 to C14 are decided by owner
+    declaration and recorded in `docs/decision-register.md`, except C13
+    (governing law and venue): the owner chose United States law. Section 12
+    holds Delaware law and courts, as the owner decided. None has had legal review.
 19. **Website verification.** The official website did not resolve in
     DNS when checked on 2026-12-04 (`docs/release-readiness.md`, gate G).
 20. **Branch protection and second reviewer.** Not verifiable without

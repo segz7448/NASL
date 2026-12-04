@@ -5,6 +5,10 @@ goods). Professional clearance required.** A preliminary public-web
 search was run on 2026-12-04 (record below). It is not a clearance, and
 no registration or exclusive right is claimed for any name here.
 
+## Owner declaration
+
+The project owner declared (2026-12-04) that Nova Inc. is the only owner of the Nova and license names, including "NASL", and trademarked them. This is **owner-declared and not independently verified**. No registration number, filing, or certificate for Nova Inc. has been provided or found, so the repository records no registration. The declaration does not change the findings below: the register records show another registrant for NASL and other registrants for NOVA. They stay here as recorded facts. This document is not a clearance, and professional clearance is still required.
+
 ## Names in use
 
 | Name | Where used | Concern |
