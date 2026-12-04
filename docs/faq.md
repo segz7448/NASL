@@ -1,0 +1,101 @@
+# NASL 1.0 FAQ
+
+## Who owns the copyright in the NASL license text?
+
+Not yet confirmed. The LICENSE has a marked placeholder for the owner.
+See `docs/open-issues.md`.
+
+## Can I copy the NASL text into my project?
+
+Yes. You may reproduce and distribute the official, complete, unmodified
+text verbatim to adopt NASL. You may not alter it or present an altered
+text as the official NASL, and the permission grants no trademark rights.
+
+## What is NASL?
+
+The Nova All-purpose Software License, Version 1.0: a new, permissive
+software license drafted from the actual texts of the MIT License and the
+Apache License, Version 2.0.
+
+## Is NASL the MIT License or the Apache License?
+
+No. It is one independently named license with its own terms. MIT and
+Apache 2.0 were used as drafting references; the copies in `references/`
+are research material, not license options.
+
+## Is NASL a dual license? Do I choose between MIT and Apache?
+
+No. There is one license, one name, one version, one set of terms. There
+is nothing to choose.
+
+## Can I use NASL software commercially?
+
+Yes. Commercial software, proprietary software, paid applications,
+enterprise deployment, commercial integrations, hosting, managed
+services, SaaS, commercial redistribution, and commercial modification
+are all permitted (Section 2). Royalty-free, with no additional
+permission needed.
+
+## Can I use NASL software in a closed-source product?
+
+Yes. You may distribute modified versions under your own terms. There is
+no copyleft and no source-disclosure duty. The original work's portions
+remain under NASL, and you must still meet the Section 4 notice
+conditions for copies you distribute.
+
+## Do I owe Nova or the NASL authors anything?
+
+No royalties and no fees for exercising the rights the license grants.
+
+## What must I do when I redistribute?
+
+Give recipients a copy of the license, mark files you modified, preserve
+notices, and reproduce NOTICE file attributions if a NOTICE file exists.
+See `docs/redistribution-guide.md`.
+
+## What happens if I sue over patents?
+
+If you sue anyone alleging the work or a contribution in it infringes
+your patent, your patent licenses for that work end on the filing date
+(Section 3). Your copyright license is unaffected by that rule.
+
+## What happens if I break the license conditions?
+
+Your rights terminate automatically on the date of the violation. Fix
+the violation within 30 days of becoming aware of it and your rights are
+reinstated as of the fix date (Section 11). People who received the
+software from you keep their own rights while they comply.
+
+## Do I own my modifications?
+
+Yes. NASL transfers no ownership (Section 6). You own what you
+independently author; the original owners keep what they own.
+
+## If I contribute to a NASL project, do I lose my copyright?
+
+No. Submitting a contribution licenses it under NASL; it does not assign
+it (Section 5). You keep your copyright.
+
+## Can I call my product "NASL-powered" or use the Nova name?
+
+No, not as branding. Section 7 keeps "Nova", "Nova All-purpose Software
+License", "NASL", and contributor marks out of product branding.
+Ordinary attribution, saying your project is licensed under NASL 1.0, is
+fine.
+
+## Is NASL OSI-approved? Does it have an SPDX identifier?
+
+No and no. Neither has been requested or granted, and the project claims
+neither.
+
+## Has NASL been reviewed by a lawyer?
+
+No. Qualified legal review is pending and is required before official
+release. See `docs/legal-review-checklist.md`.
+
+## How is NASL different from NSAL?
+
+NASL (Nova All-purpose Software License) is permissive. NSAL (Nova
+Source Available License) is a separate, source-available project with a
+commercial permission requirement. The two share no terms and neither
+changes the other.

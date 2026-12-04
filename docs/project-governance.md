@@ -1,0 +1,59 @@
+# NASL project governance
+
+This document describes how the NASL project is maintained. It does not
+invent a legal entity, address, governing law, or representative; the
+open items are listed at the end.
+
+## Roles
+
+- **Project owner.** The owner of the NASL project, described in the
+  project brief as Nova, subject to verification of the appropriate
+  legal identity and ownership details. The owner approves license-text
+  changes, new versions, legal review outcomes, and official releases.
+- **Maintainers.** People the owner authorizes to review and merge
+  routine changes (documentation, templates, validation, typos).
+- **Contributors.** Anyone who submits a change.
+
+## How changes are made
+
+1. Anyone may open an issue or pull request proposing a change.
+2. Maintainers review routine documentation changes and may merge them.
+3. **Changes to the legally operative text of `LICENSE` require explicit
+   project owner approval.** No contributor or maintainer may change the
+   official NASL terms unilaterally.
+4. Corrections are recorded in `CHANGELOG.md`.
+5. Version numbers change per `docs/versioning.md`.
+
+## Legal review
+
+- A qualified intellectual property lawyer reviews the license before
+  any official release, using `docs/legal-review-checklist.md`.
+- The review, its date, the reviewer, and its outcome are recorded by
+  the maintainers once the owner supplies them. Until then, the project
+  states plainly that no legal review has occurred.
+
+## Releases
+
+An official release requires, in order: owner review, legal review,
+explicit owner approval, then tagging and publication. See
+`docs/versioning.md`.
+
+## Security reports
+
+Handled per `SECURITY.md`. For a license-text project, "security"
+issues are usually wording defects that could be exploited (for example
+an ambiguous patent trigger). They get priority review by the owner.
+
+## Contributor submissions
+
+Per Section 5 of the license: submissions are licensed under NASL unless
+the contributor states otherwise; submission is a license, not an
+assignment. The project does not operate a CLA and claims no commercial
+relicensing rights.
+
+## Open organizational information (owner to supply)
+
+- The legal identity behind "Nova" and its registration details.
+- Who is authorized to act as project owner in practice.
+- Governing law and venue, if the owner wants them specified.
+- How legal review will be engaged and recorded.
