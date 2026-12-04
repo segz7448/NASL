@@ -165,7 +165,7 @@ check "LICENSE: altered versions not permitted as official NASL" \
 check "LICENSE: reproduction permission is not permission to modify licensed software" \
   has "Permission to reproduce this document is not permission to modify software that is licensed under it" LICENSE
 check "owner is exactly Nova Inc., owner-declared and unverified, no invented details" x no-invented-entity
-check "ownership stays unconfirmed and 'intended' in every status document" x ownership
+check "ownership is owner-declared and not independently verified in every status document" x ownership
 check "no stale settled questions or false status statements" x stale
 check "document copyright is separated from software permissions in key docs" x distinction
 
@@ -194,13 +194,19 @@ check "workflow is least privilege: read-only, no secrets, all actions pinned" x
 
 echo "== Audit-round checks: decisions, evidence, gates, trademark, inventory =="
 check "LICENSE has no NSAL or source-available language; NASL is never merged with NSAL" x no-nsal
-check "owner placeholder is exact everywhere and the adopter placeholder appears twice" x placeholder
+check "license owner notice placeholder is well formed and the intentional adopter header placeholder appears twice" x placeholder
 check "Section 2 third-party statement is complete" x sec-has 2 "nothing in this License grants rights in them"
 check "Section 7 claims no trademark registration" x sec-has 7 "nothing in this section claims trademark registration or other trademark rights that have not been established"
 check "Section 11 keeps the 30-day cure and reinstatement" x sec-has 11 "within thirty (30) days after the date You become aware of it, Your rights are automatically reinstated"
 check "Section 11 keeps patent termination outside the cure period" x sec-has 11 "is not subject to the cure period in this section"
 check "decision register and findings reconciliation are complete, none closed without evidence" x register
 check "ownership evidence table is complete and nothing is Verified without a verifier" x ownership-table
+check "gate C status agrees with the decision register" x gate-register
+check "survival list in the register and findings matches LICENSE" x survival-docs
+check "documents agree with the LICENSE section count" x section-count
+check "no document calls governing law pending" x no-pending-law
+check "recorded main commit and CI run are single and consistent" x main-record
+check "repository files default to NASL (C15), stated in register, README and NOTICE, marked as an unconfirmed default" x repo-license
 check "release gates A to J are present and none passes without evidence" x gates
 check "trademark review has a search record, says not cleared, requires professional clearance" x trademark
 check "audit inventory lists exactly the files in the repository with valid statuses" x audit
