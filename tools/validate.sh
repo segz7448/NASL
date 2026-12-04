@@ -208,7 +208,7 @@ check "gate C status agrees with the decision register" x gate-register
 check "survival list in the register and findings matches LICENSE" x survival-docs
 check "documents agree with the LICENSE section count" x section-count
 check "no document calls governing law pending" x no-pending-law
-check "recorded main commit and CI run are single and consistent" x main-record
+check "current verification record is accurate and consistent" x main-record
 check "repository files are licensed under NASL (C16), owner-confirmed and stated in register, README and NOTICE" x repo-license
 check "logo: valid animated SVG, README placement, adopter snippet, LICENSE states the mandatory condition, never as markup in license texts, no registration implied" x branding
 check "branding tool confirms the README carries the required logo block" python3 tools/add-nasl-logo.py --check README.md

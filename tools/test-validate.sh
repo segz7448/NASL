@@ -17,9 +17,10 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 fail=0
 n=0
+RUNENV=
 
 fresh() { rm -rf "$work/r"; mkdir "$work/r"; (cd "$here" && tar --exclude=.git -cf - .) | tar -xf - -C "$work/r"; }
-runs_ok() { (cd "$work/r" && bash tools/validate.sh >/dev/null 2>&1); }
+runs_ok() { (cd "$work/r" && env $RUNENV bash tools/validate.sh >/dev/null 2>&1); }
 
 # mut FILE TEXT REPLACEMENT: replace TEXT (whitespace-flexible, so wrapped
 # lines match) with REPLACEMENT; fails loudly if TEXT is not found, so a
@@ -43,7 +44,7 @@ expect_fail() { # expect_fail <FAIL text that must appear> <description> <mutati
   if [ -n "${SHARD:-}" ] && [ $((n % ${SHARDS:-1})) -ne "$SHARD" ]; then return; fi
   fresh
   (cd "$work/r" && eval "$@") >/dev/null 2>&1
-  out="$(cd "$work/r" && bash tools/validate.sh 2>&1)"; rc=$?
+  out="$(cd "$work/r" && env $RUNENV bash tools/validate.sh 2>&1)"; rc=$?
   if [ "$rc" -eq 0 ]; then
     echo "NOT DETECTED: $desc"; fail=1
   elif [ -n "${DISCOVER:-}" ]; then
@@ -183,7 +184,31 @@ expect_fail "survival list in the register and findings matches LICENSE" "findin
 expect_fail "survival list in the register and findings matches LICENSE" "register survival list differs from LICENSE" "sed -i -E '/^\| C12 \|/s/Sections 1, 5, 6, 7, 8, 9, 10, 12, and this section/Sections 1, 6, 7, 8, 9, 10, 11/' docs/decision-register.md"
 expect_fail "documents agree with the LICENSE section count" "a document says LICENSE has 11 sections" "echo 'The LICENSE has 11 sections.' >> docs/faq.md"
 expect_fail "no document calls governing law pending" "a document calls governing law pending" "echo 'Governing law is still pending.' >> docs/faq.md"
-expect_fail "recorded main commit and CI run are single and consistent" "two different recorded main commits" "echo 'Recorded main commit: 0000000000000000000000000000000000000000' >> docs/open-issues.md"
+CR="current verification record is accurate and consistent"
+CUR_SHA=9e77b4cde0303235d10859741c6dc9d4b68f790a
+CUR_RUN=47431880374
+expect_fail "$CR" "duplicate current verification records" "sed -i '0,/^Verified main commit:/s//&\nVerified main commit: `0000000000000000000000000000000000000000` (duplicate)/' docs/change-report.md"
+expect_fail "$CR" "missing main SHA in current record" "sed -i '/^Verified main commit:/d' docs/change-report.md"
+expect_fail "$CR" "invalid main SHA in current record" "sed -i 's/$CUR_SHA/${CUR_SHA%?}Z/g' docs/change-report.md"
+expect_fail "$CR" "missing CI run in current record" "sed -i 's#<https://github.com/segz7448/NASL/actions/runs/$CUR_RUN>##g' docs/change-report.md"
+expect_fail "$CR" "invalid CI run in current record" "sed -i 's#actions/runs/$CUR_RUN#actions/runs/123#g' docs/change-report.md"
+expect_fail "$CR" "CI run associated with a different commit" "sed -i 's/^| CI commit | \`$CUR_SHA\` |\$/| CI commit | \`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\` |/' docs/change-report.md"
+expect_fail "$CR" "recorded CI run marked failed" "sed -i 's/^| CI conclusion | Success |\$/| CI conclusion | Failure |/' docs/change-report.md"
+expect_fail "$CR" "historical record presented as current (obsolete format)" "echo 'Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9' >> docs/change-report.md"
+expect_fail "$CR" "stale main commit asserted without a historical label" "echo 'The main commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is current.' >> docs/faq.md"
+expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/^Round 9 (/Round X (/' docs/change-report.md"
+expect_fail "$CR" "bad LICENSE checksum in current record" "sed -i 's/^| LICENSE SHA-256 | \`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94\` |\$/| LICENSE SHA-256 | \`0000000000000000000000000000000000000000000000000000000000000000\` |/' docs/change-report.md"
+expect_fail "$CR" "required row missing from current record" "sed -i '/^| Tracked files |/d' docs/change-report.md"
+expect_fail "$CR" "recorded commit missing from the local git history" "git init -q . && git add -A && git -c user.email=t@t -c user.name=t commit -qm init"
+expect_fail "$CR" "recorded commit exists but is not an ancestor of HEAD" "git init -q . && git add -A && git -c user.email=t@t -c user.name=t commit -qm init && git checkout -q --orphan other && git -c user.email=t@t -c user.name=t commit -qm other && B=\$(git rev-parse HEAD) && git checkout -q - && sed -i \"s/$CUR_SHA/\$B/g\" docs/change-report.md"
+RUNENV="NASL_ONLINE=1 NASL_ONLINE_FIXTURE_DIR=$work/fix"
+GOOD_BRANCH='{"commit":{"sha":"9e77b4cde0303235d10859741c6dc9d4b68f790a"}}'
+GOOD_RUN='{"id":47431880374,"head_sha":"9e77b4cde0303235d10859741c6dc9d4b68f790a","head_branch":"main","status":"completed","conclusion":"success"}'
+expect_fail "$CR" "online: GitHub main head differs from the recorded commit" "mkdir -p "$work/fix" && printf '%s' '{\"commit\":{\"sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}' >"$work/fix/branch.json" && printf '%s' '$GOOD_RUN' >"$work/fix/run.json""
+expect_fail "$CR" "online: CI run conclusion failed" "mkdir -p "$work/fix" && printf '%s' '$GOOD_BRANCH' >"$work/fix/branch.json" && printf '%s' '{\"id\":47431880374,\"head_sha\":\"9e77b4cde0303235d10859741c6dc9d4b68f790a\",\"head_branch\":\"main\",\"status\":\"completed\",\"conclusion\":\"failure\"}' >"$work/fix/run.json""
+expect_fail "$CR" "online: CI run missing or invalid" "mkdir -p "$work/fix" && printf '%s' '$GOOD_BRANCH' >"$work/fix/branch.json" && printf '%s' '{\"message\":\"Not Found\"}' >"$work/fix/run.json""
+expect_pass "online: consistent mocked GitHub responses pass" "mkdir -p "$work/fix" && printf '%s' '$GOOD_BRANCH' >"$work/fix/branch.json" && printf '%s' '$GOOD_RUN' >"$work/fix/run.json""
+RUNENV=''
 expect_pass "a sentence that governing law is decided is not a pending claim" "echo 'Governing law is Delaware, decided by the owner.' >> docs/faq.md"
 expect_fail "repository files are licensed under NASL (C16)" "NOTICE loses the repository files statement" "sed -i 's/licensed under NASL itself/licensed under something/' NOTICE"
 expect_fail "repository files are licensed under NASL (C16)" "README calls the decision an unconfirmed default" "sed -i 's/(owner-confirmed 2026-12-04)/(default, not yet confirmed by the owner)/' README.md"
