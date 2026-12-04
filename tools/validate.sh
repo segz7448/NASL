@@ -206,7 +206,9 @@ check "survival list in the register and findings matches LICENSE" x survival-do
 check "documents agree with the LICENSE section count" x section-count
 check "no document calls governing law pending" x no-pending-law
 check "recorded main commit and CI run are single and consistent" x main-record
-check "repository files default to NASL (C15), stated in register, README and NOTICE, marked as an unconfirmed default" x repo-license
+check "repository files are licensed under NASL (C16), owner-confirmed and stated in register, README and NOTICE" x repo-license
+check "release-readiness records the current GitHub settings state and no doc calls the old state current" x settings-state
+check "trademark wording is a declaration of rights with no registration implied" x trademark-wording
 check "release gates A to J are present and none passes without evidence" x gates
 check "trademark review has a search record, says not cleared, requires professional clearance" x trademark
 check "audit inventory lists exactly the files in the repository with valid statuses" x audit
