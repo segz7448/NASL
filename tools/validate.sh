@@ -49,6 +49,7 @@ for f in LICENSE README.md NOTICE CHANGELOG.md CONTRIBUTING.md SECURITY.md \
          docs/ownership-verification.md docs/legal-review-findings.md \
          docs/trademark-review.md docs/release-readiness.md \
          docs/full-repository-audit.md docs/license-analysis.md \
+         assets/nova-inc-logo.svg docs/branding.md templates/readme-license-snippet.md \
          docs/decision-register.md docs/change-report.md \
          tools/validate.sh tools/validate_extra.py tools/test-validate.sh; do
   check "$f exists and is non-empty" test -s "$f"
@@ -207,6 +208,7 @@ check "documents agree with the LICENSE section count" x section-count
 check "no document calls governing law pending" x no-pending-law
 check "recorded main commit and CI run are single and consistent" x main-record
 check "repository files are licensed under NASL (C16), owner-confirmed and stated in register, README and NOTICE" x repo-license
+check "logo: valid animated SVG, README placement, adopter snippet, never in license texts, no registration implied" x branding
 check "release-readiness records the current GitHub settings state and no doc calls the old state current" x settings-state
 check "trademark wording is a declaration of rights with no registration implied" x trademark-wording
 check "release gates A to J are present and none passes without evidence" x gates

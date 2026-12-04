@@ -96,6 +96,10 @@ to add project-specific terms; put them in your own documents. To mark
 your changes to someone else's NASL-licensed files, use change notices in
 those files (Section 4b), not edits to the license document.
 
+## Showing the Nova identity (optional)
+
+Copy the snippet in `templates/readme-license-snippet.md` into your README under `## License`. It shows the animated NOVA INC. logo and the license name. Do not put the logo in your `LICENSE` file. See `docs/branding.md` for what the logo does and does not mean.
+
 ## Common mistakes to avoid
 
 - Replacing the LICENSE file with only a source header.

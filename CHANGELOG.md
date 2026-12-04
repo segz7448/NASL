@@ -8,6 +8,7 @@ release.
 
 ## Documentation sync after review - 2026-12-04 (draft, not released)
 
+- Round 7: added the animated NOVA INC. logo as `assets/nova-inc-logo.svg`, shown under the README title and under a new README `## License` heading, with a copyable adopter snippet (`templates/readme-license-snippet.md`) and `docs/branding.md`. `LICENSE` is unchanged and carries no markup. No trademark registration, clearance or legal-review claim. New validator checks with fixtures.
 - Round 6: the repository-licensing decision is C16 (the findings C15 is the compatibility finding and is unchanged). Settings documents record the active `protect-main` ruleset, no tag ruleset and an unverified website. Trademark wording is a declaration of rights with no registration implied. The change report has a current verification section and labels old records historical. Gate C now also rejects unconfirmed decisions in the register.
 - New decision C16 (owner-confirmed 2026-12-04): the repository's own documentation, scripts, templates and examples are licensed under NASL itself. Stated in the decision register, README and NOTICE. The `LICENSE` notice stays separate.
 - Validator: new checks for gate C against the register, the survival list, the section count, stale governing-law wording, the recorded main commit, and C16. Each has a negative fixture.

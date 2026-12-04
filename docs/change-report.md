@@ -18,6 +18,8 @@ Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9 (PR #3, NASL roun
 
 ## Documentation sync after review
 
+Round 7: the animated NOVA INC. logo was added (`assets/nova-inc-logo.svg`, `docs/branding.md`, `templates/readme-license-snippet.md`, README title and `## License` section, adoption guide). LICENSE is unchanged and carries no markup. The branding check and its fixtures were added.
+
 Round 6 (review of main 72a13ee): the repository-licensing decision has the unique ID C16 (the compatibility finding C15 in `docs/legal-review-findings.md` is unchanged) and is owner-confirmed 2026-12-04. The GitHub settings state, the trademark wording and the current verification record were synchronized. The tag ruleset is recorded as absent and the website as unverified. LICENSE is unchanged.
 
 New decision C16 (owner-confirmed 2026-12-04): the repository other files are licensed under NASL itself; README.md and NOTICE state it. NOTICE changed for this.
@@ -66,7 +68,7 @@ reason per file.
 ## Tests run
 
 See `docs/validation.md` for what each check covers. Totals from a clean
-export run on 2026-12-04: `tools/validate.sh` 134 checks, 134 passed, 0 failed. `tools/test-validate.sh` 111 of 111 passed (1 baseline, 100 negative fixtures each matched to a named failing check, 9 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
+export run on 2026-12-04: `tools/validate.sh` 138 checks, 138 passed, 0 failed. `tools/test-validate.sh` 123 of 123 passed (1 baseline, 111 negative fixtures each matched to a named failing check, 10 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
 GitHub Actions: the run for the pushed state c8116bd succeeded,
 https://github.com/segz7448/NASL/actions/runs/47365495901. Two earlier
 intermediate runs failed (47365354420, 47365436624) because the upload

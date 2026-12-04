@@ -156,6 +156,9 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `NOTICE` | Attribution for drafting foundations | Yes | VERIFIED | No | Yes | none | Read in full. | Counsel to confirm attribution adequacy. |
 | `README.md` | Landing page | Yes | CORRECTED | Corrected in this audit | No, changed | AF-01 | Examples and defect-reporting sections added. Website link labelled as intended, publication unverified (compliance pass). | Website unverified (gate G). |
 | `SECURITY.md` | Reporting policy | Yes | VERIFIED | No | Yes | none | Read in full. | none |
+| `assets/nova-inc-logo.svg` | Animated NOVA INC. logo | Yes | VERIFIED | No | Yes | none | Added by the owner's request. Well-formed XML, no scripts, no external references. Render checked locally. Carries a c2pa metadata block exactly as supplied. | No trademark claim. |
+| `docs/branding.md` | Logo use and adopter snippet | Yes | VERIFIED | No | Yes | none | Created for the logo. Says the logo is not license text and implies no registration, clearance or endorsement. | none |
+| `templates/readme-license-snippet.md` | Adopter README snippet | Yes | VERIFIED | No | Yes | none | Created for the logo. Copyable `## License` snippet. | none |
 | `docs/adoption-guide.md` | How to adopt | Yes | CORRECTED | Corrected in this audit | No, changed | none | Worked examples added. | none |
 | `docs/comparison.md` | Lineage from MIT and Apache | Yes | VERIFIED | No | Yes | AF-08 | Read the table and notes. One line says NASL has no published URL yet. | Reword once the website is verified. |
 | `docs/change-report.md` | Final change report | Yes | CORRECTED | Corrected in this audit | No, changed | AF-12 | Created in the compliance pass. | none |
