@@ -2,20 +2,30 @@
 # NASL repository validation.
 # What this proves: required files exist and are non-empty, the license
 # identity and version are consistent, the reference texts match their
-# recorded SHA-256 checksums, templates carry the required elements, and
-# relative Markdown links resolve.
+# recorded SHA-256 checksums, templates carry the required elements,
+# relative Markdown links and anchors resolve, the ownership and status
+# wording is consistent across the documents, and the workflow is intact.
 # What it does NOT prove: legal correctness, enforceability, or legal
-# review. Passing this script is not legal approval of any kind.
+# review. Passing this script is not legal approval of any kind. Wording
+# checks match text; they cannot judge legal meaning. The remaining
+# manual review is described in docs/validation.md.
 set -u
 cd "$(dirname "$0")/.."
 fail=0
+total=0
+passed=0
+x() { python3 tools/validate_extra.py "$@"; }
 check() { # check <description> <command...>
   local desc="$1"; shift
+  total=$((total + 1))
   if "$@" >/dev/null 2>&1; then
     echo "PASS: $desc"
+    passed=$((passed + 1))
   else
     echo "FAIL: $desc"
     fail=1
+    # Show why, so a failure is understandable in logs.
+    "$@" 2>&1 >/dev/null | head -5 | sed 's/^/      /'
   fi
 }
 
@@ -30,7 +40,12 @@ for f in LICENSE README.md NOTICE CHANGELOG.md CONTRIBUTING.md SECURITY.md \
          docs/redistribution-guide.md docs/faq.md docs/versioning.md \
          docs/project-governance.md docs/legal-review-checklist.md \
          .github/workflows/validate.yml .github/CODEOWNERS \
-         .github/PULL_REQUEST_TEMPLATE.md; do
+         .github/PULL_REQUEST_TEMPLATE.md \
+         .github/ISSUE_TEMPLATE/documentation.md \
+         .github/ISSUE_TEMPLATE/license-text.md \
+         docs/ownership-verification.md docs/legal-review-findings.md \
+         docs/trademark-review.md docs/release-readiness.md \
+         tools/validate.sh tools/validate_extra.py tools/test-validate.sh; do
   check "$f exists and is non-empty" test -s "$f"
 done
 
@@ -70,7 +85,7 @@ check "README states draft status" grep -qi "draft" README.md
 check "README disclaims OSI approval" grep -q "not.*OSI-approved" README.md
 check "README disclaims SPDX identifier" grep -q "no SPDX identifier" README.md
 check "no file claims NASL is OSI approved" \
-  bash -c '! grep -rIl "NASL is OSI-approved" --exclude-dir=references --exclude=validate.sh .'
+  bash -c '! grep -rIl "NASL is OSI-approved" --exclude-dir=references --exclude=validate.sh --exclude=test-validate.sh .'
 check "templates use the official name" bash -c '
   grep -L "Nova All-purpose Software License (NASL)" templates/header-*.txt | (! grep .)'
 check "templates carry the placeholder" bash -c '
@@ -81,7 +96,7 @@ check "all relative links resolve" bash -c '
   bad=0
   while IFS= read -r -d "" f; do
     d=$(dirname "$f")
-    grep -o "](\([^) )]*\))" "$f" | sed "s/^](//; s/))$//" | while read -r link; do
+    grep -o "](\([^) )]*\))" "$f" | sed "s/^](//; s/)$//" | while read -r link; do
       case "$link" in
         http*|"#"*|"mailto:"*) ;;
         *) test -e "$d/$link" || { echo "broken: $f -> $link"; exit 1; } ;;
@@ -94,7 +109,7 @@ echo "== Final draft corrections (document copyright, Section 6, Section 3) =="
 flat() { tr -s ' \n' ' ' < "$1"; }
 has() { flat "$2" | grep -qF -- "$1"; }
 check "LICENSE has document copyright section with confirm placeholder" \
-  has "OWNER OF THE NASL LICENSE TEXT - TO BE" LICENSE
+  has "ACTUAL COPYRIGHT OWNER - TO BE" LICENSE
 check "LICENSE permits verbatim reproduction for adoption" \
   has "reproduce and distribute the official, complete, unmodified text" LICENSE
 check "LICENSE excludes altered documents presented as official NASL" \
@@ -114,7 +129,70 @@ check "no document says patent trigger is filing or serving" \
 check "README documents the NASL text copyright and placeholder" \
   grep -q "TO BE" README.md
 
+echo "== Licensor, copyright owner, and contributions (Sections 1, 2, 5, 6) =="
+check "LICENSE has exactly sections 1-11 with the expected titles" x sections
+check "Section 1 defines Copyright Owner" x sec-has 1 '"Copyright Owner" shall mean the individual or Legal Entity that actually owns the copyright'
+check "Section 1: Licensor is the owner or an authorized grantor" x sec-has 1 "Licensor\" shall mean the Copyright Owner, or an individual or Legal Entity that the Copyright Owner has authorized to grant the License"
+check "Section 1: being Licensor does not make a person the owner" x sec-has 1 "Being the Licensor does not by itself make a person the Copyright Owner"
+check "Section 1: being a Contributor does not make a person the owner" x sec-has 1 "Being a Contributor does not by itself make a person the Copyright Owner"
+check "Section 2: grant limited to rights owned or legally authorized" x sec-has 2 "under the copyright rights that Contributor owns or is legally authorized to license"
+check "Section 2: authorized Licensor grants only within its authority" x sec-has 2 "grants this License only as the Copyright Owner's authorized representative and only to the extent of that authority"
+check "Section 2: irrevocable grant excepts Section 11" x sec-has 2 "irrevocable (except as stated in Section 11)"
+check "Section 2: third-party materials keep their own licenses" x sec-has 2 "remain subject to their own licenses and terms"
+check "Section 5: does not assume every submitter owns the copyright" x sec-has 5 "does not state or assume that every submitter owns the copyright"
+check "Section 5: submitter may be employee, contractor, or representative" x sec-has 5 "such as an employee, contractor, or representative"
+check "Section 5: no assignment unless separate signed writing" x sec-has 5 "no assignment of copyright arises unless a separate written agreement signed by the Copyright Owner expressly says so"
+check "Section 5: no automatic ownership statement about every submitter" x sec-lacks 5 "You retain copyright ownership of Your Contributions"
+check "Section 6: actual owner retains, agent acquires no ownership" x sec-has 6 "A Licensor that is not the Copyright Owner does not acquire ownership of the Work merely by acting as Licensor"
+check "Section 6: no longer says the Licensor retains the Work" x sec-lacks 6 "the Licensor retains ownership of the original Work"
+check "No role is treated as automatic owner anywhere in LICENSE or docs" x licensor-terms
+check "Section 6 recipients receive only what the owner or authorized Licensor grants" x sec-has 6 "applicable Copyright Owner, or its authorized Licensor, grants"
+
+echo "== NASL document copyright and reproduction policy =="
+check "LICENSE notice: Copyright (c) 2026 with owner placeholder, All rights reserved" \
+  has "Copyright © 2026 [ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]. All rights reserved." LICENSE
+check "LICENSE: NASL text is protected by copyright" has "The NASL license text is protected by copyright." LICENSE
+check "LICENSE: verbatim reproduction permitted for applying NASL 1.0" \
+  has "Permission is granted to reproduce and distribute verbatim, unmodified copies of this license document for the purpose of applying the Nova All-purpose Software License (NASL), Version 1.0, to software." LICENSE
+check "LICENSE: altered versions not permitted as official NASL" \
+  has "Modification, alteration, or distribution of an altered version of this license text as the official NASL license is not permitted without prior written authorization from the copyright owner." LICENSE
+check "LICENSE: reproduction permission is not permission to modify licensed software" \
+  has "Permission to reproduce this document is not permission to modify software that is licensed under it" LICENSE
+check "no invented legal entity; placeholder kept in the document notice" x no-invented-entity
+check "ownership stays unconfirmed and 'intended' in every status document" x ownership
+check "no stale settled questions or false status statements" x stale
+check "document copyright is separated from software permissions in key docs" x distinction
+
+echo "== One independent license, reference integrity =="
+check "no accidental dual licensing and no NASL wording in references" x no-dual
+check "MIT and Apache references have the canonical identity and source URLs" x reference-identity
+check "Apache-2.0.txt has the full canonical structure" bash -c '
+  grep -q "TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION" references/Apache-2.0.txt &&
+  grep -q "APPENDIX: How to apply the Apache License to your work" references/Apache-2.0.txt'
+check "reference checksums are recorded as 64 hex digits for both files" bash -c '
+  test "$(grep -oE "[0-9a-f]{64}" references/SOURCES.md | sort -u | wc -l)" -eq 2'
+
+echo "== Version, status, and claims =="
+check "NASL version is 1.0 everywhere and the changelog names it" x version
+check "no unsupported claims of legal approval, OSI, SPDX, compatibility, or release" x claims
+check "README links the official website" grep -qF "https://license.novamail.store" README.md
+check "CI badge points at this repository's validate workflow" x badge
+check "README links to every required document and has a table of contents" x readme-nav
+check "all relative Markdown links and anchors resolve" x links
+check "header templates match the Appendix notice" x templates
+
+echo "== GitHub workflow integrity =="
+check "workflow triggers, permissions, pinned maintained checkout, no hidden failures" x workflow
+check "workflow file is valid YAML when a parser is available" bash -c '
+  python3 -c "import yaml" 2>/dev/null || exit 0
+  python3 -c "import yaml,sys; yaml.safe_load(open(\".github/workflows/validate.yml\"))"'
+
+echo "== Validation documentation matches this script =="
+check "docs/validation.md states the real number of checks ($((total + 1)))" \
+  grep -qF "$((total + 1)) checks" docs/validation.md
+
 echo
+echo "Checks run: $total, passed: $passed, failed: $((total - passed))"
 if [ "$fail" -eq 0 ]; then
   echo "ALL CHECKS PASSED"
   echo "Reminder: this is a consistency check, not legal review or approval."
