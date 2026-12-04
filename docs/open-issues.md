@@ -85,6 +85,4 @@ is in `docs/legal-review-findings.md`.
     None has had legal review, and none is claimed to be enforceable.
 19. **Website verification.** The official website did not resolve in
     DNS when checked on 2026-12-04 (`docs/release-readiness.md`, gate G).
-20. **Branch protection and second reviewer.** Not verifiable without
-    repository admin access; a second reviewer for `LICENSE` is
-    recommended (`docs/full-repository-audit.md`).
+20. **Branch protection, tag protection and second reviewer.** The `protect-main` ruleset is active (pull request, 0 approvals, `validate` check, no force push, no deletion). No tag ruleset exists. No second reviewer is configured; one for `LICENSE` is recommended (`docs/release-readiness.md`).

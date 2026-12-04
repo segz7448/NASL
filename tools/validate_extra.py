@@ -365,7 +365,7 @@ def cmd_gate_register():
     for l in reg.splitlines():
         c = [x.strip() for x in l.strip("|").split("|")]
         if len(c) == 8 and re.match(r"^[AC]\d+$", c[0]):
-            if re.match(r"(?i)(open|pending|undecided|tbd|not decided)", c[5]):
+            if re.search(r"(?i)^(open|pending|undecided|tbd|not decided)|not (yet )?confirmed|unconfirmed|^default", c[5]):
                 undecided.append(c[0])
     rows = [l for l in read("docs/release-readiness.md").splitlines() if l.startswith("| C |")]
     if len(rows) != 1:
@@ -436,30 +436,56 @@ def cmd_main_record():
         fail("docs/change-report.md must record the main commit")
     import subprocess
     if os.path.isdir(".git"):
-        r = subprocess.run(["git", "cat-file", "-e", list(shas)[0] + "^{commit}"], capture_output=True)
-        head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-        if r.returncode != 0 and head and len(head) == 40 and os.environ.get("CHECK_MAIN_RECORD") == "1":
-            fail("recorded main commit is not in this checkout")
+        sha = list(shas)[0]
+        if subprocess.run(["git", "cat-file", "-e", sha + "^{commit}"], capture_output=True).returncode == 0:
+            if subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"], capture_output=True).returncode != 0:
+                fail("recorded main commit %s is not an ancestor of HEAD" % sha[:7])
 
 
 def cmd_repo_license():
-    # C15: the repository's other files default to NASL; stated in register, README and NOTICE.
-    reg = [l for l in read("docs/decision-register.md").splitlines() if l.startswith("| C15 |")]
-    if len(reg) != 1 or not re.search(r"\| Default, not yet confirmed by the owner", reg[0]) \
+    # C16: the repository's other files are licensed under NASL itself; owner-confirmed 2026-12-04.
+    reg = [l for l in read("docs/decision-register.md").splitlines() if l.startswith("| C16 |")]
+    if len(reg) != 1 or not re.search(r"\| Owner-confirmed 2026-12-04: A\.", reg[0]) \
             or "licensed under NASL itself" not in flat(reg[0]):
-        fail("register C15 must record the NASL default as not yet confirmed by the owner")
+        fail("register C16 must record the NASL repository-files decision as owner-confirmed")
     for f in ["README.md", "NOTICE"]:
         t = flat(read(f))
-        if not re.search(r"default, not yet confirmed by the owner", t, re.I) \
+        if not re.search(r"owner-confirmed 2026-12-04", t, re.I) \
                 or "licensed under NASL itself" not in t:
-            fail("%s must state the repository files default to NASL, not yet confirmed" % f)
+            fail("%s must state the repository files are licensed under NASL, owner-confirmed" % f)
         if "separate copyright notice" not in t or "intentionally unfilled" not in t:
             fail("%s must keep the license notice separate and the adopter placeholders unfilled" % f)
+    for f in list(md_files()) + ["NOTICE"]:
+        if re.search(r"(?i)repository[^.]*(default, not yet confirmed|not yet confirmed by the owner)", flat(read(f))):
+            fail("%s still calls the repository licensing decision unconfirmed" % f)
+
+
+def cmd_settings_state():
+    rr = flat(read("docs/release-readiness.md"))
+    for need in ["protect-main", "No tag ruleset exists", "`validate`", "0 required approvals", "unverified"]:
+        if need not in rr:
+            fail("docs/release-readiness.md must record the current settings state: missing %r" % need)
+    stale = re.compile(r"(?i)no rulesets exist|main. is not protected|you haven.t created any rulesets|no ruleset or branch protection found|proposed main protection has not been applied")
+    for f in list(md_files()):
+        if f.endswith("full-repository-audit.md"):
+            continue
+        for line in read(f).splitlines():
+            if stale.search(line) and not re.search(r"(?i)historical|earlier in the day", line):
+                fail("%s describes the old settings state as current: %s" % (f, line.strip()[:90]))
+
+
+def cmd_trademark_wording():
+    t = flat(read("docs/trademark-review.md"))
+    if "declaration of rights" not in t:
+        fail("docs/trademark-review.md must call the owner statement a declaration of rights")
+    for f in list(md_files()):
+        if re.search(r"(?i)\b(and|has|have) trademarked\b|\bis (a )?registered trademark", flat(read(f))):
+            fail("%s implies a trademark registration" % f)
 
 
 def cmd_register():
     t = read("docs/decision-register.md")
-    for i in ["A5", "A8", "C1", "C2", "C7", "C9", "C10", "C11", "C12", "C13", "C15"]:
+    for i in ["A5", "A8", "C1", "C2", "C7", "C9", "C10", "C11", "C12", "C13", "C16"]:
         rows = [l for l in t.splitlines() if l.startswith("| %s |" % i)]
         if len(rows) != 1:
             fail("decision register needs exactly one row for %s" % i)

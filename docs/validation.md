@@ -6,7 +6,7 @@ approval, and nothing here claims legal review has occurred.
 
 ## 1. What runs
 
-- `tools/validate.sh` runs 132 checks. It calls `tools/validate_extra.py`
+- `tools/validate.sh` runs 134 checks. It calls `tools/validate_extra.py`
   for the wording checks that need more than a one-line `grep`.
 - `tools/test-validate.sh` runs regression tests for the validator. For
   each deliberate defect (a negative fixture) it copies the repository to

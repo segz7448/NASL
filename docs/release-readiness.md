@@ -46,24 +46,20 @@ records its evidence, who verified it and when. Gate C has passed. Every other g
 | I | Archive integrity | Open | Checksums published for the release archive. | No archive exists. |
 | J | Owner authorization | Open | Explicit written owner approval to tag, release, publish and announce. | None. |
 
-## CI and repository settings check (2026-12-04)
+## CI and repository settings (state recorded 2026-12-04)
 
-Read-only check of the repository settings page while signed in as the
-repository owner. Nothing was changed.
+Earlier in the day a read-only check found no rulesets and no branch protection. That is historical. The owner then approved and applied a main branch ruleset. The current state, read from the public GitHub rulesets API on 2026-12-04 after the round 5 merge:
 
-- Rulesets: none ("You haven't created any rulesets").
-- Branch protection rules: none listed on the Branches settings page.
-- Tag protection: deprecated page, no rule shown. No tag ruleset exists.
-- Consequence: `main` is not protected, no review or status check is required before a push, and nothing in the repository settings stops someone with write access from creating a tag or a release. The workflow itself creates no release, uses no secrets, and has read-only contents permission.
-- Recommendation for the owner (not done): add a ruleset that requires pull request review and the `validate` check on `main`, require a second reviewer for `LICENSE`, and add a tag ruleset so releases need approval.
+- One ruleset exists: `protect-main`, enforcement active, target the default branch (`main`).
+- It restricts deletions, blocks force pushes, requires a pull request before merging with 0 required approvals, no code-owner review and no second reviewer, and requires the status check `validate` (GitHub Actions).
+- Because code-owner review is off, `.github/CODEOWNERS` is not enforced.
+- No tag ruleset exists. Nothing in the settings stops a tag or release from being created. There are no tags and no releases.
+- The website `license.novamail.store` is unverified: it had no DNS record on 2026-12-04 and a later web check could not retrieve it. This is a recorded fact, not a claim that it is up.
+- The workflow itself creates no release, uses no secrets, and has read-only contents permission.
 
-### Exact steps for the owner (not applied)
+### Remaining steps for the owner (not applied)
 
-These changes were not made. Repository settings need the owner's approval.
+The main branch ruleset (items 1 to 4 of the earlier plan) is already applied. Only these steps remain, and none has been done:
 
-1. Repository, Settings, Rules, Rulesets, New ruleset, New branch ruleset. Name it `protect-main`, set enforcement to Active, target the default branch.
-2. Turn on "Restrict deletions" and "Block force pushes".
-3. Turn on "Require a pull request before merging" with 0 required approvals and no code-owner review, so the sole maintainer (`@segz7448`) can still merge. Add a second reviewer account later if a real second review is wanted.
-4. Turn on "Require status checks to pass" and add the check `validate` (the job in `.github/workflows/validate.yml`).
-5. Add a tag ruleset (New tag ruleset) that restricts creation and deletion, so a release needs approval.
-6. Website: create the DNS record for `license.novamail.store`, publish the canonical `LICENSE`, then record the result under gate G. Until then the site stays unverified.
+1. Add a tag ruleset (New tag ruleset) that restricts creation and deletion, so a release needs approval.
+2. Website: create the DNS record for `license.novamail.store`, publish the canonical `LICENSE`, then record the result under gate G. Until then the site stays unverified.

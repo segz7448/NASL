@@ -8,8 +8,9 @@ release.
 
 ## Documentation sync after review - 2026-12-04 (draft, not released)
 
-- New decision C15 (default, not yet confirmed by the owner): the repository's own documentation, scripts, templates and examples are licensed under NASL itself. Stated in the decision register, README and NOTICE. The `LICENSE` notice stays separate.
-- Validator: new checks for gate C against the register, the survival list, the section count, stale governing-law wording, the recorded main commit, and C15. Each has a negative fixture.
+- Round 6: the repository-licensing decision is C16 (the findings C15 is the compatibility finding and is unchanged). Settings documents record the active `protect-main` ruleset, no tag ruleset and an unverified website. Trademark wording is a declaration of rights with no registration implied. The change report has a current verification section and labels old records historical. Gate C now also rejects unconfirmed decisions in the register.
+- New decision C16 (owner-confirmed 2026-12-04): the repository's own documentation, scripts, templates and examples are licensed under NASL itself. Stated in the decision register, README and NOTICE. The `LICENSE` notice stays separate.
+- Validator: new checks for gate C against the register, the survival list, the section count, stale governing-law wording, the recorded main commit, and C16. Each has a negative fixture.
 
 - `LICENSE` unchanged in this pass (SHA-256 prefix 90421eba39c31b78).
 - Owner declaration (Nova Inc., not independently verified) now matches in the README, FAQ, adoption guide, comparison, ownership verification, governance, checklist, release readiness and validation docs. The adopter placeholder is explained as a different thing that intentionally remains.

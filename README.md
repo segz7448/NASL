@@ -175,7 +175,7 @@ official NASL text.
 - No trademark rights come with the reproduction permission.
 - This document copyright is separate from the permissions NASL grants
   to recipients of software.
-- **Licensing of this repository's other files (default, not yet confirmed by the owner).** The documentation, scripts, templates and examples in this repository are licensed under NASL itself (decision register C15). The `LICENSE` text keeps its own separate copyright notice (Nova Inc., owner-declared and not independently verified). The adopter placeholders in the header and templates are intentionally unfilled. The owner may change this default.
+- **Licensing of this repository's other files (owner-confirmed 2026-12-04).** The documentation, scripts, templates and examples in this repository are licensed under NASL itself (decision register C16). The `LICENSE` text keeps its own separate copyright notice (Nova Inc., owner-declared and not independently verified). The adopter placeholders in the header and templates are intentionally unfilled. The owner may change this decision later.
 
 What must be confirmed before official publication is listed in
 [ownership verification](docs/ownership-verification.md).
