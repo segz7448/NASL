@@ -422,24 +422,148 @@ def cmd_no_pending_law():
                 fail("%s still calls governing law pending: %s" % (f, line.strip()[:100]))
 
 
-def cmd_main_record():
-    shas, runs = set(), set()
+REPO = "segz7448/NASL"
+
+
+def _verification_record():
+    """Parse the current verification record from docs/change-report.md.
+
+    Returns (sha, run_id, fields) or calls fail(). Offline structural checks
+    only; no network and no claim about live GitHub state.
+    """
+    t = read("docs/change-report.md")
+    if len(re.findall(r"(?m)^## Current verification\s*$", t)) != 1:
+        fail("docs/change-report.md must have exactly one '## Current verification' section")
+    sec = t.split("## Current verification", 1)[1]
+    sec = re.split(r"(?m)^## ", sec)[0]
+    cur, _, hist = sec.partition("### Historical records")
+    if re.search(r"(?im)^Recorded main commit:", t):
+        fail("obsolete current-record format 'Recorded main commit:' found; the current record uses 'Verified main commit:' and historical entries use 'Historical main commit'")
+    # Verified main commit line: exactly one, well formed.
+    lines = [l for l in cur.splitlines() if l.startswith("Verified main commit:")]
+    if len(lines) != 1:
+        fail("exactly one 'Verified main commit:' line is required, found %d" % len(lines))
+    m = re.match(r"^Verified main commit: `([0-9a-f]{40})`", lines[0])
+    if not m:
+        fail("the 'Verified main commit:' value is missing or malformed (need 40 lowercase hex in backticks)")
+    sha = m.group(1)
+    # Table fields.
+    fields = {}
+    for row in cur.splitlines():
+        cells = [c.strip().strip("`") for c in row.split("|")]
+        if len(cells) >= 4 and cells[1] and cells[1] != "Item" and not set(cells[1]) <= set("-"):
+            fields[cells[1]] = cells[2]
+    for need in ["Main branch", "Main commit", "CI run", "CI commit", "CI conclusion",
+                 "Required job", "Repository validation", "Regression tests",
+                 "Tracked files", "Tags", "Releases", "Main ruleset",
+                 "Required status check", "Tag ruleset", "LICENSE SHA-256"]:
+        if need not in fields:
+            fail("current verification record is missing the %r row" % need)
+    if fields["Main branch"] != "main":
+        fail("current verification record: Main branch must be 'main'")
+    if fields["Main commit"] != sha:
+        fail("current verification record: Main commit row disagrees with the Verified main commit line")
+    if not re.fullmatch(r"[0-9a-f]{40}", fields["CI commit"]):
+        fail("current verification record: CI commit is malformed")
+    if fields["CI commit"] != sha:
+        fail("current verification record: CI run is associated with a different commit than the recorded main commit")
+    runs = re.findall(r"actions/runs/(\d+)", fields["CI run"])
+    if len(runs) != 1 or not re.fullmatch(r"\d{8,}", runs[0]):
+        fail("current verification record: CI run is missing or malformed (need an actions/runs/<id> URL)")
+    run_id = runs[0]
+    concl = fields["CI conclusion"].lower()
+    if "success" not in concl or "fail" in concl:
+        fail("current verification record: the recorded CI run is not explicitly marked successful")
+    if fields["Required job"] != "validate":
+        fail("current verification record: Required job must be 'validate'")
+    for k in ["Repository validation", "Regression tests"]:
+        if not re.fullmatch(r"(\d+)/\1", fields[k]):
+            fail("current verification record: %s must be '<passed>/<total>' with equal numbers" % k)
+    for k in ["Tracked files", "Tags", "Releases"]:
+        if not re.fullmatch(r"\d+", fields[k]):
+            fail("current verification record: %s must be a number" % k)
+    if "protect-main" not in fields["Main ruleset"] or "active" not in fields["Main ruleset"]:
+        fail("current verification record: Main ruleset must record protect-main as active")
+    if "validate" not in fields["Required status check"]:
+        fail("current verification record: Required status check must name 'validate'")
+    if not re.search(r"(?i)none|no tag ruleset", fields["Tag ruleset"]):
+        fail("current verification record: Tag ruleset must record that none exists (do not claim one)")
+    if not re.fullmatch(r"[0-9a-f]{64}", fields["LICENSE SHA-256"]):
+        fail("current verification record: LICENSE SHA-256 is malformed")
+    import hashlib
+    with open("LICENSE", "rb") as lf:
+        actual = hashlib.sha256(lf.read()).hexdigest()
+    if fields["LICENSE SHA-256"] != actual:
+        fail("current verification record: LICENSE SHA-256 does not match the LICENSE file")
+    # No foreign 40-hex value may appear in the current record: a second
+    # commit id there is a historical value presented as current.
+    others = {x for x in re.findall(r"[0-9a-f]{40}", cur)
+              if x != sha and x not in fields["LICENSE SHA-256"]}
+    if others:
+        fail("current verification record contains a commit id that is not the verified main commit: %s" % sorted(others)[0][:7])
+    # Historical entries must live under the '### Historical records' label.
     for f in list(md_files()):
-        t = read(f)
-        shas |= set(re.findall(r"Recorded main commit: ([0-9a-f]{40})", t))
-        runs |= set(re.findall(r"CI run ([0-9]{8,})", t))
-    if len(shas) != 1:
-        fail("exactly one recorded main commit is required, found %d" % len(shas))
-    if len(runs) != 1:
-        fail("exactly one recorded CI run is required, found %d" % len(runs))
-    if "Recorded main commit: %s" % list(shas)[0] not in read("docs/change-report.md"):
-        fail("docs/change-report.md must record the main commit")
+        for line in read(f).splitlines():
+            for mm in re.finditer(r"(?i)\bmain (?:commit|head|SHA)\b\s*[:=]?\s*`?([0-9a-f]{40})", line):
+                if mm.group(1) != sha and not re.search(r"(?i)historical|superseded", line):
+                    fail("%s asserts a main commit that is not the current verification record, without a historical label: %s" % (f, line.strip()[:90]))
+            for mm in re.finditer(r"(?i)\bCI run (\d{8,})", line):
+                if mm.group(1) != run_id and not re.search(r"(?i)historical|superseded", line):
+                    fail("%s asserts a CI run that is not the current verification record, without a historical label: %s" % (f, line.strip()[:90]))
+    # Changelog consistency: the latest round recorded in the changelog must
+    # also be recorded in this report's sync section.
+    rounds = [int(x) for x in re.findall(r"\bRound (\d+)", read("CHANGELOG.md"))]
+    if rounds:
+        latest = max(rounds)
+        if "Round %d" % latest not in t:
+            fail("current verification record is inconsistent with the changelog: CHANGELOG records Round %d but docs/change-report.md does not" % latest)
+    return sha, run_id, fields
+
+
+def _online_json(kind, url):
+    """Fetch JSON for online verification, or read a fixture. Fixtures make
+    the online checks deterministic and independent of GitHub availability."""
+    import json
+    fx = os.environ.get("NASL_ONLINE_FIXTURE_DIR")
+    if fx:
+        with open(os.path.join(fx, kind + ".json"), encoding="utf-8") as f:
+            return json.load(f)
+    import urllib.request
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "nasl-validator"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.loads(r.read().decode())
+
+
+def cmd_main_record():
+    sha, run_id, fields = _verification_record()
     import subprocess
     if os.path.isdir(".git"):
-        sha = list(shas)[0]
-        if subprocess.run(["git", "cat-file", "-e", sha + "^{commit}"], capture_output=True).returncode == 0:
-            if subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"], capture_output=True).returncode != 0:
-                fail("recorded main commit %s is not an ancestor of HEAD" % sha[:7])
+        if subprocess.run(["git", "cat-file", "-e", sha + "^{commit}"], capture_output=True).returncode != 0:
+            fail("recorded main commit %s is not found in the local git history" % sha[:7])
+        if subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"], capture_output=True).returncode != 0:
+            fail("recorded main commit %s is not an ancestor of HEAD" % sha[:7])
+    if os.environ.get("NASL_ONLINE") == "1" or os.environ.get("NASL_ONLINE_FIXTURE_DIR"):
+        try:
+            br = _online_json("branch", "https://api.github.com/repos/%s/branches/main" % REPO)
+            run = _online_json("run", "https://api.github.com/repos/%s/actions/runs/%s" % (REPO, run_id))
+        except Exception as e:
+            fail("online verification was requested but failed: %s" % e)
+        bsha = (br.get("commit") or {}).get("sha", "")
+        if bsha != sha:
+            fail("online verification: recorded main commit %s is not the current GitHub main head (%s)" % (sha[:7], (bsha or "missing")[:7]))
+        if not isinstance(run, dict) or "head_sha" not in run:
+            fail("online verification: CI run %s could not be verified (missing or invalid run data)" % run_id)
+        if str(run.get("id", run_id)) != run_id:
+            fail("online verification: CI run %s returned data for a different run" % run_id)
+        if run.get("head_sha") != sha:
+            fail("online verification: CI run %s head_sha %s does not match the recorded commit %s" % (run_id, str(run.get("head_sha"))[:7], sha[:7]))
+        if run.get("head_branch") != "main":
+            fail("online verification: CI run %s did not run on main" % run_id)
+        if run.get("status") != "completed" or run.get("conclusion") != "success":
+            fail("online verification: CI run %s did not complete successfully" % run_id)
+        print("main-record: online GitHub verification performed (branch main and run %s)" % run_id)
+    else:
+        print("main-record: offline consistency checked only; live GitHub state not verified (set NASL_ONLINE=1 to verify against the GitHub API)")
 
 
 def cmd_repo_license():
