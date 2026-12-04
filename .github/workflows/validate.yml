@@ -1,9 +1,10 @@
 name: validate
 
 # What this workflow proves: repository structure, license identity and
-# version consistency, reference checksums, template consistency, and
-# Markdown link integrity. What it does NOT prove: legal correctness or
-# legal review. A green run is not legal approval.
+# version consistency, reference checksums, ownership and status wording
+# consistency, template consistency, workflow integrity, and Markdown
+# link integrity. What it does NOT prove: legal correctness,
+# enforceability, or legal review. A green run is not legal approval.
 
 on:
   push:
@@ -17,7 +18,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        # actions/checkout v7.0.1 (Node 24). Pinned to the commit of the
+        # tag as verified on 2026-12-04.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Run repository validation
         run: bash tools/validate.sh
+
+      - name: Run validator regression tests
+        run: bash tools/test-validate.sh
