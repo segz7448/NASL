@@ -1,0 +1,7 @@
+# Code owners for the NASL repository.
+# The legally operative license text and its docs require owner review.
+# TODO(owner): confirm the GitHub account(s) below before first use.
+
+*                       @segz7448
+/LICENSE                @segz7448
+/docs/                  @segz7448
