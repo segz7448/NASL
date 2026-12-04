@@ -10,8 +10,23 @@ happened.
 - [ ] License title and placeholder: does the top copyright line read
       correctly as an adopter placeholder, with no suggestion that
       adopters own the NASL text? (LICENSE header, Appendix)
-- [ ] Who owns the copyright in the NASL text itself, and may others
-      copy the license text to adopt it? (open issue 1)
+- [ ] Nova's exact registered legal name: confirm the exact registered
+      legal name of the Nova company for the NASL document copyright
+      notice. Nova is the intended copyright owner of the NASL license
+      document; the registered legal name is to be confirmed before
+      official release.
+- [ ] Nova's ownership: confirm that Nova owns the copyright in the
+      NASL license document and that the necessary ownership
+      documentation is in place.
+- [ ] Reproduction permission: review the verbatim reproduction
+      permission in the final LICENSE section and its restrictions -
+      permission to reproduce and distribute the complete, unchanged
+      NASL 1.0 text for adoption, the exclusion of altered versions
+      presented as the official NASL, and the statement that no
+      trademark rights are granted.
+- [ ] Document versus software copyright: confirm the copyright notice
+      correctly distinguishes Nova's copyright in the NASL document
+      from the copyright of software adopters in their own software.
 
 ## Grants
 
@@ -80,8 +95,9 @@ happened.
 
 ## Document copyright and Section 6
 
-- [ ] Does the final LICENSE section (document copyright, verbatim
-      reproduction permission, no alteration, no trademark grant) work
-      as intended, once the owner is confirmed?
+- [ ] Does the final LICENSE section (document copyright held by Nova,
+      verbatim reproduction permission, no alteration, no trademark
+      grant) work as intended? Confirm alongside Nova's exact
+      registered legal name for the notice.
 - [ ] Does the rewritten Section 6 last sentence avoid giving Nova, the
       Licensor, or Contributors any ownership of adopters' software?
