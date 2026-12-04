@@ -7,13 +7,20 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
-## Repository state
+## Current verification
 
-Recorded main commit: 027f19ba2600e30ee570ef5f35285557809471c4 (PR #2, owner declaration and license decisions). CI run 47386238577 on that commit completed with success. Tags 0, releases 0. This report describes the later documentation sync that follows that commit.
+Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9 (PR #3, NASL round 5). CI run 47399841622 on that commit completed with success (job `validate`). Tags 0, releases 0. The `protect-main` ruleset is active and no tag ruleset exists. LICENSE SHA-256 prefix 90421eba39c31b78 (unchanged since PR #2). A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`.
+
+### Historical records (superseded)
+
+- Historical main commit 027f19ba2600e30ee570ef5f35285557809471c4 (PR #2). Its run, 47386238577, succeeded. Superseded by the record above.
+- Historical: 126 checks and 93 tests at that commit. Current counts are in the Tests run section.
 
 ## Documentation sync after review
 
-New decision C15 (a default, not yet confirmed by the owner): the repository other files are licensed under NASL itself; README.md and NOTICE state it. NOTICE changed for this.
+Round 6 (review of main 72a13ee): the repository-licensing decision has the unique ID C16 (the compatibility finding C15 in `docs/legal-review-findings.md` is unchanged) and is owner-confirmed 2026-12-04. The GitHub settings state, the trademark wording and the current verification record were synchronized. The tag ruleset is recorded as absent and the website as unverified. LICENSE is unchanged.
+
+New decision C16 (owner-confirmed 2026-12-04): the repository other files are licensed under NASL itself; README.md and NOTICE state it. NOTICE changed for this.
 
 LICENSE unchanged in this pass. Files changed: README.md, CHANGELOG.md, .github/CODEOWNERS, docs/adoption-guide.md, comparison.md, change-report.md, decision-register.md, faq.md, legal-review-checklist.md, legal-review-findings.md, license-analysis.md, open-issues.md, ownership-verification.md, project-governance.md, release-readiness.md, validation.md, tools/validate.sh, tools/validate_extra.py and tools/test-validate.sh. Reasons: the owner declaration, Delaware decision, survival list and gate C were out of step across the documents, and the validator did not catch it.
 
@@ -59,7 +66,7 @@ reason per file.
 ## Tests run
 
 See `docs/validation.md` for what each check covers. Totals from a clean
-export run on 2026-12-04: `tools/validate.sh` 132 checks, 132 passed, 0 failed. `tools/test-validate.sh` 104 of 104 passed (1 baseline, 94 negative fixtures each matched to a named failing check, 8 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
+export run on 2026-12-04: `tools/validate.sh` 134 checks, 134 passed, 0 failed. `tools/test-validate.sh` 111 of 111 passed (1 baseline, 100 negative fixtures each matched to a named failing check, 9 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
 GitHub Actions: the run for the pushed state c8116bd succeeded,
 https://github.com/segz7448/NASL/actions/runs/47365495901. Two earlier
 intermediate runs failed (47365354420, 47365436624) because the upload
@@ -71,7 +78,7 @@ produced three commits. The run for the compliance-pass commit is shown in the A
 - Ownership evidence: `docs/ownership-verification.md`. Nova Inc. is owner-declared and not independently verified. Independent evidence is still needed before an official release.
 - Trademark clearance: `docs/trademark-review.md`. Professional clearance required.
 - Website: `license.novamail.store` had no DNS on 2026-12-04. Gates G and H open.
-- Repository settings: no ruleset or branch protection found. Owner action.
+- Repository settings: `protect-main` ruleset active (pull request, 0 approvals, `validate` check, no force push, no deletion). No tag ruleset. Website unverified.
 - History: the first audit pass is three commits (1598e87, 988db45, c8116bd) instead of one, with two red CI runs. Fixing that needs a force push, which was not done.
 - Sponsor and donate link: waiting for the owner's handle.
 - No legal review, OSI approval, SPDX identifier or enforceability claim is made.
