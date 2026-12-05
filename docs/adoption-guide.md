@@ -1,7 +1,8 @@
 # Adopting NASL 1.0 in your project
 
-NASL 1.0 is currently a draft and has not been released or reviewed by a
-lawyer. Adopt it with that in mind. The official licensing website is
+NASL 1.0 is at release candidate RC5 and has not been tagged or officially
+released. The attorney review is recorded as completed and passed (owner-stated,
+`docs/legal-review-status.md`). The official licensing website is
 https://license.novamail.store (designated by the owner on 2026-12-05;
 reachability and a byte-identical `LICENSE` download were verified that day,
 see `docs/release-readiness.md`). The controlling text is still the
