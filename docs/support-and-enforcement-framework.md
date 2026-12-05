@@ -497,7 +497,7 @@ matter does not concern Nova's own materials, in which case it belongs to the
 project owner; and, where it does, ask the person responsible to correct it
 and record the outcome in the issue thread. Nova promises no investigation,
 no timing and no result. Whether Nova has an enforceable right in a particular
-case has not had legal review, and this document does not say that it does.
+case is not established by this document, and this document does not say that it is.
 Nova's separate right to protect its own materials is not removed by this
 framework, and it is not Jerry's right.
 
@@ -582,7 +582,7 @@ recorded as **Decision 1, pending the owner's decision**, in
 licenses), B (keep the current texts and explain existing copyright and
 attribution rules in the documentation) and C (prepare proposed clauses for
 both, and implement none until separately approved). No clause is drafted
-here and no license text is changed. A change would also need legal review.
+here and no license text is changed.
 
 ## 8. Project owner legal representation
 
@@ -818,11 +818,10 @@ License. That is an owner decision recorded in the decision register, not a
 choice this document makes or can change; how it applies to any particular
 project or dispute still depends on the facts and the applicable law.
 
-No legal review of NASL has been completed and no enforceability claims are
-made; both remain open in [open issues](open-issues.md) and in the release
-gates. Legal review is necessary before publication of any new operative
-legal obligation or major legal policy, and this framework creates none. This
-framework describes the license text as written. It is not a representation
+The owner states that the attorney review of NASL is complete and passed
+(see [legal review status](legal-review-status.md)). No enforceability claim
+is made for any particular dispute. This framework creates no new operative
+legal obligation. It describes the license text as written. It is not a representation
 that any court has construed it, and it is not legal advice.
 
 ## 14. Document versioning and governance

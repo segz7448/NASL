@@ -20,13 +20,11 @@ and an earlier state never proves a later one.
 
 1. **Draft.** Working text. Not approved by anyone. Current state of
    NASL 1.0.
-2. **Owner-reviewed draft.** The project owner has reviewed the draft
-   and approved it as a candidate for legal review.
-3. **Legal-review candidate.** Sent to a qualified intellectual property
-   lawyer. The review checklist is `docs/legal-review-checklist.md`.
-4. **Legally reviewed candidate.** Legal review is complete and its
-   outcome is recorded as described under Legal review in
-   `docs/project-governance.md`.
+2. **Owner-reviewed draft.** The project owner reviewed the draft.
+3. **Legal-review candidate.** Sent to a licensed attorney. Completed.
+4. **Attorney-reviewed release candidate.** The owner states the attorney
+   review is complete and passed. Recorded in `docs/legal-review-status.md`.
+   NASL 1.0 RC5 is at this state.
 5. **Owner-approved release.** The project owner has explicitly approved
    the reviewed text for release.
 6. **Official NASL release.** Published with a version tag. Only at this
@@ -36,6 +34,7 @@ Changes of state are recorded in `CHANGELOG.md`.
 
 ## Current status
 
-NASL 1.0 is a **draft**. It has not been tagged, published, or
-officially released. No OSI approval, SPDX identifier, or legal
-approval exists or is claimed.
+NASL 1.0 is at release candidate **RC5**. The license text itself is
+Version 1.0 and carries no RC label. RC5 names the repository and
+documentation release candidate. It has not been tagged, published, or
+officially released.
