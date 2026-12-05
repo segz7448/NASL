@@ -18,9 +18,11 @@ trap 'rm -rf "$work"' EXIT
 fail=0
 n=0
 RUNENV=
+EXTRA=
 
 fresh() { rm -rf "$work/r"; mkdir "$work/r"; (cd "$here" && tar --exclude=.git -cf - .) | tar -xf - -C "$work/r"; }
-runs_ok() { (cd "$work/r" && env $RUNENV bash tools/validate.sh >/dev/null 2>&1); }
+ENVCLEAN="-u NASL_ONLINE -u NASL_ONLINE_FIXTURE_DIR -u NASL_VERIFY_TARGET -u NASL_API_BASE -u GITHUB_SHA"
+runs_ok() { (cd "$work/r" && env $ENVCLEAN $RUNENV $EXTRA bash tools/validate.sh >/dev/null 2>&1); }
 
 # mut FILE TEXT REPLACEMENT: replace TEXT (whitespace-flexible, so wrapped
 # lines match) with REPLACEMENT; fails loudly if TEXT is not found, so a
@@ -44,7 +46,7 @@ expect_fail() { # expect_fail <FAIL text that must appear> <description> <mutati
   if [ -n "${SHARD:-}" ] && [ $((n % ${SHARDS:-1})) -ne "$SHARD" ]; then return; fi
   fresh
   (cd "$work/r" && eval "$@") >/dev/null 2>&1
-  out="$(cd "$work/r" && env $RUNENV bash tools/validate.sh 2>&1)"; rc=$?
+  out="$(cd "$work/r" && env $ENVCLEAN $RUNENV $EXTRA bash tools/validate.sh 2>&1)"; rc=$?
   if [ "$rc" -eq 0 ]; then
     echo "NOT DETECTED: $desc"; fail=1
   elif [ -n "${DISCOVER:-}" ]; then
@@ -185,8 +187,8 @@ expect_fail "survival list in the register and findings matches LICENSE" "regist
 expect_fail "documents agree with the LICENSE section count" "a document says LICENSE has 11 sections" "echo 'The LICENSE has 11 sections.' >> docs/faq.md"
 expect_fail "no document calls governing law pending" "a document calls governing law pending" "echo 'Governing law is still pending.' >> docs/faq.md"
 CR="current verification record is accurate and consistent"
-CUR_SHA=03dbc03b2027373e9f528543aad358456a7aa4fa
-CUR_RUN=47487324518
+CUR_SHA=1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4
+CUR_RUN=47490446599
 expect_fail "$CR" "duplicate current verification records" "sed -i '0,/^Verified main commit:/s//&\nVerified main commit: `0000000000000000000000000000000000000000` (duplicate)/' docs/change-report.md"
 expect_fail "$CR" "missing main SHA in current record" "sed -i '/^Verified main commit:/d' docs/change-report.md"
 expect_fail "$CR" "invalid main SHA in current record" "sed -i 's/$CUR_SHA/${CUR_SHA%?}Z/g' docs/change-report.md"
@@ -196,20 +198,86 @@ expect_fail "$CR" "CI run associated with a different commit" "sed -i 's/^| CI c
 expect_fail "$CR" "recorded CI run marked failed" "sed -i 's/^| CI conclusion | Success |\$/| CI conclusion | Failure |/' docs/change-report.md"
 expect_fail "$CR" "historical record presented as current (obsolete format)" "echo 'Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9' >> docs/change-report.md"
 expect_fail "$CR" "stale main commit asserted without a historical label" "echo 'The main commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is current.' >> docs/faq.md"
-expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/Round 11/Round X/g' docs/change-report.md"
+expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/Round 12/Round X/g' docs/change-report.md"
 expect_fail "$CR" "invalid Required job identity in current record" "sed -i 's/^| Required job | \`validate\` |\$/| Required job | \`build\` |/' docs/change-report.md"
 expect_fail "$CR" "CI run URL from a different repository" "sed -i 's#segz7448/NASL/actions/runs/$CUR_RUN#segz7448/OTHER/actions/runs/$CUR_RUN#' docs/change-report.md"
 expect_fail "$CR" "bad LICENSE checksum in current record" "sed -i 's/^| LICENSE SHA-256 | \`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94\` |\$/| LICENSE SHA-256 | \`0000000000000000000000000000000000000000000000000000000000000000\` |/' docs/change-report.md"
 expect_fail "$CR" "required row missing from current record" "sed -i '/^| Tracked files |/d' docs/change-report.md"
 expect_fail "$CR" "recorded commit missing from the local git history" "git init -q . && git add -A && git -c user.email=t@t -c user.name=t commit -qm init"
 expect_fail "$CR" "recorded commit exists but is not an ancestor of HEAD" "git init -q . && git add -A && git -c user.email=t@t -c user.name=t commit -qm init && git checkout -q --orphan other && git -c user.email=t@t -c user.name=t commit -qm other && B=\$(git rev-parse HEAD) && git checkout -q - && sed -i \"s/$CUR_SHA/\$B/g\" docs/change-report.md"
+expect_output() { # expect_output <text that must appear> <text that must NOT appear> <description> <mutation>
+  local want="$1" unwanted="$2" desc="$3"; shift 3
+  n=$((n + 1))
+  if [ -n "${SHARD:-}" ] && [ $((n % ${SHARDS:-1})) -ne "$SHARD" ]; then return; fi
+  fresh
+  (cd "$work/r" && eval "$@") >/dev/null 2>&1
+  out="$(cd "$work/r" && env $ENVCLEAN $RUNENV $EXTRA python3 tools/validate_extra.py main-record 2>&1)"
+  if echo "$out" | grep -qF "$want" && ! echo "$out" | grep -qF "$unwanted"; then echo "output ok: $desc"; else echo "WRONG OUTPUT: $desc"; echo "$out" | sed 's/^/    /'; fail=1; fi
+}
+# ---- Offline mode must say it did not verify live GitHub state
+RUNENV=''
+expect_output "live GitHub state was NOT verified" "ONLINE verification performed" "offline mode states that live verification was not performed" "true"
+# ---- Online mode with mocked GitHub data (fixtures: branch, run, jobs, compare)
 RUNENV="NASL_ONLINE=1 NASL_ONLINE_FIXTURE_DIR=$work/fix"
-GOOD_BRANCH='{"commit":{"sha":"03dbc03b2027373e9f528543aad358456a7aa4fa"}}'
-GOOD_RUN='{"id":47487324518,"head_sha":"03dbc03b2027373e9f528543aad358456a7aa4fa","head_branch":"main","status":"completed","conclusion":"success"}'
-expect_fail "$CR" "online: GitHub main head differs from the recorded commit" "mkdir -p "$work/fix" && printf '%s' '{\"commit\":{\"sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}' >"$work/fix/branch.json" && printf '%s' '$GOOD_RUN' >"$work/fix/run.json""
-expect_fail "$CR" "online: CI run conclusion failed" "mkdir -p "$work/fix" && printf '%s' '$GOOD_BRANCH' >"$work/fix/branch.json" && printf '%s' '{\"id\":47431880374,\"head_sha\":\"9e77b4cde0303235d10859741c6dc9d4b68f790a\",\"head_branch\":\"main\",\"status\":\"completed\",\"conclusion\":\"failure\"}' >"$work/fix/run.json""
-expect_fail "$CR" "online: CI run missing or invalid" "mkdir -p "$work/fix" && printf '%s' '$GOOD_BRANCH' >"$work/fix/branch.json" && printf '%s' '{\"message\":\"Not Found\"}' >"$work/fix/run.json""
-expect_pass "online: consistent mocked GitHub responses pass" "mkdir -p "$work/fix" && printf '%s' '$GOOD_BRANCH' >"$work/fix/branch.json" && printf '%s' '$GOOD_RUN' >"$work/fix/run.json""
+GOOD_BRANCH='{"commit":{"sha":"1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4"}}'
+GOOD_RUN='{"id":47490446599,"name":"validate","path":".github/workflows/validate.yml","head_sha":"1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4","head_branch":"main","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NASL"},"head_repository":{"full_name":"segz7448/NASL"}}'
+GOOD_JOBS='{"jobs":[{"name":"validate","status":"completed","conclusion":"success","head_sha":"1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4"}]}'
+GOOD_CMP='{"status":"identical","ahead_by":0,"behind_by":0}'
+setfx() { # setfx BRANCH RUN JOBS COMPARE (raw JSON text)
+  mkdir -p "$work/fix"; printf '%s' "$1" >"$work/fix/branch.json"; printf '%s' "$2" >"$work/fix/run.json"
+  printf '%s' "$3" >"$work/fix/jobs.json"; printf '%s' "$4" >"$work/fix/compare.json"
+}
+expect_pass "online: consistent mocked GitHub responses pass (target ci)" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_output "ONLINE verification performed" "NOT verified" "online mode states that live verification was performed" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '$GOOD_JOBS' '$GOOD_CMP'"
+EXTRA='GITHUB_SHA=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+expect_pass "online: main one commit ahead and it is the commit under test (squash merge case)" "setfx '{\"commit\":{\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}}' '$GOOD_RUN' '$GOOD_JOBS' '{\"status\":\"ahead\",\"ahead_by\":1,\"behind_by\":0}'"
+EXTRA=
+expect_fail "$CR" "online: stale record, main is ahead and the new commit is not the commit under test" "setfx '{\"commit\":{\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}}' '$GOOD_RUN' '$GOOD_JOBS' '{\"status\":\"ahead\",\"ahead_by\":1,\"behind_by\":0}'"
+EXTRA='GITHUB_SHA=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+expect_fail "$CR" "online: stale record, main is several commits ahead" "setfx '{\"commit\":{\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}}' '$GOOD_RUN' '$GOOD_JOBS' '{\"status\":\"ahead\",\"ahead_by\":3,\"behind_by\":0}'"
+EXTRA=
+expect_fail "$CR" "online: recorded commit is not on the history of live main" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '$GOOD_JOBS' '{\"status\":\"diverged\",\"ahead_by\":1,\"behind_by\":1}'"
+expect_fail "$CR" "online: GitHub main head differs from the recorded commit" "setfx '{\"commit\":{\"sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}' '$GOOD_RUN' '$GOOD_JOBS' '{\"status\":\"ahead\",\"ahead_by\":9,\"behind_by\":0}'"
+expect_fail "$CR" "online: CI run conclusion failed" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"success\"/\"failure\"}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: CI run cancelled" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"success\"/\"cancelled\"}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: CI run missing or invalid" "setfx '$GOOD_BRANCH' '{\"message\":\"Not Found\"}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: CI run id in the response is another run" "setfx '$GOOD_BRANCH' '${GOOD_RUN/47490446599/123456789}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: run belongs to another repository" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"repository\":{\"full_name\":\"segz7448\/NASL\"}/\"repository\":{\"full_name\":\"someone\/else\"}}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: run ran on another branch" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_branch\":\"main\"/\"head_branch\":\"dev\"}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: wrong workflow" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"name\":\"validate\"/\"name\":\"other\"}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: historical successful run for an older commit" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_sha\":\"1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4\"/\"head_sha\":\"03dbc03b2027373e9f528543aad358456a7aa4fa\"}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: wrong required job name" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"name\":\"validate\"/\"name\":\"build\"}' '$GOOD_CMP'"
+expect_fail "$CR" "online: required job failed although the run is green" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"conclusion\":\"success\"/\"conclusion\":\"failure\"}' '$GOOD_CMP'"
+expect_fail "$CR" "online: required job cancelled" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"conclusion\":\"success\"/\"conclusion\":\"cancelled\"}' '$GOOD_CMP'"
+expect_fail "$CR" "online: job list missing" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '{\"message\":\"Not Found\"}' '$GOOD_CMP'"
+expect_fail "$CR" "online: malformed JSON from the API" "setfx '$GOOD_BRANCH' '{not json' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: a fixture for the run is missing" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '$GOOD_JOBS' '$GOOD_CMP'; rm \"$work/fix/run.json\""
+EXTRA='NASL_VERIFY_TARGET=whatever'
+expect_fail "$CR" "online: unknown verification target" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '$GOOD_JOBS' '$GOOD_CMP'"
+EXTRA=
+EXTRA='NASL_VERIFY_TARGET=current-main'
+expect_pass "online: target current-main passes when main equals the recorded commit" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '$GOOD_JOBS' '$GOOD_CMP'"
+EXTRA=
+EXTRA='NASL_VERIFY_TARGET=current-main GITHUB_SHA=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'
+expect_fail "$CR" "online: target current-main rejects a record one commit behind" "setfx '{\"commit\":{\"sha\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}}' '$GOOD_RUN' '$GOOD_JOBS' '{\"status\":\"ahead\",\"ahead_by\":1,\"behind_by\":0}'"
+EXTRA=
+EXTRA="NASL_VERIFY_TARGET=candidate:$CUR_SHA"
+expect_pass "online: target release candidate passes for the recorded commit" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '$GOOD_JOBS' '$GOOD_CMP'"
+EXTRA=
+EXTRA='NASL_VERIFY_TARGET=candidate:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+expect_fail "$CR" "online: target release candidate differs from the recorded commit" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '$GOOD_JOBS' '$GOOD_CMP'"
+EXTRA=
+RUNENV="NASL_ONLINE=1 NASL_API_BASE=http://127.0.0.1:9"
+expect_fail "$CR" "online requested without API access (network failure is an error, not a silent offline pass)" "true"
+RUNENV=''
+expect_fail "$CR" "missing current verification record section" "sed -i 's/^## Current verification\$/## Something else/' docs/change-report.md"
+expect_fail "$CR" "duplicate conflicting CI run rows in the current record" "sed -i '0,/^| CI run |.*\$/s//&\n| CI run | <https:\/\/github.com\/segz7448\/NASL\/actions\/runs\/47431880374> |/' docs/change-report.md"
+expect_fail "$CR" "record misses the Workflow row" "sed -i '/^| Workflow |/d' docs/change-report.md"
+expect_fail "$CR" "record names the wrong workflow" "sed -i 's/^| Workflow | \`validate\` |\$/| Workflow | \`build\` |/' docs/change-report.md"
+expect_fail "$CR" "malformed record: CI run row without any run URL" "sed -i 's#^| CI run | .*\$#| CI run | none |#' docs/change-report.md"
+expect_fail "workflow triggers" "workflow stops setting NASL_ONLINE, so live verification would silently be offline" "sed -i '/NASL_ONLINE: \"1\"/d' .github/workflows/validate.yml"
+expect_fail "workflow triggers" "workflow loses the read-only actions permission" "sed -i '/^  actions: read\$/d' .github/workflows/validate.yml"
+expect_fail "workflow triggers" "workflow token comes from a secret" "sed -i 's#GITHUB_TOKEN: \${{ github.token }}#GITHUB_TOKEN: \${{ secrets.PAT }}#' .github/workflows/validate.yml"
 RUNENV=''
 FW="support and enforcement framework is complete and stays within Nova's role"
 expect_fail "$FW" "framework loses a required section" "sed -i '/^## 7. Alleged license violations\$/d' docs/support-and-enforcement-framework.md"
@@ -260,6 +328,25 @@ expect_pass "the word company in lower case is not an invented entity" "printf '
 expect_pass "a new document with a valid link and anchor" "printf '# Extra\n\n[ok](../README.md#contents)\n' > docs/extra.md; sed -i 's/^| \`docs\/faq.md\` |/| \`docs\/extra.md\` | Extra | Yes | VERIFIED | No | Yes | none | test | none |\n| \`docs\/faq.md\` |/' docs/full-repository-audit.md"
 expect_pass "workflow gains an extra harmless comment" "sed -i '1i # extra comment' .github/workflows/validate.yml"
 expect_pass "the branding doc reworded without pinned phrases" "mut docs/branding.md 'The animated NOVA INC. logo is the visual identity the owner chose for NASL.' 'The animated NOVA INC. logo is the identity the owner picked for the project.'"
+
+# ---- Round 12: owner's confirmed Nova model and documentation map
+FW2="support and enforcement framework is complete"
+DM="documentation map lists every"
+expect_fail "$FW2" "framework loses the ownership illustration" "sed -i 's/ALEX FORKS IT/ALEX COPIES IT/' docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework loses the support request template" "sed -i 's/Subject: Official Nova License Documentation Request/Subject: Request/' docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework loses the Classification column" "sed -i 's/| Classification of the NASL entry |/| Notes |/' docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework loses the pending Decision 1" "sed -i 's/Decision 1/The decision/g' docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework loses the label for guidance" "sed -i 's/\\[Guidance\\]/(note)/g' docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework makes Nova notify alleged violators again" "printf '\n%s\n' 'Nova first checks the allegation and notifies the person or organization responsible.' >> docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework says Jerry owns everyone's contributions again" "printf '\n%s\n' 'Jerry owns the project as a whole, including his own code.' >> docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework promises a lawyer for every adopter" "printf '\n%s\n' 'Nova provides a lawyer to every adopter.' >> docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework says enforcement begins with a report to Nova" "printf '\n%s\n' 'Enforcement begins with a report.' >> docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework invents a contact address" "printf '\n%s\n' 'Write to legal@example.com.' >> docs/support-and-enforcement-framework.md"
+expect_fail "$FW2" "framework loses the owner, Nova identity and documents split in Section 7" "sed -i 's/^### B. What Nova does to protect its own license identity/### B. Other/' docs/support-and-enforcement-framework.md"
+expect_fail "$DM" "documentation map loses a required row" "sed -i '/^| Preserving evidence |/d' docs/documentation-map.md"
+expect_fail "$DM" "README stops linking the documentation map" "sed -i 's#docs/documentation-map.md#docs/other.md#g' README.md"
+expect_fail "all relative Markdown links" "documentation map has a broken anchor" "sed -i 's/#7-alleged-license-violations/#7-nothing/' docs/documentation-map.md"
+expect_pass "framework gains a harmless sentence" "printf '\n%s\n' 'This sentence adds no promise.' >> docs/support-and-enforcement-framework.md"
 
 # Restoring correct content must pass again.
 n=$((n + 1))

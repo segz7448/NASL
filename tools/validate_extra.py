@@ -156,6 +156,12 @@ def cmd_workflow():
     for pat in must:
         if not re.search(pat, w):
             fail("workflow lacks pattern %s" % pat)
+    if not re.search(r"(?m)^\s+actions: read\s*$", w) or re.search(r"(?m)^\s+[a-z-]+: write\s*$", w):
+        fail("workflow permissions must be read-only: contents read and actions read, no write permission")
+    if not re.search(r"NASL_ONLINE: \"1\"", w) or not re.search(r"(?s)NASL_ONLINE: \"1\".{0,300}run: bash tools/validate\.sh", w):
+        fail("workflow does not run tools/validate.sh with NASL_ONLINE=1, so the live verification would silently be offline")
+    if re.search(r"(?i)\$\{\{\s*secrets\.", w) or re.search(r"GITHUB_TOKEN: (?!\$\{\{ github\.token \}\})", w):
+        fail("workflow must use only the read-only github.token, never a secret")
     if re.search(r"actions/checkout@v[1-4]\b", w):
         fail("workflow uses a deprecated checkout version")
     if not re.search(r"actions/checkout@[0-9a-f]{40}\s+#\s*v\d", w):
@@ -452,9 +458,11 @@ def _verification_record():
     for row in cur.splitlines():
         cells = [c.strip().strip("`") for c in row.split("|")]
         if len(cells) >= 4 and cells[1] and cells[1] != "Item" and not set(cells[1]) <= set("-"):
+            if cells[1] in fields:
+                fail("current verification record has a duplicate or conflicting %r row" % cells[1])
             fields[cells[1]] = cells[2]
     for need in ["Main branch", "Main commit", "CI run", "CI commit", "CI conclusion",
-                 "Required job", "Repository validation", "Regression tests",
+                 "Workflow", "Required job", "Repository validation", "Regression tests",
                  "Tracked files", "Tags", "Releases", "Main ruleset",
                  "Required status check", "Tag ruleset", "LICENSE SHA-256"]:
         if need not in fields:
@@ -476,6 +484,8 @@ def _verification_record():
     concl = fields["CI conclusion"].lower()
     if "success" not in concl or "fail" in concl:
         fail("current verification record: the recorded CI run is not explicitly marked successful")
+    if fields["Workflow"] != "validate":
+        fail("current verification record: Workflow must be 'validate'")
     if fields["Required job"] != "validate":
         fail("current verification record: Required job must be 'validate'")
     for k in ["Repository validation", "Regression tests"]:
@@ -522,18 +532,118 @@ def _verification_record():
     return sha, run_id, fields
 
 
+class OnlineError(Exception):
+    pass
+
+
 def _online_json(kind, url):
     """Fetch JSON for online verification, or read a fixture. Fixtures make
-    the online checks deterministic and independent of GitHub availability."""
+    the online checks deterministic and independent of GitHub availability.
+    Raises OnlineError with a clear reason for every failure mode: missing
+    fixture, malformed JSON, network failure, rate limit, permission failure
+    and any other HTTP error. A GitHub token from GITHUB_TOKEN is sent when
+    present and is never printed."""
     import json
     fx = os.environ.get("NASL_ONLINE_FIXTURE_DIR")
     if fx:
-        with open(os.path.join(fx, kind + ".json"), encoding="utf-8") as f:
-            return json.load(f)
-    import urllib.request
-    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "nasl-validator"})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.loads(r.read().decode())
+        path = os.path.join(fx, kind + ".json")
+        if not os.path.exists(path):
+            raise OnlineError("no %s data available (fixture %s.json is missing)" % (kind, kind))
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except ValueError:
+            raise OnlineError("malformed JSON for %s data" % kind)
+    import urllib.request, urllib.error
+    base = os.environ.get("NASL_API_BASE", "https://api.github.com")
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "nasl-validator"}
+    tok = os.environ.get("GITHUB_TOKEN")
+    if tok:
+        headers["Authorization"] = "Bearer " + tok
+    req = urllib.request.Request(base + url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        if e.code == 429 or (e.code == 403 and e.headers.get("X-RateLimit-Remaining") == "0"):
+            raise OnlineError("GitHub API rate limit reached (HTTP %d) while reading %s data" % (e.code, kind))
+        if e.code in (401, 403):
+            raise OnlineError("GitHub API permission failure (HTTP %d) while reading %s data" % (e.code, kind))
+        raise OnlineError("GitHub API error HTTP %d while reading %s data" % (e.code, kind))
+    except urllib.error.URLError as e:
+        raise OnlineError("network failure while reading %s data: %s" % (kind, e.reason))
+    except ValueError:
+        raise OnlineError("malformed JSON for %s data" % kind)
+
+
+def _verify_online(sha, run_id):
+    """Live verification of the recorded commit and run. Never treats a
+    historical successful run as proof for the current main commit: the run
+    must belong to this repository, to the recorded commit and to main, the
+    workflow and the required job must have the expected names and
+    conclusions, and the recorded commit must be the commit the selected
+    target requires (see NASL_VERIFY_TARGET)."""
+    try:
+        br = _online_json("branch", "/repos/%s/branches/main" % REPO)
+        run = _online_json("run", "/repos/%s/actions/runs/%s" % (REPO, run_id))
+        jobs = _online_json("jobs", "/repos/%s/actions/runs/%s/jobs" % (REPO, run_id))
+        cmp_ = _online_json("compare", "/repos/%s/compare/%s...main" % (REPO, sha))
+    except OnlineError as e:
+        fail("online verification was requested but failed: %s" % e)
+    if not isinstance(br, dict) or not re.fullmatch(r"[0-9a-f]{40}", str((br.get("commit") or {}).get("sha", ""))):
+        fail("online verification: the live main branch data is missing or invalid")
+    head = br["commit"]["sha"]
+    if not isinstance(run, dict) or "head_sha" not in run:
+        fail("online verification: CI run %s could not be verified (missing or invalid run data)" % run_id)
+    if str(run.get("id", "")) != run_id:
+        fail("online verification: CI run %s returned data for a different run" % run_id)
+    repo_name = (run.get("repository") or {}).get("full_name")
+    head_repo = (run.get("head_repository") or {}).get("full_name")
+    if repo_name != REPO or head_repo != REPO:
+        fail("online verification: CI run %s belongs to a different repository (%s)" % (run_id, repo_name or "unknown"))
+    if run.get("head_sha") != sha:
+        fail("online verification: CI run %s was for commit %s, not the recorded commit %s (a historical run is not proof for another commit)" % (run_id, str(run.get("head_sha"))[:7], sha[:7]))
+    if run.get("head_branch") != "main":
+        fail("online verification: CI run %s did not run on main" % run_id)
+    if run.get("name") != "validate" or not str(run.get("path", "")).endswith(".github/workflows/validate.yml"):
+        fail("online verification: CI run %s is not the 'validate' workflow (.github/workflows/validate.yml)" % run_id)
+    if run.get("status") != "completed" or run.get("conclusion") != "success":
+        fail("online verification: CI run %s did not complete successfully (status %s, conclusion %s)" % (run_id, run.get("status"), run.get("conclusion")))
+    if not isinstance(jobs, dict) or not isinstance(jobs.get("jobs"), list):
+        fail("online verification: the job list of CI run %s is missing or invalid" % run_id)
+    named = [j for j in jobs["jobs"] if isinstance(j, dict) and j.get("name") == "validate"]
+    if len(named) != 1:
+        fail("online verification: CI run %s must contain exactly one job named 'validate', found %d" % (run_id, len(named)))
+    job = named[0]
+    if job.get("head_sha", sha) != sha:
+        fail("online verification: the 'validate' job of run %s is for a different commit" % run_id)
+    if job.get("status") != "completed" or job.get("conclusion") != "success":
+        fail("online verification: the required job 'validate' of run %s did not succeed (conclusion %s)" % (run_id, job.get("conclusion")))
+    target = os.environ.get("NASL_VERIFY_TARGET", "ci")
+    if not isinstance(cmp_, dict) or cmp_.get("status") not in ("identical", "ahead", "behind", "diverged"):
+        fail("online verification: the comparison of the recorded commit with live main is missing or invalid")
+    status = cmp_["status"]
+    ahead = cmp_.get("ahead_by", 0)
+    if status in ("behind", "diverged"):
+        fail("online verification: the recorded commit %s is not on the history of live main (%s)" % (sha[:7], status))
+    if target == "current-main":
+        if head != sha:
+            fail("online verification: stale record: the recorded commit %s is not the current GitHub main head (%s)" % (sha[:7], head[:7]))
+    elif target.startswith("candidate:"):
+        cand = target.split(":", 1)[1]
+        if not re.fullmatch(r"[0-9a-f]{40}", cand) or cand != sha:
+            fail("online verification: the recorded commit %s is not the requested release candidate" % sha[:7])
+    elif target == "ci":
+        # CI verifies the commit under test. A record is current when live main
+        # equals the recorded commit, or main is exactly one commit ahead and
+        # that commit is the one under test (the squash merge that carries
+        # this record).
+        under_test = os.environ.get("GITHUB_SHA", "")
+        if ahead != 0 and not (ahead == 1 and head == under_test):
+            fail("online verification: stale record: live main %s is %d commit(s) ahead of the recorded commit %s and is not the commit under test" % (head[:7], ahead, sha[:7]))
+    else:
+        fail("NASL_VERIFY_TARGET must be ci, current-main or candidate:<sha>, not %r" % target)
+    return head, target
 
 
 def cmd_main_record():
@@ -545,27 +655,10 @@ def cmd_main_record():
         if subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"], capture_output=True).returncode != 0:
             fail("recorded main commit %s is not an ancestor of HEAD" % sha[:7])
     if os.environ.get("NASL_ONLINE") == "1" or os.environ.get("NASL_ONLINE_FIXTURE_DIR"):
-        try:
-            br = _online_json("branch", "https://api.github.com/repos/%s/branches/main" % REPO)
-            run = _online_json("run", "https://api.github.com/repos/%s/actions/runs/%s" % (REPO, run_id))
-        except Exception as e:
-            fail("online verification was requested but failed: %s" % e)
-        bsha = (br.get("commit") or {}).get("sha", "")
-        if bsha != sha:
-            fail("online verification: recorded main commit %s is not the current GitHub main head (%s)" % (sha[:7], (bsha or "missing")[:7]))
-        if not isinstance(run, dict) or "head_sha" not in run:
-            fail("online verification: CI run %s could not be verified (missing or invalid run data)" % run_id)
-        if str(run.get("id", run_id)) != run_id:
-            fail("online verification: CI run %s returned data for a different run" % run_id)
-        if run.get("head_sha") != sha:
-            fail("online verification: CI run %s head_sha %s does not match the recorded commit %s" % (run_id, str(run.get("head_sha"))[:7], sha[:7]))
-        if run.get("head_branch") != "main":
-            fail("online verification: CI run %s did not run on main" % run_id)
-        if run.get("status") != "completed" or run.get("conclusion") != "success":
-            fail("online verification: CI run %s did not complete successfully" % run_id)
-        print("main-record: online GitHub verification performed (branch main and run %s)" % run_id)
+        head, target = _verify_online(sha, run_id)
+        print("main-record: ONLINE verification performed against GitHub (run %s, workflow validate, job validate, live main %s, target %s)" % (run_id, head[:7], target))
     else:
-        print("main-record: offline consistency checked only; live GitHub state not verified (set NASL_ONLINE=1 to verify against the GitHub API)")
+        print("main-record: OFFLINE structural check only; live GitHub state was NOT verified (set NASL_ONLINE=1 to verify against the GitHub API)")
 
 
 def cmd_support_framework():
@@ -587,6 +680,50 @@ def cmd_support_framework():
             fail("support framework is missing %r" % need)
     if re.search(r"(?i)mailto:|[A-Za-z0-9_.+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", t):
         fail("support framework must not invent a contact address (no official channel exists)")
+    # Round 12: the owner's confirmed model. Required content and forbidden promises.
+    for need in ["[NASL condition]", "[Guidance]", "[Not approved]", "Original project owner",
+                 "Original project: Jerry's Project", "ALEX FORKS IT", "Jerry retains",
+                 "Subject: Official Nova License Documentation Request",
+                 "| Classification of the NASL entry |", "Decision 1", "Decision 2",
+                 "is not\nautomatically a criminal offence", "BLOCKED",
+                 "Does not claim Jerry's original work as Alex's own".replace("Does not", "does not"),
+                 "A. What the project owner does", "B. What Nova does to protect its own license identity",
+                 "C. What Nova does with official documents and records",
+                 "Nova does not promise to investigate, prosecute, adjudicate, contact an\nalleged violator on Jerry's behalf"]:
+        if flat(need) not in flat(t):
+            fail("support framework is missing required content %r" % flat(need))
+    ft = flat(t)
+    for bad in [r"(?i)Nova[^.\n]{0,80}\b(will notify|notifies) the (person|alleged)", r"(?i)enforcement begins with a report",
+                r"(?i)Jerry owns the project as a whole", r"(?i)Nova (will )?(investigate|prosecute|sue)s? (every|all|each)",
+                r"(?i)Nova (provides|supplies) (a|every|each) (lawyer|attorney)", r"(?i)review and handling of alleged-violation reports",
+                r"(?i)Nova acts? as (the )?(project owner'?s|Jerry'?s) (lawyer|enforcement)(?! representative)",
+                r"(?i)(false|falsely)[^.]{0,60}(is|are) (a )?(crime|criminal)(?! offence by default)"]:
+        m = re.search(bad, ft)
+        if m:
+            fail("support framework contains a promise outside Nova's role: %s" % m.group(0)[:80])
+    sec7 = t.split("## 7. Alleged license violations", 1)[1].split("## 8.", 1)[0]
+    if "contact an alleged violator on Jerry's behalf" not in flat(sec7) or "A. What the project owner does" not in sec7:
+        fail("framework Section 7 must keep owner enforcement, Nova's own identity and documents apart and promise no contact on Jerry's behalf")
+
+
+def cmd_docmap():
+    t = read("docs/documentation-map.md")
+    labels = ["The official license", "Choosing a license", "Copyright ownership", "Forking and modification",
+              "Attribution", "Contribution ownership", "Redistribution", "Violations and enforcement",
+              "Nova's role and limits", "The project owner's responsibilities",
+              "A lawyer asking Nova for official documents", "Preserving evidence", "Questions and answers",
+              "Example: adopting NASL", "Example: a fork with modifications", "Example: an attribution notice",
+              "Example: a false ownership claim", "Release and version history"]
+    for l in labels:
+        if "| %s |" % l not in t:
+            fail("documentation map lacks the row %r" % l)
+    if "docs/documentation-map.md" not in read("README.md"):
+        fail("README does not link the documentation map")
+    fw = read("docs/support-and-enforcement-framework.md")
+    for need in ["Original project: Jerry's Project", "Subject: Official Nova License Documentation Request",
+                 "Incorrect: Alex changes the README", "Correct: Alex identifies the project as a fork"]:
+        if need not in flat(fw) and need not in fw:
+            fail("framework lacks the required example text %r" % need)
 
 
 def cmd_repo_license():

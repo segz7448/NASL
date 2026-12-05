@@ -256,9 +256,12 @@ Read the [FAQ](docs/faq.md) for short answers. The
 [comparison](docs/comparison.md) shows which MIT and Apache 2.0 provisions
 informed NASL, where it differs, and which compatibility questions are
 unverified. The [support and enforcement framework](docs/support-and-enforcement-framework.md)
-explains how Nova governs, supports and enforces NASL, what attribution the
-license requires, and how violation reports and requests from project owners'
-lawyers are handled. NASL is its own text. It is not MIT, not Apache 2.0, and not
+explains Nova's role (it maintains the license and its documents and does not act
+as every adopter's lawyer or enforcement agent), what a project owner does, what
+attribution the license requires, how an alleged violation is approached, and how
+a project owner's lawyer can ask Nova for official licensing documents. The
+[documentation map](docs/documentation-map.md) shows where each guide, procedure and
+example lives. NASL is its own text. It is not MIT, not Apache 2.0, and not
 a dual license.
 
 ## Required before an official release
@@ -309,6 +312,9 @@ version change under the [versioning policy](docs/versioning.md); see
 | [CHANGELOG](CHANGELOG.md) | Version history |
 | [Adoption guide](docs/adoption-guide.md) | How to apply NASL |
 | [FAQ](docs/faq.md) | Common questions |
+| [Documentation map](docs/documentation-map.md) | Where each guide, procedure and example is, for developers |
+| [Support and enforcement framework](docs/support-and-enforcement-framework.md) | Nova's role, the owner's role, attribution, violations, lawyer document requests |
+| [Self-audit, round 12](docs/self-audit-round-12.md) | Two independent self-audits of the second master correction |
 | [License comparison](docs/comparison.md) | Drafting lineage from MIT and Apache 2.0 |
 | [Patent policy](docs/patent-policy.md) | Plain-language Section 3 |
 | [Redistribution guide](docs/redistribution-guide.md) | Plain-language Section 4 |
