@@ -224,11 +224,10 @@ def _site_verified():
 
 
 def cmd_claims():
-    pats = [r"NASL (is|has been) (now )?(OSI.approved|approved by (the )?OSI)",
-            r"NASL (has|was) (been )?(assigned )?(an )?SPDX (identifier|registered)",
-            r"NASL is (SPDX.registered|registered with SPDX)",
-            r"(has|have) been (legally )?(reviewed|approved|cleared) by (a )?(lawyer|counsel|attorney)",
-            r"NASL (is|has been) (legally (approved|enforceable|cleared)|trademark.cleared)",
+    # The attorney review is a recorded owner-stated milestone (docs/legal-review-status.md).
+    # Claims about it are accepted only while that record exists and says so; other
+    # claims (enforceability, trademark clearance) still need evidence.
+    pats = [r"NASL (is|has been) (legally (enforceable|cleared)|trademark.cleared)",
             r"NASL is compatible with (all|every|any)",
             r"NASL (1\.0 )?(has been|was) (officially )?(released|published|announced)"]
     # A statement that the website is live is a claim that needs evidence: it is
@@ -239,10 +238,8 @@ def cmd_claims():
     if not _site_verified():
         pats = pats + site_pats
     sent_pats = [
-        r"\b(has|have|had|is|was|are|now|been) (been )?(now )?(legally|lawyer|counsel|attorney)[ -](reviewed|approved|cleared|vetted)",
-        r"(reviewed|approved|vetted|cleared) by (our |a |the )?(qualified )?(lawyer|lawyers|counsel|attorney|attorneys|legal team)",
-        r"(passed|completed|received) (a )?(qualified )?legal (review|approval)",
-        r"(trademark|name) (is|has been) (cleared|available)|no (trademark )?conflicts (were )?found"]
+        r"(trademark|name) (is|has been) (cleared|available)|no (trademark )?conflicts (were )?found",
+        r"(this audit|the audit|the agent|the validator|the automated checks?|CI|the engineering (agent|review)) (conducted|performed|carried out) (the |an? )?(attorney|legal) review"]
     neg = re.compile(r"\b(not|no|never|neither|nor|pending|required|until|before|without|unless|if|whether|cannot|yet)\b|\?$", re.I)
     for f in list(md_files()) + ["LICENSE", "NOTICE"]:
         t = flat(read(f))
@@ -321,7 +318,9 @@ def cmd_version():
                 fail("%s mentions a NASL version other than 1.0: %s" % (f, m.group(0)))
     ch = read("CHANGELOG.md")
     if not re.search(r"(?m)^## 1\.0 - draft", ch):
-        fail("CHANGELOG lacks the 1.0 draft heading")
+        fail("CHANGELOG lacks the 1.0 draft heading (history must be kept)")
+    if not re.search(r"(?m)^## 1\.0 RC5", ch):
+        fail("CHANGELOG lacks the 1.0 RC5 heading")
     if not re.search(r"(?m)^# .*\(NASL\)(,)? (Version )?1\.0", read("README.md")):
         fail("README title does not name NASL Version 1.0")
 
@@ -1121,6 +1120,93 @@ def cmd_yaml():
             fail("workflow contains tab characters")
         return
     yaml.safe_load(read(".github/workflows/validate.yml"))
+
+
+def cmd_legal_status():
+    # The attorney review is recorded as completed (owner-stated). The record must
+    # exist, must not claim the agents or checks conducted it, must not invent an
+    # attorney name or date, and no current-status document may call it pending.
+    rec = flat(read("docs/legal-review-status.md"))
+    for need in ["Completed and passed", "licensed attorney", "owner", "no attorney name", "not a claim that"]:
+        if need.lower() not in rec.lower():
+            fail("docs/legal-review-status.md must state %r" % need)
+    stale = re.compile(r"(?i)(legal|attorney) review (is |remains |was )?(pending|not (yet )?(done|performed|complete)|still (needed|open|required)|required before)"
+                       r"|not legally reviewed|ready for qualified legal review|awaiting (legal|attorney)|qualified legal review (is )?(pending|required|not done)"
+                       r"|no legal review (of NASL )?(has|had)|legal review has not")
+    current = ["README.md", "docs/faq.md", "docs/versioning.md", "docs/project-governance.md", "docs/release-readiness.md",
+               "docs/open-issues.md", "docs/validation.md", "docs/documentation-map.md", "docs/adoption-guide.md",
+               "docs/support-and-enforcement-framework.md", "docs/legal-review-status.md", "CONTRIBUTING.md",
+               ".github/PULL_REQUEST_TEMPLATE.md"]
+    for f in current:
+        m = stale.search(flat(read(f)))
+        if m:
+            fail("%s calls the attorney review pending or incomplete: %r" % (f, m.group(0)))
+    for f in ["README.md", "docs/faq.md", "docs/release-readiness.md"]:
+        if "legal-review-status.md" not in read(f):
+            fail("%s does not link the legal review status record" % f)
+    if re.search(r"(?i)attorney[^.\n]{0,40}\b(name|named)\b[^.\n]{0,20}(is|was|:)\s+[A-Z][a-z]+ [A-Z][a-z]+", rec):
+        fail("legal review status record names an attorney: none was supplied")
+
+
+def cmd_identifiers():
+    # OSI and SPDX are not part of NASL. They may appear only in historical records,
+    # in provenance of third-party license texts, and in this validator's own tests.
+    allow = {"CHANGELOG.md", "docs/change-report.md", "docs/self-audit-round-13.md", "docs/self-audit-rc5.md",
+             "docs/full-repository-audit.md", "docs/release-notes-1.0-rc5.md", "NOTICE", "references/SOURCES.md", "docs/validation.md",
+             "tools/validate.sh", "tools/validate_extra.py", "tools/test-validate.sh"}
+    pat = re.compile(r"\bOSI\b|Open Source Initiative|SPDX", re.I)
+    for dp, dn, fn in os.walk("."):
+        dn[:] = [d for d in dn if d not in (".git", "references")]
+        for f in fn:
+            p = os.path.join(dp, f)[2:]
+            if p in allow or p.endswith(".svg"):
+                continue
+            try:
+                t = read(p)
+            except Exception:
+                continue
+            if pat.search(t):
+                fail("%s mentions OSI or SPDX; they are not part of NASL" % p)
+    if pat.search(read("LICENSE")):
+        fail("LICENSE mentions OSI or SPDX")
+
+
+def cmd_rc5():
+    for f in ["README.md", "CHANGELOG.md", "docs/release-readiness.md", "docs/versioning.md", "docs/release-notes-1.0-rc5.md"]:
+        if "RC5" not in read(f):
+            fail("%s does not name release candidate RC5" % f)
+    lic = read("LICENSE")
+    if re.search(r"\bRC\d|release candidate|draft", lic, re.I):
+        fail("LICENSE text carries a release-candidate or draft label; the license text is Version 1.0")
+    t = flat(read("docs/release-notes-1.0-rc5.md"))
+    for need in ["Prepared but not published", "SHA-256", "7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94"]:
+        if need not in t:
+            fail("docs/release-notes-1.0-rc5.md must state %r" % need)
+    if re.search(r"(?i)\bRC5\b[^.\n]{0,40}\b(has been|was|is) (now )?(published|released|final|stable)", flat(read("README.md")) + t):
+        fail("RC5 is described as published, released, final or stable")
+
+
+def cmd_contributor_status():
+    # No contributor-sharing or noncommercial-contributor text may appear unless it is
+    # approved. The repository has none, so the status record must say so and no other
+    # document may state such terms as if they existed.
+    s = flat(read("docs/contributor-provisions-status.md"))
+    for need in ["Blocked by missing source material", "voluntary", "10%", "Section 5"]:
+        if need not in s:
+            fail("docs/contributor-provisions-status.md must mention %r" % need)
+    allow = {"docs/contributor-provisions-status.md", "CHANGELOG.md", "docs/change-report.md", "docs/self-audit-rc5.md",
+             "docs/full-repository-audit.md", "docs/release-notes-1.0-rc5.md", "docs/release-readiness.md",
+             "docs/open-issues.md", "docs/documentation-map.md", "docs/legal-review-status.md", "docs/validation.md"}
+    pat = re.compile(r"(?i)\b10 ?%|ten percent|income[- ]shar|share (license )?income|contributor[- ]shar|revenue shar|sharing pool")
+    for f in md_files():
+        if f in allow:
+            continue
+        if pat.search(read(f)):
+            fail("%s states contributor income-sharing terms; no approved text exists" % f)
+    if pat.search(read("LICENSE")):
+        fail("LICENSE contains income-sharing text that is not approved")
+    if re.search(r"(?i)automatic royalt|guaranteed payment|mandatory (entitlement|payment)", s) and not re.search(r"(?i)not an automatic royalty", s):
+        fail("status record must keep sharing voluntary")
 
 
 CMDS = {k[4:]: v for k, v in globals().items() if k.startswith("cmd_")}

@@ -123,10 +123,10 @@ expect_fail "LICENSE: reproduction permission is not permission" "document copyr
 expect_fail "ownership is owner-declared and not independently verified" "ownership claimed as confirmed" "echo 'Ownership has been confirmed.' >> docs/faq.md"
 expect_fail "no stale settled questions" "stale undecided reproduction question" "echo 'Reproduction permission is undecided.' >> docs/open-issues.md"
 expect_fail "no stale settled questions" "stale 'not committed' status line" "echo 'It has not been committed.' >> docs/versioning.md"
-expect_fail "no unsupported claims" "OSI approval claimed" "echo 'NASL is now OSI-approved.' >> docs/faq.md"
-expect_fail "no unsupported claims" "SPDX registration claimed" "echo 'NASL has been assigned an SPDX identifier.' >> README.md"
-expect_fail "no unsupported claims" "legal approval claimed" "echo 'NASL has been legally approved.' >> docs/faq.md"
-expect_fail "no unsupported claims" "lawyer review claimed (different wording)" "echo 'The text was reviewed by our counsel last week.' >> docs/faq.md"
+expect_fail "OSI and SPDX appear nowhere" "an identifier requirement added to the FAQ" "echo 'NASL needs an SPDX identifier.' >> docs/faq.md"
+expect_fail "OSI and SPDX appear nowhere" "an approval badge claim added to the README" "echo 'Badge: OSI approved.' >> README.md"
+expect_fail "no unsupported claims" "enforceability claimed" "echo 'NASL is legally enforceable.' >> docs/faq.md"
+expect_fail "no unsupported claims" "the automated checks said to have conducted the attorney review" "echo 'The automated checks conducted the attorney review.' >> docs/faq.md"
 expect_fail "no unsupported claims" "website falsely live (verification record shows DNS blocked)" "sed -i 's/^| DNS | PASSED/| DNS | BLOCKED/' docs/release-readiness.md; echo 'The official website is live.' >> README.md"
 expect_fail "no unsupported claims" "website falsely live (different wording, no verification record)" "sed -i '/^## Website verification record/d' docs/release-readiness.md; echo 'The NASL site went live today.' >> README.md"
 expect_pass "a website-live statement is accepted while the verification record shows PASSED" "printf '\n%s\n' 'The official website is live.' >> docs/faq.md"
@@ -188,8 +188,8 @@ expect_fail "survival list in the register and findings matches LICENSE" "regist
 expect_fail "documents agree with the LICENSE section count" "a document says LICENSE has 11 sections" "echo 'The LICENSE has 11 sections.' >> docs/faq.md"
 expect_fail "no document calls governing law pending" "a document calls governing law pending" "echo 'Governing law is still pending.' >> docs/faq.md"
 CR="current verification record is accurate and consistent"
-CUR_SHA=898edbc74087062a112dddab3d00f845bcf7e2d6
-CUR_RUN=47514306699
+CUR_SHA=a011a135ad17531edb0afe28bf7f3780fbdd7a6e
+CUR_RUN=47550688681
 expect_fail "$CR" "duplicate current verification records" "sed -i '0,/^Verified main commit:/s//&\nVerified main commit: `0000000000000000000000000000000000000000` (duplicate)/' docs/change-report.md"
 expect_fail "$CR" "missing main SHA in current record" "sed -i '/^Verified main commit:/d' docs/change-report.md"
 expect_fail "$CR" "invalid main SHA in current record" "sed -i 's/$CUR_SHA/${CUR_SHA%?}Z/g' docs/change-report.md"
@@ -199,7 +199,7 @@ expect_fail "$CR" "CI run associated with a different commit" "sed -i 's/^| CI c
 expect_fail "$CR" "recorded CI run marked failed" "sed -i 's/^| CI conclusion | Success |\$/| CI conclusion | Failure |/' docs/change-report.md"
 expect_fail "$CR" "historical record presented as current (obsolete format)" "echo 'Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9' >> docs/change-report.md"
 expect_fail "$CR" "stale main commit asserted without a historical label" "echo 'The main commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is current.' >> docs/faq.md"
-expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/Round 13/Round X/g' docs/change-report.md"
+expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/Round 14/Round X/g' docs/change-report.md"
 expect_fail "$CR" "current record claims no tag ruleset" "sed -i 's/^| Tag ruleset | .*/| Tag ruleset | none exists |/' docs/change-report.md"
 expect_fail "$CR" "invalid Required job identity in current record" "sed -i 's/^| Required job | \`validate\` |\$/| Required job | \`build\` |/' docs/change-report.md"
 expect_fail "$CR" "CI run URL from a different repository" "sed -i 's#segz7448/NASL/actions/runs/$CUR_RUN#segz7448/OTHER/actions/runs/$CUR_RUN#' docs/change-report.md"
@@ -221,9 +221,9 @@ RUNENV=''
 expect_output "live GitHub state was NOT verified" "ONLINE verification performed" "offline mode states that live verification was not performed" "true"
 # ---- Online mode with mocked GitHub data (fixtures: branch, run, jobs, compare)
 RUNENV="NASL_ONLINE=1 NASL_ONLINE_FIXTURE_DIR=$work/fix"
-GOOD_BRANCH='{"commit":{"sha":"898edbc74087062a112dddab3d00f845bcf7e2d6"}}'
-GOOD_RUN='{"id":47514306699,"name":"validate","path":".github/workflows/validate.yml","head_sha":"898edbc74087062a112dddab3d00f845bcf7e2d6","head_branch":"main","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NASL"},"head_repository":{"full_name":"segz7448/NASL"}}'
-GOOD_JOBS='{"jobs":[{"name":"validate","status":"completed","conclusion":"success","head_sha":"898edbc74087062a112dddab3d00f845bcf7e2d6"}]}'
+GOOD_BRANCH='{"commit":{"sha":"a011a135ad17531edb0afe28bf7f3780fbdd7a6e"}}'
+GOOD_RUN='{"id":47550688681,"name":"validate","path":".github/workflows/validate.yml","head_sha":"a011a135ad17531edb0afe28bf7f3780fbdd7a6e","head_branch":"main","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NASL"},"head_repository":{"full_name":"segz7448/NASL"}}'
+GOOD_JOBS='{"jobs":[{"name":"validate","status":"completed","conclusion":"success","head_sha":"a011a135ad17531edb0afe28bf7f3780fbdd7a6e"}]}'
 GOOD_CMP='{"status":"identical","ahead_by":0,"behind_by":0}'
 setfx() { # setfx BRANCH RUN JOBS COMPARE (raw JSON text)
   mkdir -p "$work/fix"; printf '%s' "$1" >"$work/fix/branch.json"; printf '%s' "$2" >"$work/fix/run.json"
@@ -243,11 +243,11 @@ expect_fail "$CR" "online: GitHub main head differs from the recorded commit" "s
 expect_fail "$CR" "online: CI run conclusion failed" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"success\"/\"failure\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: CI run cancelled" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"success\"/\"cancelled\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: CI run missing or invalid" "setfx '$GOOD_BRANCH' '{\"message\":\"Not Found\"}' '$GOOD_JOBS' '$GOOD_CMP'"
-expect_fail "$CR" "online: CI run id in the response is another run" "setfx '$GOOD_BRANCH' '${GOOD_RUN/47514306699/123456789}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: CI run id in the response is another run" "setfx '$GOOD_BRANCH' '${GOOD_RUN/47550688681/123456789}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: run belongs to another repository" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"repository\":{\"full_name\":\"segz7448\/NASL\"}/\"repository\":{\"full_name\":\"someone\/else\"}}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: run ran on another branch" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_branch\":\"main\"/\"head_branch\":\"dev\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: wrong workflow" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"name\":\"validate\"/\"name\":\"other\"}' '$GOOD_JOBS' '$GOOD_CMP'"
-expect_fail "$CR" "online: historical successful run for an older commit" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_sha\":\"898edbc74087062a112dddab3d00f845bcf7e2d6\"/\"head_sha\":\"03dbc03b2027373e9f528543aad358456a7aa4fa\"}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: historical successful run for an older commit" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_sha\":\"a011a135ad17531edb0afe28bf7f3780fbdd7a6e\"/\"head_sha\":\"03dbc03b2027373e9f528543aad358456a7aa4fa\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: wrong required job name" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"name\":\"validate\"/\"name\":\"build\"}' '$GOOD_CMP'"
 expect_fail "$CR" "online: required job failed although the run is green" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"conclusion\":\"success\"/\"conclusion\":\"failure\"}' '$GOOD_CMP'"
 expect_fail "$CR" "online: required job cancelled" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"conclusion\":\"success\"/\"conclusion\":\"cancelled\"}' '$GOOD_CMP'"
@@ -323,7 +323,7 @@ expect_fail "decision register and findings reconciliation are complete" "decisi
 expect_fail "logo: valid animated SVG" "LICENSE loses the Section 4 display duty" "sed -i 's/You must make the Nova identity display/You may make the Nova identity display/' LICENSE"
 expect_fail "logo: valid animated SVG" "credits template loses the logo URL" "sed -i 's#https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg#REMOVED#' templates/nova-identity-credits.txt"
 expect_pass "an unrelated image in a document is allowed" "echo '<img src=\"https://example.com/x.png\" alt=\"x\">' >> docs/faq.md"
-expect_pass "negated status sentences are not claims" "printf '%s\n' 'The website has not been verified. NASL is not OSI-approved and has no legal approval. Qualified legal review has not been performed.' >> docs/faq.md"
+expect_pass "negated status sentences are not claims" "printf '%s\n' 'The website has not been verified. NASL is not trademark-cleared and no enforceability claim exists.' >> docs/faq.md"
 expect_pass "a question about lawyer review is not a claim" "printf '\n## Was it reviewed by a lawyer?\n\nNo.\n' >> docs/faq.md"
 expect_pass "lifecycle state names mentioning legal review are not claims" "printf '%s\n' 'Lifecycle states include legally reviewed candidate.' >> docs/versioning.md"
 expect_pass "the word company in lower case is not an invented entity" "printf '%s\n' 'Ask the Nova company for details.' >> docs/faq.md"
@@ -382,6 +382,33 @@ expect_site ok same "ONLINE site check performed" "deployed license identical to
 expect_site bad changed "differs from LICENSE" "deployed license that differs from LICENSE is rejected"
 expect_site bad missing "could not be fetched" "unreachable deployed license is rejected, not reported as verified"
 expect_site ok none "deployed site was NOT fetched" "offline run states that the site was not fetched"
+
+# RC5 directive: legal-review record, identifier removal, RC5 labels, contributor guard.
+LS="attorney review is recorded as completed"
+expect_fail "$LS" "legal review record removed" "rm docs/legal-review-status.md"
+expect_fail "$LS" "record no longer says completed" "sed -i 's/Completed and passed/Pending/' docs/legal-review-status.md"
+expect_fail "$LS" "FAQ calls the review pending" "echo 'Legal review is pending.' >> docs/faq.md"
+expect_fail "$LS" "README says it is not legally reviewed" "echo 'This text is not legally reviewed.' >> README.md"
+expect_fail "$LS" "release readiness says the review was not performed" "echo 'Qualified legal review is not done.' >> docs/release-readiness.md"
+expect_fail "$LS" "record names an attorney that nobody supplied" "echo 'The attorney name is Jane Smith.' >> docs/legal-review-status.md"
+expect_fail "$LS" "record drops the owner-stated basis" "sed -i 's/owner/author/g' docs/legal-review-status.md"
+expect_fail "OSI and SPDX appear nowhere" "identifier in a template" "echo 'SPDX-License-Identifier: NASL' >> templates/header-hash.txt"
+expect_fail "OSI and SPDX appear nowhere" "identifier in the pull request template" "echo '- [ ] OSI check' >> .github/PULL_REQUEST_TEMPLATE.md"
+expect_fail "OSI and SPDX appear nowhere" "identifier in the workflow" "echo '# SPDX validation step' >> .github/workflows/validate.yml"
+expect_pass "identifier named in provenance text is allowed" "echo 'The MIT text was published by the Open Source Initiative.' >> NOTICE"
+R5C="RC5 is named consistently"
+expect_fail "$R5C" "README drops RC5" "sed -i 's/RC5/RCX/g' README.md"
+expect_fail "$R5C" "release notes drop the not-published statement" "sed -i 's/Prepared but not published/Ready/' docs/release-notes-1.0-rc5.md"
+expect_fail "$R5C" "release notes say RC5 was published" "echo 'RC5 has been published.' >> docs/release-notes-1.0-rc5.md"
+expect_fail "$R5C" "LICENSE carries a release-candidate label" "sed -i '2s/Version 1.0/Version 1.0 RC5/' LICENSE"
+expect_fail "$R5C" "release notes missing" "rm docs/release-notes-1.0-rc5.md"
+expect_fail "NASL version is 1.0 everywhere" "changelog lacks RC5 heading" "sed -i 's/^## 1.0 RC5/## 1.0 RCX/' CHANGELOG.md"
+CG="contributor income-sharing terms are not invented"
+expect_fail "$CG" "income sharing stated in the FAQ" "echo 'The owner shares 10% of license income with contributors.' >> docs/faq.md"
+expect_fail "$CG" "automatic royalty text in CONTRIBUTING" "echo 'Contributors receive a ten percent revenue share.' >> CONTRIBUTING.md"
+expect_fail "$CG" "status record removed" "rm docs/contributor-provisions-status.md"
+expect_fail "$CG" "status record no longer says blocked" "sed -i 's/Blocked by missing source material/Done/g' docs/contributor-provisions-status.md"
+expect_fail "$CG" "income sharing text inserted into LICENSE" "sed -i 's/royalty-free/royalty-free, with a 10% income share/' LICENSE"
 
 # Restoring correct content must pass again.
 n=$((n + 1))
