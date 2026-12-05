@@ -10,8 +10,11 @@ on:
   push:
   pull_request:
 
+# Minimum permissions: read the repository and read Actions run data, which the
+# online verification needs. No write permission is granted.
 permissions:
   contents: read
+  actions: read
 
 jobs:
   validate:
@@ -27,8 +30,18 @@ jobs:
           # recorded main commit exists and is an ancestor of HEAD.
           fetch-depth: 0
 
-      - name: Run repository validation
+      - name: Run repository validation (online verification on)
+        # NASL_ONLINE=1 makes the main-record check verify the recorded commit
+        # and CI run against the live GitHub API. If the API cannot be reached
+        # the check fails; it does not fall back to offline mode. The token is
+        # the workflow's own read-only token and is never printed.
+        env:
+          NASL_ONLINE: "1"
+          NASL_VERIFY_TARGET: ci
+          GITHUB_TOKEN: ${{ github.token }}
         run: bash tools/validate.sh
 
-      - name: Run validator regression tests
+      - name: Run validator regression tests (offline, deterministic fixtures)
+        # The regression tests use local fixtures and clear the online
+        # settings themselves, so they never depend on GitHub availability.
         run: bash tools/test-validate.sh
