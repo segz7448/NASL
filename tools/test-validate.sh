@@ -185,8 +185,8 @@ expect_fail "survival list in the register and findings matches LICENSE" "regist
 expect_fail "documents agree with the LICENSE section count" "a document says LICENSE has 11 sections" "echo 'The LICENSE has 11 sections.' >> docs/faq.md"
 expect_fail "no document calls governing law pending" "a document calls governing law pending" "echo 'Governing law is still pending.' >> docs/faq.md"
 CR="current verification record is accurate and consistent"
-CUR_SHA=97eecad68d7691f2e8b64f708eaf2e0aa3f898f5
-CUR_RUN=47441032213
+CUR_SHA=03dbc03b2027373e9f528543aad358456a7aa4fa
+CUR_RUN=47487324518
 expect_fail "$CR" "duplicate current verification records" "sed -i '0,/^Verified main commit:/s//&\nVerified main commit: `0000000000000000000000000000000000000000` (duplicate)/' docs/change-report.md"
 expect_fail "$CR" "missing main SHA in current record" "sed -i '/^Verified main commit:/d' docs/change-report.md"
 expect_fail "$CR" "invalid main SHA in current record" "sed -i 's/$CUR_SHA/${CUR_SHA%?}Z/g' docs/change-report.md"
@@ -196,7 +196,7 @@ expect_fail "$CR" "CI run associated with a different commit" "sed -i 's/^| CI c
 expect_fail "$CR" "recorded CI run marked failed" "sed -i 's/^| CI conclusion | Success |\$/| CI conclusion | Failure |/' docs/change-report.md"
 expect_fail "$CR" "historical record presented as current (obsolete format)" "echo 'Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9' >> docs/change-report.md"
 expect_fail "$CR" "stale main commit asserted without a historical label" "echo 'The main commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is current.' >> docs/faq.md"
-expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/^Round 10 (/Round X (/' docs/change-report.md"
+expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/Round 11/Round X/g' docs/change-report.md"
 expect_fail "$CR" "invalid Required job identity in current record" "sed -i 's/^| Required job | \`validate\` |\$/| Required job | \`build\` |/' docs/change-report.md"
 expect_fail "$CR" "CI run URL from a different repository" "sed -i 's#segz7448/NASL/actions/runs/$CUR_RUN#segz7448/OTHER/actions/runs/$CUR_RUN#' docs/change-report.md"
 expect_fail "$CR" "bad LICENSE checksum in current record" "sed -i 's/^| LICENSE SHA-256 | \`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94\` |\$/| LICENSE SHA-256 | \`0000000000000000000000000000000000000000000000000000000000000000\` |/' docs/change-report.md"
@@ -204,8 +204,8 @@ expect_fail "$CR" "required row missing from current record" "sed -i '/^| Tracke
 expect_fail "$CR" "recorded commit missing from the local git history" "git init -q . && git add -A && git -c user.email=t@t -c user.name=t commit -qm init"
 expect_fail "$CR" "recorded commit exists but is not an ancestor of HEAD" "git init -q . && git add -A && git -c user.email=t@t -c user.name=t commit -qm init && git checkout -q --orphan other && git -c user.email=t@t -c user.name=t commit -qm other && B=\$(git rev-parse HEAD) && git checkout -q - && sed -i \"s/$CUR_SHA/\$B/g\" docs/change-report.md"
 RUNENV="NASL_ONLINE=1 NASL_ONLINE_FIXTURE_DIR=$work/fix"
-GOOD_BRANCH='{"commit":{"sha":"97eecad68d7691f2e8b64f708eaf2e0aa3f898f5"}}'
-GOOD_RUN='{"id":47441032213,"head_sha":"97eecad68d7691f2e8b64f708eaf2e0aa3f898f5","head_branch":"main","status":"completed","conclusion":"success"}'
+GOOD_BRANCH='{"commit":{"sha":"03dbc03b2027373e9f528543aad358456a7aa4fa"}}'
+GOOD_RUN='{"id":47487324518,"head_sha":"03dbc03b2027373e9f528543aad358456a7aa4fa","head_branch":"main","status":"completed","conclusion":"success"}'
 expect_fail "$CR" "online: GitHub main head differs from the recorded commit" "mkdir -p "$work/fix" && printf '%s' '{\"commit\":{\"sha\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}}' >"$work/fix/branch.json" && printf '%s' '$GOOD_RUN' >"$work/fix/run.json""
 expect_fail "$CR" "online: CI run conclusion failed" "mkdir -p "$work/fix" && printf '%s' '$GOOD_BRANCH' >"$work/fix/branch.json" && printf '%s' '{\"id\":47431880374,\"head_sha\":\"9e77b4cde0303235d10859741c6dc9d4b68f790a\",\"head_branch\":\"main\",\"status\":\"completed\",\"conclusion\":\"failure\"}' >"$work/fix/run.json""
 expect_fail "$CR" "online: CI run missing or invalid" "mkdir -p "$work/fix" && printf '%s' '$GOOD_BRANCH' >"$work/fix/branch.json" && printf '%s' '{\"message\":\"Not Found\"}' >"$work/fix/run.json""
