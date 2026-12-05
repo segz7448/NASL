@@ -9,15 +9,16 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `03dbc03b2027373e9f528543aad358456a7aa4fa` (PR #8, NASL round 10). State verified 2026-12-04 from the public GitHub API (repository, Actions and rulesets endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone.
+Verified main commit: `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` (PR #9, NASL round 11). State verified 2026-12-05 (about 02:26 PST) from the public GitHub API (repository, branches, Actions runs and jobs, compare, rulesets and commit-signature endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone. GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `03dbc03b2027373e9f528543aad358456a7aa4fa` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47487324518> |
-| CI commit | `03dbc03b2027373e9f528543aad358456a7aa4fa` |
+| Main commit | `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47490446599> |
+| CI commit | `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` |
 | CI conclusion | Success |
+| Workflow | `validate` |
 | Required job | `validate` |
 | Repository validation | `142/142` |
 | Regression tests | `156/156` |
@@ -29,10 +30,11 @@ Verified main commit: `03dbc03b2027373e9f528543aad358456a7aa4fa` (PR #8, NASL ro
 | Tag ruleset | none exists |
 | LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` |
 
-This table is the last verified main snapshot. A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is reported in the correction report after GitHub produces it; it is not recorded here.
+This table is the last verified main snapshot. A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is not recorded here; it is read from GitHub after the run. The online validator (`NASL_ONLINE=1`) checks this record against live GitHub data: see `docs/validation.md`.
 
 ### Historical records (superseded)
 
+- Historical main commit 03dbc03b2027373e9f528543aad358456a7aa4fa (PR #8, NASL round 10). Its run, 47487324518, completed with success (job `validate`). At that commit: 142 checks and 156 regression tests, 47 tracked files. Superseded by the record above.
 - Historical main commit 97eecad68d7691f2e8b64f708eaf2e0aa3f898f5 (PR #7, NASL round 9). Its run, 47441032213, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 9e77b4cde0303235d10859741c6dc9d4b68f790a (PR #6, NASL round 8). Its run, 47431880374, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9 (PR #3, NASL round 5). Its run, 47399841622, completed with success (job `validate`). Superseded by the record above. At that commit: tags 0, releases 0, the `protect-main` ruleset active, no tag ruleset, LICENSE SHA-256 prefix 90421eba39c31b78.
@@ -40,6 +42,8 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 - Historical: 126 checks and 93 tests at the PR #2 commit. Current counts are in the table above and in the Tests run section.
 
 ## Documentation sync after review
+
+Round 12 (second master correction, owner-assigned 2026-12-05): the work and its evidence are described in the Round 12 entry of `CHANGELOG.md` and in `docs/self-audit-round-12.md`. The current verification record above was synchronized to the live main commit `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` (PR #9, CI run 47490446599, workflow and job `validate`, success). Historical entries were kept. `LICENSE` is unchanged.
 
 Round 11 (word-by-word verification pass, owner-demanded 2026-12-04): every requirement of the master correction prompt was re-verified against live main `03dbc03b2027373e9f528543aad358456a7aa4fa`. Gaps found and corrected in `docs/support-and-enforcement-framework.md`: Section 1 now states the framework applies to both licensing models while preserving their distinct operative terms; Section 2 states expressly that Nova's authority over its license documents does not make it the copyright owner of projects using them; Section 3 lists the project owner's retained responsibilities; Section 4 defines original project, fork, modified fork, derivative work, independent contribution, redistribution, original copyright and contributor copyright; the Section 5 comparison table gained the required Documentation action column and now distinguishes legally required notices from recommended additional credit; Section 6 distinguishes CONTRIBUTING.md (a process document, not a contributor agreement or assignment); Section 7 now contains the owner-side violation procedure (identify project, license and version, record and preserve material, URLs, commits and dates, compare, identify the specific condition, avoid unsupported public accusations, consider contact, obtain legal advice, decide independently) alongside Nova's handling; Section 8 states the owner chooses their own lawyer, enters that relationship and bears their own fees and decisions; Section 9 adds templates, version history, change records and publication clarification, and states explanations are not binding legal opinions; Section 10 now covers lawyer identity and authority verification, confidentiality and privacy, the method of providing approved materials, record retention, and that Nova says so when it lacks a record or cannot verify a fact; Section 11 adds the document descriptors and the checksum, commit and admissibility disclaimers; Section 12 lists the full limits (no lawsuits on behalf of adopters, no legal costs, no punishment guarantees, no automatic investigation); Section 13 states that legal rules differ by jurisdiction; Section 14 states who maintains the document, how revisions are recorded and how current and historical versions are distinguished. Examples A to E now match the prompt exactly: A original repository, B fork, C redistribution of a modified version (NASL and NSAL treated separately), D alleged removal of required notices, E false ownership claim. The current verification record above was synchronized to main `03dbc03b2027373e9f528543aad358456a7aa4fa` (PR #8, CI run 47487324518, conclusion success, job `validate`), and the round 9 record moved to the historical list. `LICENSE` is unchanged in this pass.
 
@@ -77,6 +81,8 @@ These are decisions by owner declaration. They are not legal review, not a trade
 
 ## Files changed
 
+Round 12 (this correction pass): .github/workflows/validate.yml, CHANGELOG.md, README.md, docs/change-report.md (this file), docs/full-repository-audit.md, docs/open-issues.md, docs/release-readiness.md, docs/support-and-enforcement-framework.md (rewritten), docs/validation.md, tools/test-validate.sh, tools/validate.sh, tools/validate_extra.py. New files: docs/documentation-map.md, docs/self-audit-round-12.md. Reasons: the owner's second master correction (confirmed Nova model, online verification in CI, documentation map, owner-decision register, audits). `LICENSE` is unchanged.
+
 Round 11 (this verification pass): docs/support-and-enforcement-framework.md, docs/change-report.md (this file), CHANGELOG.md, tools/test-validate.sh. Reasons: the owner-demanded word-by-word verification against the master correction prompt found the framework gaps listed in the Round 11 entry above, and the current verification record was stale after the round 10 merge (round 9 values). `LICENSE` is unchanged.
 
 Round 10 (this correction pass): README.md, CHANGELOG.md, docs/change-report.md (this file), docs/validation.md, docs/full-repository-audit.md, tools/validate.sh, tools/validate_extra.py, tools/test-validate.sh. New file: docs/support-and-enforcement-framework.md. Reasons: the owner-assigned master correction (support and enforcement framework with attribution comparison, enforcement procedure and lawyer-request procedure); the current verification record was stale (round 8 values); the regression-test count in the record disagreed with the Tests run section; and the validator did not check the framework document or the CI run URL's repository. `LICENSE` is unchanged.
@@ -105,20 +111,37 @@ reason per file.
 
 ## Tests run
 
-See `docs/validation.md` for what each check covers. Totals from a clean
-export run on 2026-12-04: `tools/validate.sh` 142 checks, 142 passed, 0 failed. `tools/test-validate.sh` 156 of 156 passed (1 baseline, 142 negative fixtures each matched to a named failing check, 12 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
-GitHub Actions: the run for the pushed state c8116bd succeeded,
+See `docs/validation.md` for what each check covers. Round 12 totals, run on
+the final working tree on 2026-12-05: `tools/validate.sh` 145 checks, 145
+passed, 0 failed. `tools/test-validate.sh` 203 of 203 passed (1 baseline,
+negative fixtures each matched to a named failing check, positive fixtures,
+offline and online output fixtures with fixture-backed API responses, and 1
+restore test), run in eight shards (`SHARDS=8 SHARD=0..7`). A clean-copy run
+(fresh copy of the tree without `.git`) and a live online run against the
+real GitHub API (`NASL_ONLINE=1 NASL_VERIFY_TARGET=current-main` on a clone
+of main) are recorded in `docs/self-audit-round-12.md`.
+GitHub Actions: the run for main `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4`
+(PR #9) succeeded, https://github.com/segz7448/NASL/actions/runs/47490446599.
+Historical: the run for the pushed state c8116bd succeeded,
 https://github.com/segz7448/NASL/actions/runs/47365495901. Two earlier
 intermediate runs failed (47365354420, 47365436624) because the upload
-produced three commits. The run for the compliance-pass commit is shown in the Actions tab for that commit.
+produced three commits.
 
 ## Remaining decisions, evidence and counsel questions
 
+- Round 12 owner decisions (pending, recorded in `docs/open-issues.md` items
+  21 to 27): Decision 1 (false-ownership prohibition options A, B, C),
+  Decision 2 (attribution scope), Decision 4 (legal review), Decision 5
+  (ownership evidence), Decision 6 (trademark clearance), Decision 7 (website
+  and canonical download), Decision 8 (release authorization). Not answered
+  by the engineering pass.
+- Confidential channel for lawyer requests: BLOCKED. The GitHub profile
+  lists no email; no private channel is verified.
 - Owner decisions: `docs/decision-register.md` (A5, A8, C1 to C14). All decided by owner declaration, C13 included.
 - Ownership evidence: `docs/ownership-verification.md`. Nova Inc. is owner-declared and not independently verified. Independent evidence is still needed before an official release.
 - Trademark clearance: `docs/trademark-review.md`. Professional clearance required.
-- Website: `license.novamail.store` had no DNS on 2026-12-04. Gates G and H open.
-- Repository settings: `protect-main` ruleset active (pull request, 0 approvals, `validate` check, no force push, no deletion). No tag ruleset. Website unverified.
+- Website: `license.novamail.store` had no DNS on 2026-12-05. Gates G and H open.
+- Repository settings (re-read 2026-12-05): `protect-main` ruleset active (pull request, 0 approvals, `validate` check, no force push, no deletion). No tag ruleset. Website unverified. The round 12 settings recommendations (tag ruleset, required approvals) are recorded in `docs/release-readiness.md` and were NOT applied.
 - History: the first audit pass is three commits (1598e87, 988db45, c8116bd) instead of one, with two red CI runs. Fixing that needs a force push, which was not done.
 - Sponsor and donate link: waiting for the owner's handle.
 - No legal review, OSI approval, SPDX identifier or enforceability claim is made.
