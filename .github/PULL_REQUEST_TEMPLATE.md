@@ -16,5 +16,5 @@ was given.
 - [ ] `tools/validate.sh` passes locally.
 - [ ] Docs updated if the change affects them.
 - [ ] `CHANGELOG.md` updated for user-visible changes.
-- [ ] No claim of OSI approval, SPDX identifier, or legal review was
-      added.
+- [ ] No claim about the legal review status was added beyond what
+      `docs/legal-review-status.md` records.
