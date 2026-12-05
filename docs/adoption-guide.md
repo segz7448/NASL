@@ -1,9 +1,11 @@
 # Adopting NASL 1.0 in your project
 
 NASL 1.0 is currently a draft and has not been released or reviewed by a
-lawyer. Adopt it with that in mind. The intended official website is
-https://license.novamail.store; its publication is not verified, so use
-the `LICENSE` file in this repository as the canonical text.
+lawyer. Adopt it with that in mind. The official licensing website is
+https://license.novamail.store (designated by the owner on 2026-12-05;
+reachability and a byte-identical `LICENSE` download were verified that day,
+see `docs/release-readiness.md`). The controlling text is still the
+`LICENSE` file in this repository.
 
 This guide walks through adopting the Nova All-purpose Software License
 (NASL), Version 1.0. The controlling text is the `LICENSE` file in the

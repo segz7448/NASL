@@ -67,7 +67,7 @@ Verified on 2026-12-04 against the remote repository.
 
 | ID | Finding | Status | Evidence | Next step |
 | --- | --- | --- | --- | --- |
-| AF-01 | `license.novamail.store` has no DNS record. | OPEN EXTERNAL EVIDENCE | See [Website check](#website-check). | Owner creates the record and publishes; then re-check gates G and H. |
+| AF-01 | `license.novamail.store` had no DNS record on 2026-12-04 (historical). | RESOLVED 2026-12-05 | Verified on 2026-12-05: DNS, HTTPS, certificate, 98 pages, byte-identical `LICENSE` download. See the website verification record in `docs/release-readiness.md`. | Owner follow-ups: HTTP to HTTPS redirect, redeploy from `main`. |
 | AF-02 | A preliminary search found third-party NASL marks (another owner, other goods). | OPEN LEGAL REVIEW | `docs/trademark-review.md`. | Professional clearance. |
 | AF-03 | Validator false negatives and false positives found and corrected: the workflow check accepted commented-out or disabled steps; the invented-entity pattern covered only a few suffixes; the claim patterns missed several wordings (website live, lawyer-reviewed, name cleared); nothing rejected NSAL wording in `LICENSE`, a malformed owner placeholder, an incomplete third-party statement, a missing Section 7 or 11 statement, a decision register with gaps, an ownership row marked Verified without a verifier, a release gate passed without evidence, or an inventory that omits a file. Old tests only proved that some check failed, not which. | CORRECTED | `tools/validate.sh`, `tools/validate_extra.py`, `tools/test-validate.sh`. | None. |
 | AF-04 | Shell portability: `sha256sum` and `sed -i` are GNU forms. | CORRECTED | `validate.sh` now falls back to `shasum -a 256`. `test-validate.sh` states and checks that it needs GNU sed. | None. |
@@ -79,7 +79,7 @@ Verified on 2026-12-04 against the remote repository.
 | AF-10 | GitHub reports the repository license as "Other", no SPDX id. | VERIFIED | GitHub API. Matches the README statement that there is no SPDX identifier. | None. |
 | AF-11 | README says the company site responded when last checked. | VERIFIED | `novamail.store` resolved and answered HTTP 200 on 2026-12-04. | None. |
 | AF-12 | The required final change report was missing from the repository. | CORRECTED | `docs/change-report.md` created and registered in the validator. | None. |
-| AF-13 | README and docs called the website "official" with no sign that publication is unverified (prompt Part 5.2). | CORRECTED | README, adoption guide and FAQ-adjacent text now say "intended official website" and point to gate G. Website check table added. | Owner decision: the owner earlier asked for no "not live" wording. See the change report. |
+| AF-13 | Historical (2026-12-04, superseded by the 2026-12-05 verification): README and docs called the website "official" with no sign that publication is unverified (prompt Part 5.2). | CORRECTED | README, adoption guide and FAQ-adjacent text then said the address was only intended (historical wording) and pointed to gate G. Website check table added. | Owner decision: the owner earlier asked for no "not live" wording. See the change report. |
 | AF-14 | README lacked quick summary, canonical-license pointer, comparison pointer and required-before-release section (Part 5.1). | CORRECTED | Sections added and checked against `LICENSE` text. | None. |
 | AF-15 | Inventory lacked "needs correction" and "correct and unchanged" columns, directory, duplicate and history sections, and its file count was stale (Part 2). | CORRECTED | Columns and sections added. Validator requires 9 cells per row. | None. |
 | AF-16 | Validator gaps: section order, commercial restriction wording, least-privilege workflow, reference source URLs, silent YAML skip. | CORRECTED | Five new checks, each with a negative fixture. | None. |
@@ -98,6 +98,8 @@ Verified on 2026-12-04 against the remote repository.
 
 On 2026-12-04 at 7:11 AM PST: a DNS lookup for `license.novamail.store` returned no record (the resolver returned status 3, name not found, with the zone's SOA from Cloudflare nameservers). `curl` could not resolve the host. The apex `novamail.store` resolved and returned HTTP 200. HTTPS, certificate, content, version and the downloadable `LICENSE` for the license subdomain could not be checked. The site is therefore unverified. The README keeps the plain link at the owner's instruction and makes no claim about it. Release gates G and H stay open.
 
+Update, 2026-12-05 about 9:00 AM PST (current): the owner designated the site the official licensing website, and it was verified. DNS resolved, HTTPS answered with a valid certificate, all 98 sitemap URLs answered 200, `/nasl/LICENSE.txt` was byte-identical to `LICENSE` at `898edbc` (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`), and desktop and mobile rendering were checked. The full record is the website verification record in `docs/release-readiness.md`. The 2026-12-04 result above is historical.
+
 ## Directories and special material
 
 - Directories: `.github/` (with `ISSUE_TEMPLATE/`), `docs/`, `references/`, `templates/`, `tools/`.
@@ -112,14 +114,14 @@ On 2026-12-04 at 7:11 AM PST: a DNS lookup for `license.novamail.store` returned
 
 ## Website check detail (Part 5.2)
 
-| Item | Result on 2026-12-04 |
+| Item | Result on 2026-12-04 (historical, superseded by the 2026-12-05 record in `docs/release-readiness.md`) |
 | --- | --- |
 | DNS for license.novamail.store | No record (status 3, name not found) |
 | HTTPS and certificate | Not checkable, no DNS |
 | Content, canonical text, version | Not checkable |
 | Downloadable LICENSE | Not checkable |
 | Matches the repository | Unknown |
-| Falsely suggests release or approval | The README now labels the address as the intended official website with publication not verified. No other text in the repository describes the site as published, released or approved |
+| Falsely suggests release or approval | Historical, 2026-12-04: the README labeled the address as only intended, with publication not verified. No other text in the repository described the site as published, released or approved. Since 2026-12-05 the site is designated and verified |
 
 ## Results after editing
 
@@ -154,7 +156,7 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `CONTRIBUTING.md` | How to contribute | Yes | VERIFIED | No | Yes | none | Read in full; consistent with Sections 5 and 6. | none |
 | `LICENSE` | Controlling license text | Yes | VERIFIED | No | Yes | AF-09 | Read in full; sections 1 to 11 at the audit, Appendix and document notice present. Text not changed in the audit. Changed afterwards by owner declaration (see `docs/change-report.md`). | Owner is declared, not independently verified (OPEN EXTERNAL EVIDENCE, see ownership-verification.md). Decisions are in decision-register.md; C13 is pending. |
 | `NOTICE` | Attribution for drafting foundations | Yes | VERIFIED | No | Yes | none | Read in full. | Counsel to confirm attribution adequacy. |
-| `README.md` | Landing page | Yes | CORRECTED | Corrected in this audit | No, changed | AF-01 | Examples and defect-reporting sections added. Website link labelled as intended, publication unverified (compliance pass). Round 12: framework description corrected, documentation map linked. | Website unverified (gate G). |
+| `README.md` | Landing page | Yes | CORRECTED | Corrected in this audit | No, changed | AF-01 | Examples and defect-reporting sections added. Website link was labelled as intended, publication unverified (historical, compliance pass). Round 13: website designated and verified on 2026-12-05, contact recorded. Round 12: framework description corrected, documentation map linked. | Website verified 2026-12-05 (gates G and H). |
 | `SECURITY.md` | Reporting policy | Yes | VERIFIED | No | Yes | none | Read in full. | none |
 | `assets/nova-inc-logo.svg` | Animated NOVA INC. logo | Yes | VERIFIED | No | Yes | none | Added by the owner's request. Well-formed XML, no scripts, no external references. Render checked locally. Carries a c2pa metadata block exactly as supplied. | No trademark claim. |
 | `docs/branding.md` | Logo use and adopter snippet | Yes | VERIFIED | No | Yes | none | Created for the logo. Says the logo is not license text and implies no registration, clearance or endorsement. | none |
@@ -176,7 +178,9 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `docs/project-governance.md` | Governance | Yes | VERIFIED | No | Yes | none | Read in full. | Owner identity not recorded. |
 | `docs/redistribution-guide.md` | Plain-language Section 4 | Yes | VERIFIED | No | Yes | none | Matches Section 4. States recipients get rights from the original owners, which fits approach A in A8. | A8 open. |
 | `docs/release-readiness.md` | Release checklist and gates | Yes | CORRECTED | Corrected in this audit | No, changed | AF-01 | Gates A to J added; DNS result recorded under gate G. Round 12: gate evidence rechecked, settings state re-read, assessment history and release evidence tables added. No gate changed to Passed. | All gates open. |
+| `docs/proposed-false-ownership-clause.md` | Proposed false-ownership clause for owner approval (not operative) | Yes | VERIFIED | No | Yes | none | New in round 13. States it is not operative. `LICENSE` unchanged. | none |
 | `docs/self-audit-round-12.md` | Round 12 audit 1 and audit 2 reports | Yes | VERIFIED | No | Yes | none | New in round 12. | none |
+| `docs/self-audit-round-13.md` | Round 13 audit 1 and audit 2 reports | Yes | VERIFIED | No | Yes | none | New in round 13. | none |
 | `docs/support-and-enforcement-framework.md` | Nova support and enforcement framework | Yes | CORRECTED | Corrected in round 12 | No, changed | none | New framework document from the December 4 master correction (support, attribution, enforcement, lawyer requests). Round 12: rewritten to the owner-confirmed Nova model (Sections 2, 6, 7, 9, 10, illustration, examples, Classification column). | none |
 | `docs/trademark-review.md` | Trademark record | Yes | OPEN LEGAL REVIEW | Yes, open (see Unresolved) | Not yet | AF-02 | Preliminary search record added. | Official register search not performed; professional clearance needed. |
 | `docs/validation.md` | What validation proves | Yes | CORRECTED | Corrected in this audit | No, changed | AF-03 | Check counts and coverage updated. Round 12: check count and verification, workflow and framework rows updated. | none |

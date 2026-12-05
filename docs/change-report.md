@@ -9,31 +9,32 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` (PR #9, NASL round 11). State verified 2026-12-05 (about 02:26 PST) from the public GitHub API (repository, branches, Actions runs and jobs, compare, rulesets and commit-signature endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone. GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `898edbc74087062a112dddab3d00f845bcf7e2d6` (PR #10, NASL round 12). State verified 2026-12-05 (about 09:00 AM PST) from the public GitHub API (repository, branches, Actions runs and jobs, compare, rulesets and commit-signature endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone. GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47490446599> |
-| CI commit | `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` |
+| Main commit | `898edbc74087062a112dddab3d00f845bcf7e2d6` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47514306699> |
+| CI commit | `898edbc74087062a112dddab3d00f845bcf7e2d6` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
-| Repository validation | `142/142` |
-| Regression tests | `156/156` |
-| Tracked files | `47` |
+| Repository validation | `145/145` |
+| Regression tests | `203/203` |
+| Tracked files | `49` |
 | Tags | `0` |
 | Releases | `0` |
 | Main ruleset | `protect-main` (active) |
 | Required status check | `validate` required on `main` |
-| Tag ruleset | none exists |
+| Tag ruleset | `protect-release-tags` (active, ruleset 28823613, applied 2026-12-05 about 9:15 AM PST, all tags, restricts creation, update and deletion, blocks force pushes, no bypass actors) |
 | LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` |
 
 This table is the last verified main snapshot. A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is not recorded here; it is read from GitHub after the run. The online validator (`NASL_ONLINE=1`) checks this record against live GitHub data: see `docs/validation.md`.
 
 ### Historical records (superseded)
 
+- Historical main commit 1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4 (PR #9, NASL round 11). Its run, 47490446599, completed with success (job `validate`). At that commit: 142 checks, 47 tracked files. Superseded by the record above.
 - Historical main commit 03dbc03b2027373e9f528543aad358456a7aa4fa (PR #8, NASL round 10). Its run, 47487324518, completed with success (job `validate`). At that commit: 142 checks and 156 regression tests, 47 tracked files. Superseded by the record above.
 - Historical main commit 97eecad68d7691f2e8b64f708eaf2e0aa3f898f5 (PR #7, NASL round 9). Its run, 47441032213, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 9e77b4cde0303235d10859741c6dc9d4b68f790a (PR #6, NASL round 8). Its run, 47431880374, completed with success (job `validate`). Superseded by the record above.
@@ -42,6 +43,8 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 - Historical: 126 checks and 93 tests at the PR #2 commit. Current counts are in the table above and in the Tests run section.
 
 ## Documentation sync after review
+
+Round 13 (final master directive, owner-assigned 2026-12-05): verified live main `898edbc74087062a112dddab3d00f845bcf7e2d6` and the deployed website (DNS, HTTPS, certificate, 98 pages, desktop and mobile rendering, byte-identical `LICENSE` download, published hashes) and recorded a dated website verification record; updated every statement that said the site had no DNS or was unpublished and kept the earlier results as labeled history; recorded the security settings read from GitHub; recorded the owner's official licensing contact osh@novamail.store (delivery not tested, confidential handling still BLOCKED); prepared the exact proposed false-ownership clause in `docs/proposed-false-ownership-clause.md` for the owner's approval (not operative, `LICENSE` unchanged); added the `website-record` validator check, an optional deployed-site comparison (`NASL_ONLINE_SITE=1`) and regression fixtures. Decisions 1 and 2 stay pending. `LICENSE` is unchanged.
 
 Round 12 (second master correction, owner-assigned 2026-12-05): the work and its evidence are described in the Round 12 entry of `CHANGELOG.md` and in `docs/self-audit-round-12.md`. The current verification record above was synchronized to the live main commit `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` (PR #9, CI run 47490446599, workflow and job `validate`, success). Historical entries were kept. `LICENSE` is unchanged.
 
@@ -81,6 +84,8 @@ These are decisions by owner declaration. They are not legal review, not a trade
 
 ## Files changed
 
+Round 13 (this correction pass): README.md, CHANGELOG.md, docs/adoption-guide.md, docs/change-report.md (this file), docs/documentation-map.md, docs/faq.md, docs/full-repository-audit.md, docs/open-issues.md, docs/release-readiness.md, docs/support-and-enforcement-framework.md, docs/validation.md, tools/validate.sh, tools/validate_extra.py, tools/test-validate.sh. New file: docs/proposed-false-ownership-clause.md. Reasons: the owner confirmed the website is published and asked for real verification; documents still said it had no DNS record; the owner stated the official licensing contact; and the owner asked for the proposed false-ownership clause for approval. `LICENSE` is unchanged.
+
 Round 12 (this correction pass): .github/workflows/validate.yml, CHANGELOG.md, README.md, docs/change-report.md (this file), docs/full-repository-audit.md, docs/open-issues.md, docs/release-readiness.md, docs/support-and-enforcement-framework.md (rewritten), docs/validation.md, tools/test-validate.sh, tools/validate.sh, tools/validate_extra.py. New files: docs/documentation-map.md, docs/self-audit-round-12.md. Reasons: the owner's second master correction (confirmed Nova model, online verification in CI, documentation map, owner-decision register, audits). `LICENSE` is unchanged.
 
 Round 11 (this verification pass): docs/support-and-enforcement-framework.md, docs/change-report.md (this file), CHANGELOG.md, tools/test-validate.sh. Reasons: the owner-demanded word-by-word verification against the master correction prompt found the framework gaps listed in the Round 11 entry above, and the current verification record was stale after the round 10 merge (round 9 values). `LICENSE` is unchanged.
@@ -111,9 +116,9 @@ reason per file.
 
 ## Tests run
 
-See `docs/validation.md` for what each check covers. Round 12 totals, run on
-the final working tree on 2026-12-05: `tools/validate.sh` 145 checks, 145
-passed, 0 failed. `tools/test-validate.sh` 203 of 203 passed (1 baseline,
+See `docs/validation.md` for what each check covers. Round 13 totals (main 898edbc itself had 145 checks and 203 tests), run on
+the final working tree on 2026-12-05: `tools/validate.sh` 148 checks, 148
+passed, 0 failed. `tools/test-validate.sh` 216 of 216 passed (1 baseline,
 negative fixtures each matched to a named failing check, positive fixtures,
 offline and online output fixtures with fixture-backed API responses, and 1
 restore test), run in eight shards (`SHARDS=8 SHARD=0..7`). A clean-copy run
@@ -140,8 +145,8 @@ produced three commits.
 - Owner decisions: `docs/decision-register.md` (A5, A8, C1 to C14). All decided by owner declaration, C13 included.
 - Ownership evidence: `docs/ownership-verification.md`. Nova Inc. is owner-declared and not independently verified. Independent evidence is still needed before an official release.
 - Trademark clearance: `docs/trademark-review.md`. Professional clearance required.
-- Website: `license.novamail.store` had no DNS on 2026-12-05. Gates G and H open.
-- Repository settings (re-read 2026-12-05): `protect-main` ruleset active (pull request, 0 approvals, `validate` check, no force push, no deletion). No tag ruleset. Website unverified. The round 12 settings recommendations (tag ruleset, required approvals) are recorded in `docs/release-readiness.md` and were NOT applied.
+- Website: `license.novamail.store` had no DNS on 2026-12-04 and early 2026-12-05 (historical). Verified on 2026-12-05 about 9:00 AM PST: gates G and H Passed for the draft text. Open owner follow-ups: HTTP to HTTPS redirect and a redeploy from `main`.
+- Repository settings (re-read 2026-12-05): `protect-main` ruleset active (pull request, 0 approvals, `validate` check, no force push, no deletion). Tag ruleset `protect-release-tags` added on 2026-12-05 about 9:15 AM PST with the user's approval relayed by the coordinating agent (see `docs/release-readiness.md`). The website was verified on 2026-12-05 (see the website verification record in `docs/release-readiness.md`). The required-approvals recommendation is recorded in `docs/release-readiness.md` and was NOT applied.
 - History: the first audit pass is three commits (1598e87, 988db45, c8116bd) instead of one, with two red CI runs. Fixing that needs a force push, which was not done.
 - Sponsor and donate link: waiting for the owner's handle.
 - No legal review, OSI approval, SPDX identifier or enforceability claim is made.

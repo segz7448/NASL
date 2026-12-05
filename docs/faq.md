@@ -113,7 +113,7 @@ Check each combination yourself or with counsel.
 
 ## Where is the official NASL website?
 
-https://license.novamail.store
+https://license.novamail.store, designated by the owner on 2026-12-05. On that date the license file on the site was byte-identical to `LICENSE` in this repository (see the website verification record in `docs/release-readiness.md`). The controlling text is the `LICENSE` file on `main`.
 
 ## Is NASL OSI-approved? Does it have an SPDX identifier?
 
