@@ -1196,7 +1196,8 @@ def cmd_contributor_status():
             fail("docs/contributor-provisions-status.md must mention %r" % need)
     allow = {"docs/contributor-provisions-status.md", "CHANGELOG.md", "docs/change-report.md", "docs/self-audit-rc5.md",
              "docs/full-repository-audit.md", "docs/release-notes-1.0-rc5.md", "docs/release-readiness.md",
-             "docs/open-issues.md", "docs/documentation-map.md", "docs/legal-review-status.md", "docs/validation.md"}
+             "docs/open-issues.md", "docs/documentation-map.md", "docs/legal-review-status.md", "docs/validation.md",
+             "docs/contributor-pool.md"}
     pat = re.compile(r"(?i)\b10 ?%|ten percent|income[- ]shar|share (license )?income|contributor[- ]shar|revenue shar|sharing pool")
     for f in md_files():
         if f in allow:
