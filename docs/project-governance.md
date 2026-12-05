@@ -27,15 +27,16 @@ open items are listed at the end.
 
 ## Legal review
 
-- A qualified intellectual property lawyer reviews the license before
-  any official release, using `docs/legal-review-checklist.md`.
-- The review, its date, the reviewer, and its outcome are recorded by
-  the maintainers once the owner supplies them. Until then, the project
-  states plainly that no legal review has occurred.
+- The attorney review of NASL 1.0 is complete and passed, as stated by
+  the owner. It is recorded in `docs/legal-review-status.md`.
+- The approved legal provisions are preserved. A change to the legal
+  terms needs explicit owner approval and a version decision.
+- The reviewer's name, the date and the written outcome are recorded
+  only if the owner supplies them. They are not invented.
 
 ## Releases
 
-An official release requires, in order: owner review, legal review,
+An official release requires, in order: owner review, the completed attorney review,
 explicit owner approval, then tagging and publication. See
 `docs/versioning.md`.
 
@@ -61,5 +62,4 @@ relicensing rights.
   basis on which Nova owns the copyright in the NASL text
   (`docs/ownership-verification.md`).
 - Who is authorized to act as project owner in practice.
-- Governing law and venue: decided by the owner (Delaware, Section 12). Legal review of that clause is still open.
-- How legal review will be engaged and recorded.
+- Governing law and venue: decided by the owner (Delaware, Section 12).

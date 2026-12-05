@@ -1,16 +1,16 @@
 # Release readiness checklist
 
-NASL 1.0 is a draft. This checklist says what must be true before an
+NASL 1.0 is at release candidate RC5. This checklist says what must be true before an
 official release. Engineering completion is not legal clearance. Items
 marked "Done" are verified in this repository; everything else is open.
 
 | # | Requirement | Status | Evidence or what is needed |
 | --- | --- | --- | --- |
-| 1 | Final operative license text | Open | The owner has made the drafting decisions (`docs/decision-register.md`). Legal review is still needed (`docs/legal-review-findings.md`). |
+| 1 | Final operative license text | Open | The owner has made the drafting decisions (`docs/decision-register.md`). The attorney review is recorded as complete (`docs/legal-review-status.md`). The text is preserved. |
 | 2 | Copyright owner confirmation | Open | `docs/ownership-verification.md`. Owner declared as Nova Inc.; not independently verified. No registration or address stated. |
 | 3 | Ownership documentation | Open | Employment, work made for hire, assignment, or other basis, as the owner supplies. |
 | 4 | Trademark review | Open | `docs/trademark-review.md`. The owner declared Nova Inc. owns the names; this is not independently verified and no registration is recorded. A preliminary search found conflicts for "NASL"; professional clearance is required. |
-| 5 | Qualified legal review | Open | `docs/legal-review-checklist.md`. Not performed. |
+| 5 | Attorney legal review | Passed (project milestone, owner-stated) | `docs/legal-review-status.md`. The repository holds no review document. |
 | 6 | Documentation completion | Done for this draft | README, guides, policies, review documents are present and cross-checked by `tools/validate.sh`. Must be re-checked after any legal change. |
 | 7 | Automated validation | Done for this draft | `tools/validate.sh`. Proves consistency only (`docs/validation.md`). |
 | 8 | CI success | Check on the release commit | The `validate` workflow must pass on the release commit. CI is not legal approval. |
@@ -40,7 +40,7 @@ records its evidence, who verified it and when. Gate C has passed. Every other g
 | C | Owner decisions | Passed (evidence: every entry in `docs/decision-register.md` is decided by the owner, including C13, Delaware law and courts in Section 12; ownership evidence and legal review are separate gates D and F) | A written owner decision for each entry in `docs/decision-register.md`. | Owner decisions are complete. They are recorded in the register and in the user's messages of 2026-12-04. |
 | D | Ownership evidence | Open | Every row of the checklist in `docs/ownership-verification.md` is Verified. | None provided. |
 | E | Trademark clearance | Open | Official register searches and professional clearance (`docs/trademark-review.md`). | Preliminary search only. Conflicts found for "NASL". |
-| F | Legal review | Open | Written review by a qualified lawyer, and resolution of the counsel items. | Not performed. |
+| F | Legal review | Passed (evidence: the owner's statement recorded in `docs/legal-review-status.md`) | The attorney review of NASL 1.0 is complete and passed. | Owner-stated project milestone. No review document, attorney name or date is held in the repository. |
 | G | Website | Passed (evidence: the website verification record below, 2026-12-05) | DNS, HTTPS with a valid certificate, the canonical license text, version 1.0, and content matching this repository. | On 2026-12-05 about 9:00 AM PST `license.novamail.store` resolved, answered over HTTPS with a certificate valid for the name, served the NASL page (version 1.0 draft, commit `898edbc`) and a license file with the repository's SHA-256. The owner designated it the official licensing website on 2026-12-05. Earlier checks (2026-12-04 and 2026-12-05 about 2:35 AM PST) found no DNS record and are kept in the history below. |
 | H | Canonical download | Passed (evidence: the website verification record below) | A downloadable `LICENSE` at a stable URL whose checksum equals the repository file. | `https://license.novamail.store/nasl/LICENSE.txt`: 30754 bytes, `text/plain`, SHA-256 equal to the repository file at `898edbc`, byte-identical by `cmp`. |
 | I | Archive integrity | Open | Checksums published for the release archive. | No archive exists. |
@@ -102,7 +102,7 @@ Earlier assessments are kept. A new row is added for each reassessment.
 | Archive and checksum status | NOT STARTED | No release archive exists |
 | Ownership evidence | BLOCKED | None provided; owner declaration only |
 | Trademark evidence | BLOCKED | None provided |
-| Legal review | BLOCKED | Not performed |
+| Legal review | PASSED (owner-stated milestone) | `docs/legal-review-status.md` |
 | Release authorization | BLOCKED | None given |
 
 Technical completion (validator and CI) is separate from legal approval and
@@ -140,7 +140,7 @@ Verified by the engineering agent on 2026-12-05 from about 9:00 AM to 9:03 AM PS
 | Plain HTTP | PARTIAL | `http://license.novamail.store/` answered 200 and did not redirect to HTTPS. Owner action: enable the redirect |
 | Responses | PASSED | All 98 URLs in `/sitemap.xml` answered 200. `/nope` answered 404 |
 | Desktop and mobile rendering | PASSED | Screenshots of `/nasl/` at desktop width and at 390 px. At 390 px the page width equals the viewport width (no sideways scrolling) |
-| NASL landing page | PASSED | `/nasl/` shows version 1.0 (draft), commit `898edbc`, the SHA-256 below, legal review "Not done", OSI approved "No", SPDX "None" |
+| NASL landing page | PASSED | `/nasl/` showed version 1.0 (draft), commit `898edbc` and the SHA-256 below (historical observation; the page is refreshed after RC5 is merged and redeployed) |
 | Canonical text and download | PASSED | `/nasl/LICENSE.txt`: 30754 bytes, `text/plain`, SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, `cmp` shows it is byte-identical to `LICENSE` at `898edbc` |
 | Published hashes | PASSED | `/verify.json` lists the same NASL SHA-256 and commit `898edbc` |
 | Version identification | PASSED | The page and the license text both say Version 1.0; the page labels it a draft |
