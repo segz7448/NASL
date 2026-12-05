@@ -255,7 +255,10 @@ explicit owner authorization. Security issues go through
 Read the [FAQ](docs/faq.md) for short answers. The
 [comparison](docs/comparison.md) shows which MIT and Apache 2.0 provisions
 informed NASL, where it differs, and which compatibility questions are
-unverified. NASL is its own text. It is not MIT, not Apache 2.0, and not
+unverified. The [support and enforcement framework](docs/support-and-enforcement-framework.md)
+explains how Nova governs, supports and enforces NASL, what attribution the
+license requires, and how violation reports and requests from project owners'
+lawyers are handled. NASL is its own text. It is not MIT, not Apache 2.0, and not
 a dual license.
 
 ## Required before an official release
