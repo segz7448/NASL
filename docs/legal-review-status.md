@@ -1,0 +1,28 @@
+# Legal review status
+
+Status: **Completed and passed.** Recorded as a project milestone.
+
+## What is recorded
+
+- NASL 1.0 completed review by a licensed attorney and passed that review.
+- The source of this record is the owner's statement of the project's legal history, given on 2026-12-05. It is an attorney-reviewed and approved project milestone.
+- The legal provisions the attorney approved are preserved. This release candidate does not reinterpret, weaken, expand or replace them. `LICENSE` is unchanged in RC5 (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
+
+## What this record is not
+
+- It is not a claim that the repository's automated checks, the engineering agents or CI conducted the review. They did not.
+- This repository holds no copy of the attorney's written opinion, no attorney name and no review date. None is invented here. If the owner supplies them, they are added to this file.
+- The audit that produced RC5 did not independently verify the review. The status rests on the owner's statement.
+- The checks in `tools/validate.sh` test wording and structure only. A green run is a consistency result and says nothing about the review.
+
+## Where the status appears
+
+`README.md`, `docs/faq.md`, `docs/versioning.md`, `docs/project-governance.md`, `docs/release-readiness.md` (requirement 5 and gate F), `docs/open-issues.md` (Decision 4), `CHANGELOG.md` and the release notes.
+
+## Historical documents
+
+`docs/legal-review-checklist.md`, `docs/legal-review-findings.md` and `docs/license-analysis.md` were written before the review. They stay as historical records. Each carries a note saying so.
+
+## Scope
+
+This record covers NASL 1.0 as it stands in `LICENSE`. A later change to the legal terms is a new version decision for the owner (`docs/versioning.md`). Nothing here covers NSAL, which is a separate license in a separate repository.

@@ -115,15 +115,12 @@ Check each combination yourself or with counsel.
 
 https://license.novamail.store, designated by the owner on 2026-12-05. On that date the license file on the site was byte-identical to `LICENSE` in this repository (see the website verification record in `docs/release-readiness.md`). The controlling text is the `LICENSE` file on `main`.
 
-## Is NASL OSI-approved? Does it have an SPDX identifier?
-
-No and no. Neither has been requested or granted, and the project claims
-neither.
-
 ## Has NASL been reviewed by a lawyer?
 
-No. Qualified legal review is pending and is required before official
-release. See `docs/legal-review-checklist.md`.
+Yes. The owner states that NASL completed review by a licensed attorney and
+passed it. This is recorded as a project milestone. The repository holds
+no review document, and no attorney name or date is recorded. See
+`docs/legal-review-status.md`.
 
 ## How is NASL different from NSAL?
 

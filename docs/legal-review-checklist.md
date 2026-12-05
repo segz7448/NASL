@@ -1,5 +1,8 @@
 # Legal review checklist for NASL 1.0
 
+> **Historical working document.** It was written before the attorney review that the owner states is complete and passed (see [legal review status](legal-review-status.md)). Its open-question wording is the record of that earlier stage and does not describe the current status.
+
+
 For the qualified intellectual property lawyer reviewing NASL 1.0 before
 any official release. Clause-level drafting findings are in
 `docs/legal-review-findings.md`. Each item names the section to read and the
