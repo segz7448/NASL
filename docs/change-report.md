@@ -9,19 +9,19 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `97eecad68d7691f2e8b64f708eaf2e0aa3f898f5` (PR #7, NASL round 9). State verified 2026-12-04 from the public GitHub API (repository, Actions and rulesets endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone.
+Verified main commit: `03dbc03b2027373e9f528543aad358456a7aa4fa` (PR #8, NASL round 10). State verified 2026-12-04 from the public GitHub API (repository, Actions and rulesets endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `97eecad68d7691f2e8b64f708eaf2e0aa3f898f5` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47441032213> |
-| CI commit | `97eecad68d7691f2e8b64f708eaf2e0aa3f898f5` |
+| Main commit | `03dbc03b2027373e9f528543aad358456a7aa4fa` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47487324518> |
+| CI commit | `03dbc03b2027373e9f528543aad358456a7aa4fa` |
 | CI conclusion | Success |
 | Required job | `validate` |
-| Repository validation | `141/141` |
-| Regression tests | `151/151` |
-| Tracked files | `46` |
+| Repository validation | `142/142` |
+| Regression tests | `156/156` |
+| Tracked files | `47` |
 | Tags | `0` |
 | Releases | `0` |
 | Main ruleset | `protect-main` (active) |
@@ -33,12 +33,15 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ### Historical records (superseded)
 
+- Historical main commit 97eecad68d7691f2e8b64f708eaf2e0aa3f898f5 (PR #7, NASL round 9). Its run, 47441032213, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 9e77b4cde0303235d10859741c6dc9d4b68f790a (PR #6, NASL round 8). Its run, 47431880374, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9 (PR #3, NASL round 5). Its run, 47399841622, completed with success (job `validate`). Superseded by the record above. At that commit: tags 0, releases 0, the `protect-main` ruleset active, no tag ruleset, LICENSE SHA-256 prefix 90421eba39c31b78.
 - Historical main commit 027f19ba2600e30ee570ef5f35285557809471c4 (PR #2). Its run, 47386238577, succeeded. Superseded by the record above.
 - Historical: 126 checks and 93 tests at the PR #2 commit. Current counts are in the table above and in the Tests run section.
 
 ## Documentation sync after review
+
+Round 11 (word-by-word verification pass, owner-demanded 2026-12-04): every requirement of the master correction prompt was re-verified against live main `03dbc03b2027373e9f528543aad358456a7aa4fa`. Gaps found and corrected in `docs/support-and-enforcement-framework.md`: Section 1 now states the framework applies to both licensing models while preserving their distinct operative terms; Section 2 states expressly that Nova's authority over its license documents does not make it the copyright owner of projects using them; Section 3 lists the project owner's retained responsibilities; Section 4 defines original project, fork, modified fork, derivative work, independent contribution, redistribution, original copyright and contributor copyright; the Section 5 comparison table gained the required Documentation action column and now distinguishes legally required notices from recommended additional credit; Section 6 distinguishes CONTRIBUTING.md (a process document, not a contributor agreement or assignment); Section 7 now contains the owner-side violation procedure (identify project, license and version, record and preserve material, URLs, commits and dates, compare, identify the specific condition, avoid unsupported public accusations, consider contact, obtain legal advice, decide independently) alongside Nova's handling; Section 8 states the owner chooses their own lawyer, enters that relationship and bears their own fees and decisions; Section 9 adds templates, version history, change records and publication clarification, and states explanations are not binding legal opinions; Section 10 now covers lawyer identity and authority verification, confidentiality and privacy, the method of providing approved materials, record retention, and that Nova says so when it lacks a record or cannot verify a fact; Section 11 adds the document descriptors and the checksum, commit and admissibility disclaimers; Section 12 lists the full limits (no lawsuits on behalf of adopters, no legal costs, no punishment guarantees, no automatic investigation); Section 13 states that legal rules differ by jurisdiction; Section 14 states who maintains the document, how revisions are recorded and how current and historical versions are distinguished. Examples A to E now match the prompt exactly: A original repository, B fork, C redistribution of a modified version (NASL and NSAL treated separately), D alleged removal of required notices, E false ownership claim. The current verification record above was synchronized to main `03dbc03b2027373e9f528543aad358456a7aa4fa` (PR #8, CI run 47487324518, conclusion success, job `validate`), and the round 9 record moved to the historical list. `LICENSE` is unchanged in this pass.
 
 Round 10 (master correction, owner-assigned 2026-12-04): the current verification record above was synchronized to main `97eecad68d7691f2e8b64f708eaf2e0aa3f898f5` (PR #7, CI run 47441032213, conclusion success, job `validate`), the round 8 record moved to the historical list, and the regression-test count in the table now matches the Tests run section. New document `docs/support-and-enforcement-framework.md`: the Nova support and enforcement framework with its fourteen sections (purpose and scope, Nova's role as license maintainer, project owner ownership, forking and redistribution, attribution and copyright notices, contributions, the alleged-violation procedure, project owner legal representation, support available from Nova, the procedure for requests from project owners' lawyers, evidence and document integrity, limits of support, jurisdiction and legal review, and document versioning), the NASL/NSAL attribution comparison citing the exact license sections, worked examples A to E, and the lawyer-request procedure. The framework describes only conditions the LICENSE already contains; it creates no new obligations. The lawyer-request procedure uses the channels the repository already has (GitHub issues with the license-text and documentation templates, and the SECURITY.md direct route for sensitive matters), states what the lawyer provides and what Nova can supply from what it actually holds and publishes, and invents no contact address and promises neither representation, outcomes nor response times. The main-record validator now also rejects a CI run URL from a different repository, and a new check verifies the framework document's sections, comparison, examples, no-representation statement, lawyer-request procedure and absence of invented contact addresses. New regression fixtures cover each defect. `LICENSE` is unchanged in this pass.
 
@@ -73,6 +76,8 @@ LICENSE changed by the owner's decision. SHA-256 prefix before 7aebe7e0ee14926c,
 These are decisions by owner declaration. They are not legal review, not a trademark clearance, and not a claim of enforceability.
 
 ## Files changed
+
+Round 11 (this verification pass): docs/support-and-enforcement-framework.md, docs/change-report.md (this file), CHANGELOG.md, tools/test-validate.sh. Reasons: the owner-demanded word-by-word verification against the master correction prompt found the framework gaps listed in the Round 11 entry above, and the current verification record was stale after the round 10 merge (round 9 values). `LICENSE` is unchanged.
 
 Round 10 (this correction pass): README.md, CHANGELOG.md, docs/change-report.md (this file), docs/validation.md, docs/full-repository-audit.md, tools/validate.sh, tools/validate_extra.py, tools/test-validate.sh. New file: docs/support-and-enforcement-framework.md. Reasons: the owner-assigned master correction (support and enforcement framework with attribution comparison, enforcement procedure and lawyer-request procedure); the current verification record was stale (round 8 values); the regression-test count in the record disagreed with the Tests run section; and the validator did not check the framework document or the CI run URL's repository. `LICENSE` is unchanged.
 
