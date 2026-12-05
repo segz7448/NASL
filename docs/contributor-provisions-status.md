@@ -1,40 +1,47 @@
 # Contributor provisions status (RC5)
 
-Status: **Blocked by missing source material** for the items in section 2. Nothing in section 2 is implemented, and no text was written to stand in for it.
+Status: **owner decision recorded (2026-12-05, phonemsg-01M941JW77DCJ8YBESDHK89HZ1).** NASL keeps its existing license and contribution model. The earlier noncommercial-only contributor terms are not applied. The owner's revised voluntary pool (a 10% aggregate maximum, no individual monetary cap, a six-month sharing period) applies to NASL as a separate document, [contributor-pool.md](contributor-pool.md), without overriding anything in `LICENSE`. `LICENSE` is unchanged. Still **Blocked by missing source material**: the definitions the pool text relies on (section 4). Nothing was written to stand in for them.
 
-## 1. What the repository text says today
+## 1. What the repository text says
 
-- `LICENSE` Section 5 (Submission of Contributions): a Contribution intentionally submitted to the Licensor is under the terms of this License, without additional terms, unless the submitter explicitly states otherwise. Submitting is a license, not an assignment. The submitter grants only rights it owns or may license. Material marked "Not a Contribution" is excluded. A separate signed agreement with the Licensor is not superseded.
-- Acceptance happens at submission. Section 5 does not defer anything to a later commercial transaction, and no document requires a contributor to sign again at a later deal.
-- `CONTRIBUTING.md`: the project does not ask for, and does not claim, commercial relicensing rights over a contribution beyond the public license.
-- `LICENSE` Section 2: "This License permits both commercial and non-commercial use."
+- `LICENSE` Section 5 (Submission of Contributions): a Contribution intentionally submitted to the Licensor is under the terms of this License, without additional terms, unless the submitter explicitly states otherwise. Submitting is a license, not an assignment.
+- `LICENSE` Section 2: "This License permits both commercial and non-commercial use", free of charge and royalty-free, with "no field-of-use restrictions, no commercial approval requirements, and no mandatory payment conditions".
+- `CONTRIBUTING.md`: the project does not ask for, and does not claim, commercial relicensing rights over a contribution beyond the public license. It now also points to the voluntary pool document.
 - Decision A5 (`docs/decision-register.md`): submitters make no ownership representation.
 
-## 2. Items requested for RC5 that have no approved text in the repository
+## 2. The owner's decision
 
-| Requested item | Searched for | Result | Where the approved text would go |
-| --- | --- | --- | --- |
-| Noncommercial-only contributor terms | `LICENSE`, `CONTRIBUTING.md`, all `docs/` | No such text. Section 2 permits commercial use. | `LICENSE` Section 5 and `CONTRIBUTING.md` |
-| Commercial use of contributions needs a separate signed agreement | same | No such text. Section 5 only avoids superseding an existing separate agreement. | `LICENSE` Section 5 |
-| Voluntary owner decision to share license income | same | No such text | a new section or document named by the owner |
-| 10% pool, applicable income base | same | No such text | same |
-| Allocation by contribution size, definition of size | same | No such text | same |
-| Caps and expiry rules | same | No such text | same |
-| Acceptance record fields (version, identifier, submission reference, time, exact terms) | same, plus `.github/PULL_REQUEST_TEMPLATE.md` | No acceptance record mechanism. Section 5 applies by submission. | `.github/PULL_REQUEST_TEMPLATE.md`, `CONTRIBUTING.md` |
+- Contributions submitted under NASL remain covered by NASL, including its existing commercial permissions.
+- The earlier contributor terms (acceptance at submission, noncommercial-only terms, no automatic transfer, subsequent commercial licensing) are not applied to NASL. They are kept unchanged in `contributor-pool.md` as history.
+- The earlier pool text was replaced by the revised text and is kept as superseded history.
+- The revised pool applies to NASL and must not introduce a payment obligation or restrict a permission.
 
-## 3. Why these are not written
+## 3. How the revised pool text sits with `LICENSE`
 
-The RC5 directive says to use the exact approved wording and definitions and not to invent definitions, formulas, caps, expiry periods or payment terms. It also says not to import NSAL restrictions into NASL. The items above conflict in part with the approved NASL text (Section 2 permits commercial use; Section 5 adds no contributor terms). The conflict is for the owner to resolve. No substitute wording is offered as attorney-approved.
+| Pool text | `LICENSE` | Relation |
+| --- | --- | --- |
+| Section 1: the applicable Licensor or rights holder may elect to establish a pool, voluntarily | Section 2: no mandatory payment conditions | Consistent. The pool is the Licensor's or rights holder's own choice, and no user of the Work owes anything. |
+| Section 2: a pool, if elected, is at most 10% of eligible licensing income, an absolute aggregate maximum | Section 2: no payment to the Licensor or any Contributor | Consistent. It limits a voluntary pool. It adds no payment duty for anyone. |
+| Section 3: allocation by the contribution-size method and qualifying contribution records, no individual monetary cap | none | No conflict. The method and records are undefined (section 4). |
+| Section 4: sharing period exactly six months | none | No conflict. How the period starts and is counted is not stated (section 4). |
+| Section 5: no obligation to establish a pool or pay | Section 2 | Consistent. |
+| Section 6: no change to copyright, commercial permissions, the license grant or a separate agreement | Sections 2, 5 and 6 | Consistent. It confirms the owner's decision. |
 
-## 4. What stays true when the owner answers
+One wording point for the owner: "Licensor or rights holder" is wider than the "Licensor" that `LICENSE` Section 1 defines, and no definition of "rights holder" was supplied. It does not conflict, since the pool is voluntary and outside `LICENSE`, but it leaves open who may elect a pool for a project that uses NASL. The text also says a pool "shall not exceed" 10%. It does not say what happens to a pool below 10%.
 
-- Sharing, if adopted, stays voluntary. It is not an automatic royalty, a guaranteed payment or a mandatory entitlement unless the exact approved text says so.
-- No automated calculation or test of an allocation formula exists, because no formula is approved in the repository.
+## 4. Still Blocked by missing source material
 
-## 5. What the owner needs to supply
+| Missing item | Needed by | Where it would go |
+| --- | --- | --- |
+| Definition of "eligible licensing income" (the income base) | Pool Sections 1 and 2 | A document named by the owner, referenced from the pool document |
+| The "contribution-size allocation method" and the meaning of "qualifying contribution" and "eligible contributor" | Section 3 | The same document |
+| The "qualifying contribution records", and the "governing distribution records and rules" at the end of the six months, including when the period starts | Sections 3 and 4 | The same document or `CONTRIBUTING.md` |
+| Definition of "rights holder" | Section 1 | The pool document |
 
-1. Whether these contributor provisions apply to NASL at all.
-2. If yes, the exact approved wording with its definitions, the cap and expiry values, the income base and the contribution-size measure.
-3. Where each piece belongs (`LICENSE` versus a separate contributor document).
+No automated calculation or test of an allocation formula exists, because no formula is approved in the repository.
 
-Until then, `LICENSE` Section 5 is the contributor rule, and it is unchanged.
+## 5. What stays true
+
+- Sharing is voluntary. It is not an automatic royalty, a guaranteed payment or a mandatory entitlement. This is the owner's own wording (Sections 1 and 5).
+- `LICENSE` is unchanged. Moving the pool into `LICENSE` itself would change legally operative text and needs a version decision (`docs/versioning.md`) and a new SHA-256. The owner did not ask for that.
+- The 10% maximum and the six-month period are the owner's wording. No other percentage, cap or period appears in this repository.

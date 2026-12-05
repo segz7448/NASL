@@ -9,20 +9,20 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `a011a135ad17531edb0afe28bf7f3780fbdd7a6e` (PR #11, NASL round 13). State verified 2026-12-05 (about 11:00 AM PST) from the public GitHub API (repository, branches, Actions runs and jobs, compare, rulesets and commit-signature endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone. GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `20690fb6f416d4d32c7600bf82b87ba9934ddc7a` (PR #12, NASL 1.0 RC5, squash merge). State verified 2026-12-05 (about 11:45 AM PST) from the public GitHub API (repository, branches, Actions runs and jobs, compare, rulesets and commit-signature endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone. GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `a011a135ad17531edb0afe28bf7f3780fbdd7a6e` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47550688681> |
-| CI commit | `a011a135ad17531edb0afe28bf7f3780fbdd7a6e` |
+| Main commit | `20690fb6f416d4d32c7600bf82b87ba9934ddc7a` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47560670580> |
+| CI commit | `20690fb6f416d4d32c7600bf82b87ba9934ddc7a` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
-| Repository validation | `145/145` |
-| Regression tests | `203/203` |
-| Tracked files | `51` |
+| Repository validation | `153/153` |
+| Regression tests | `238/238` |
+| Tracked files | `55` |
 | Tags | `0` |
 | Releases | `0` |
 | Main ruleset | `protect-main` (active) |
@@ -44,6 +44,10 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 - Historical: 126 checks and 93 tests at the PR #2 commit. Current counts are in the table above and in the Tests run section.
 
 ## Documentation sync after review
+
+Round 16 (owner decision on contributor text, 2026-12-05): `docs/contributor-terms.md` was renamed `docs/contributor-pool.md` and restructured: the revised voluntary pool text is current, the noncommercial-only contributor terms are marked not applied by owner decision, and the earlier pool text is marked superseded. `docs/contributor-provisions-status.md` was rewritten (no conflict with `LICENSE` remains once the carve-out is not applied). `CONTRIBUTING.md` gained a short section on the voluntary pool. README, documentation map, audit inventory, release notes, CHANGELOG and the validator allowlist were updated. `LICENSE` and `NOTICE` are unchanged.
+
+Round 15 (owner-supplied contributor text, 2026-12-05): added `docs/contributor-pool.md` (the owner's contributor terms and the revised voluntary pool wording, verbatim (earlier pool text kept as marked superseded history), not operative) and rewrote `docs/contributor-provisions-status.md` with the conflicts against `LICENSE` Sections 2 and 5, the proposed changes and the definitions still missing (eligible licensing income, qualifying contribution records, allocation method: Blocked by missing source material). Updated the README, documentation map, release notes, audit inventory, CHANGELOG and the validator allowlist. `LICENSE` and `NOTICE` are unchanged.
 
 Round 14 (RC5 directive, owner-assigned 2026-12-05): inspected live main `a011a135ad17531edb0afe28bf7f3780fbdd7a6e` (51 tracked files, all read) and prepared NASL 1.0 RC5. The attorney review is recorded as completed (owner-stated; no review document, attorney name or date is in the repository). OSI and SPDX were removed from operative files, templates, checks and tests. `LICENSE` is unchanged. Contributor noncommercial terms, the voluntary 10% pool, caps and expiry have no approved text in the repository and were not written (Blocked by missing source material, `docs/contributor-provisions-status.md`). Added validator checks and fixtures. Prepared but not published: no tag, no release.
 
@@ -121,7 +125,7 @@ reason per file.
 
 ## Tests run
 
-See `docs/validation.md` for what each check covers. Round 14 (RC5) totals (main a011a13 itself had 145 checks and 203 tests), run on
+See `docs/validation.md` for what each check covers. Round 15 totals (main 20690fb, the merged RC5, had 153 checks and 238 tests; a011a13 had 145 and 203), run on
 the working tree on 2026-12-05: `tools/validate.sh` 153 checks, 153
 passed, 0 failed. `tools/test-validate.sh` 238 of 238 passed (1 baseline,
 negative fixtures each matched to a named failing check, positive fixtures,
