@@ -1,0 +1,34 @@
+# RC5 self-audit (NASL)
+
+Scope: NASL only. NSAL was not touched or inspected. Status words used in the final report: Implemented, Tested and passed, Verified against live publication, Prepared but not published, Published and independently verified, Blocked by missing source material. Nothing here is legal review.
+
+Candidate: NASL 1.0 RC5 on top of main `a011a135ad17531edb0afe28bf7f3780fbdd7a6e`.
+
+## Audit 1: defects found while building the candidate, and their fixes
+
+| Defect | How it showed | Fix |
+|---|---|---|
+| Test fixtures still used the round 13 main SHA and CI run id | Online fixture tests reported NOT DETECTED and FALSE POSITIVE | Constants updated to `a011a135ad17531edb0afe28bf7f3780fbdd7a6e` and run 47550688681 |
+| The "inconsistent record" fixture mutated "Round 13" | NOT DETECTED, because the latest round is now 14 | Fixture now mutates "Round 14" |
+| The RC5 heading fixture named a failing check by the wrong label | WRONG REASON | Fixture now expects the label the validator prints |
+| Operative text called OSI and SPDX a requirement or a gap | Repository-wide search | Removed from README, FAQ, comparison, governance, templates, checks and tests |
+| Operative text called the legal review pending | Search of review wording | Reworded as completed and passed, owner-stated, with no claim that the project checks conducted it |
+| The audit inventory and validation record did not list the new documents or checks | Inventory and count checks | Rows and counts synchronized (153 checks, 238 tests) |
+
+## Audit 2: attempts to disprove the candidate
+
+| Attempt | Result |
+|---|---|
+| `LICENSE` changed? | No. SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, same as main. It is not in the changed-file list. |
+| Any NSAL path or text changed or copied in? | No tracked path contains NSAL in its name. Mentions of NSAL in existing comparison text were not edited beyond OSI and SPDX removal. |
+| OSI and SPDX removed? | A whole-word search outside `tools/` finds only: `NOTICE` (names the publisher URL of the MIT text, third-party provenance, and the Apache and MIT matter was left alone), and historical or change records (`CHANGELOG.md`, `docs/change-report.md`, `docs/self-audit-round-13.md`, `docs/release-notes-1.0-rc5.md`) that say the terms were removed. `tools/` holds the checks that fail if they come back. |
+| Stale "pending legal review" wording? | Search found none outside historical banners. |
+| Invented contributor, noncommercial or 10% sharing text? | None. `docs/contributor-provisions-status.md` records the missing source material. The only mentions of 10% are in that file and the release notes, and they say no text exists. |
+| Accidental mandatory royalty wording? | Search of royalty and sharing wording finds only the existing royalty-free grant and statements that sharing is not automatic. |
+| Claim that the project or its checks conducted the attorney review? | None. A validator pattern now fails if one appears. |
+| History kept? | The 1.0 draft changelog heading and all earlier entries remain. Legal review documents carry historical banners and were not deleted. |
+| Claim of publication, tag or release? | None. The validator fails if RC5 is called published, released, final or stable. 0 tags and 0 releases. |
+
+## Limits
+
+The attorney review is owner-stated. This audit did not verify it and the repository holds no opinion, name or date. Contributor provisions are Blocked by missing source material. The website still needs a redeploy after the merge.

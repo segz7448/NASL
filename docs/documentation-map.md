@@ -27,6 +27,10 @@ never a license condition.
 | Example: an attribution notice | [Framework Section 4, fork notice example](support-and-enforcement-framework.md#4-forking-and-redistribution) |
 | Example: a false ownership claim | [Framework Section 7, Example E](support-and-enforcement-framework.md#7-alleged-license-violations) |
 | Proposed false-ownership clause (not operative) | [Proposed clause and consequences](proposed-false-ownership-clause.md), pending the owner's Decision 1 and Decision 2 |
+| Legal review status | [Legal review status](legal-review-status.md), the attorney review recorded as completed (owner-stated) |
+| Contributor provisions | [Contributor provisions status](contributor-provisions-status.md), Section 5 today and the items with no approved text |
+| RC5 release notes | [RC5 release notes](release-notes-1.0-rc5.md), contents and artifacts, prepared but not published |
+| RC5 self-audit | [RC5 self-audit](self-audit-rc5.md), two audits of the RC5 work |
 | Round 13 self-audit | [Round 13 self-audit](self-audit-round-13.md), two audits of the final master directive work |
 | Official website, downloads and checksums | [Website verification record](release-readiness.md#website-verification-record-2026-12-05) |
 | Release and version history | [CHANGELOG](../CHANGELOG.md), [versioning policy](versioning.md) and [change report](change-report.md) |

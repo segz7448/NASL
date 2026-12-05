@@ -26,7 +26,7 @@ NASL provisions will be read exactly as the MIT or Apache originals are.
 | Section 6, ownership | none | none | Independently introduced: NASL transfers no ownership; each Copyright Owner keeps what it actually owns; an authorized Licensor does not become the owner; modifying a Work does not transfer ownership of the original. |
 | Section 7, trademarks | none | Section 6 | Retained and extended: covers logos, branding, and the names "Nova", "Nova All-purpose Software License", and "NASL" as a product brand; states no trademark registration is claimed. |
 | Section 8, warranty disclaimer | "THE SOFTWARE IS PROVIDED 'AS IS'..." | Section 7 | Combined: MIT's all-caps warranty categories (TITLE, NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE) inside Apache's structure, limited "to the fullest extent permitted by applicable law", with a sentence that non-waivable statutory rights stand. |
-| Section 9, limitation of liability | merged into MIT's disclaimer paragraph | Section 8 | Retained from Apache nearly verbatim, with "to the fullest extent permitted by applicable law" added. Flagged for legal review. |
+| Section 9, limitation of liability | merged into MIT's disclaimer paragraph | Section 8 | Retained from Apache nearly verbatim, with "to the fullest extent permitted by applicable law" added. |
 | Section 10, accepting warranty or liability | none | Section 9 | Retained; added that offering such terms does not bind other Contributors without their authority. |
 | Section 11, termination and cure | none | none (Apache 2.0 has no general termination clause) | Independently introduced. Automatic termination on violation; 30-day cure window measured from awareness, with reinstatement as of the cure date; the cure period is not a period of continued rights; downstream recipients unaffected; Section 3 retaliation excluded from cure; protective sections survive. The cure-window approach follows the model used by later licenses (GPLv3 section 8) as a concept, not copied text. |
 | Final section, copyright in the NASL text | none | none | Independently introduced: the NASL text is protected by copyright; verbatim reproduction for adoption is permitted; altered versions cannot be presented as official NASL; no trademark rights. The notice names Nova Inc. by the owner's declaration, not independently verified. |
@@ -81,5 +81,4 @@ NASL provisions will be read exactly as the MIT or Apache originals are.
 No compatibility with any other license has been assessed or is claimed.
 Open questions include whether NASL code can be combined with MIT code,
 Apache 2.0 code, or copyleft code in one work, and in which direction.
-Each combination needs its own review. NASL has no OSI approval and no
-SPDX identifier, so tools that rely on either will not recognize it.
+Each combination needs its own review.

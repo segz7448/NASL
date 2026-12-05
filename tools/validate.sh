@@ -53,7 +53,7 @@ for f in LICENSE README.md NOTICE CHANGELOG.md CONTRIBUTING.md SECURITY.md \
          templates/nova-identity-credits.txt \
          docs/decision-register.md docs/change-report.md \
          tools/validate.sh tools/validate_extra.py tools/test-validate.sh \
-         tools/add-nasl-logo.py docs/documentation-map.md docs/self-audit-round-12.md docs/self-audit-round-13.md docs/proposed-false-ownership-clause.md; do
+         tools/add-nasl-logo.py docs/documentation-map.md docs/self-audit-round-12.md docs/self-audit-round-13.md docs/proposed-false-ownership-clause.md docs/legal-review-status.md docs/contributor-provisions-status.md docs/release-notes-1.0-rc5.md docs/self-audit-rc5.md; do
   check "$f exists and is non-empty" test -s "$f"
 done
 
@@ -89,11 +89,11 @@ check "Apache-2.0.txt is the real Apache 2.0 text" \
 echo "== Naming and version consistency (project files, not references) =="
 check "NASL is never expanded as the NSAL name" \
   bash -c '! grep -rIE "Nova Source Available License \(NASL\)|NASL \(Nova Source Available" --exclude-dir=references --exclude=validate.sh .'
-check "README states draft status" grep -qi "draft" README.md
-check "README disclaims OSI approval" grep -q "not.*OSI-approved" README.md
-check "README disclaims SPDX identifier" grep -q "no SPDX identifier" README.md
-check "no file claims NASL is OSI approved" \
-  bash -c '! grep -rIl "NASL is OSI-approved" --exclude-dir=references --exclude=validate.sh --exclude=test-validate.sh .'
+check "README states release candidate RC5 status" grep -q "RC5" README.md
+check "OSI and SPDX appear nowhere except historical records and provenance" x identifiers
+check "attorney review is recorded as completed (owner-stated) and no document calls it pending" x legal-status
+check "RC5 is named consistently, LICENSE text carries no RC label, nothing claims publication" x rc5
+check "contributor income-sharing terms are not invented and the gap is recorded" x contributor-status
 check "templates use the official name" bash -c '
   grep -L "Nova All-purpose Software License (NASL)" templates/header-*.txt | (! grep .)'
 check "templates carry the placeholder" bash -c '
@@ -183,7 +183,7 @@ check "reference checksums are recorded as 64 hex digits for both files" bash -c
 
 echo "== Version, status, and claims =="
 check "NASL version is 1.0 everywhere and the changelog names it" x version
-check "no unsupported claims of legal approval, OSI, SPDX, compatibility, or release" x claims
+check "no unsupported claims of enforceability, trademark clearance, compatibility, or release" x claims
 check "README links the official website" grep -qF "https://license.novamail.store" README.md
 check "CI badge points at this repository's validate workflow" x badge
 check "README links to every required document and has a table of contents" x readme-nav

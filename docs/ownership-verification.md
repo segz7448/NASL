@@ -61,7 +61,7 @@ repository: record only where the evidence is kept and who checked it.
 | Signed written assignment | Another possible basis. | Not provided (kept privately by the owner if it exists) | Not provided | None | None |
 | Other valid ownership arrangement | Covers any other basis. | Not provided | Not provided | None | None |
 | Authority of the person approving publication | Publication binds the owner. | Not provided | Not provided | None | None |
-| Treatment of MIT and Apache 2.0 influence | The draft was prepared with reference to those texts (see `NOTICE`). Counsel should confirm the attribution is adequate. | `NOTICE`, `references/SOURCES.md` | Provided (unverified) | None | None |
+| Treatment of MIT and Apache 2.0 influence | The draft was prepared with reference to those texts (see `NOTICE`). | `NOTICE`, `references/SOURCES.md` | Provided (unverified) | None | None |
 | Contributions by contractors or other third parties | Contractor work is not owned by default in many places. | Not provided | Not provided | None | None |
 | All rights assigned or licensed to the publisher | Shows what the publisher may license. | Not provided | Not provided | None | None |
 | Whether Nova owns the names and marks (Nova, NASL) | Section 7 and the notice refer to them. | Owner declaration only (see `docs/trademark-review.md`) | Owner-declared, not independently verified | None | None |

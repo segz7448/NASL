@@ -8,7 +8,7 @@ The **Nova All-purpose Software License (NASL)**, Version 1.0, is an
 independent permissive software license. The license identifies itself
 as "NASL, Version 1.0". It is created for **Nova**.
 
-> **Status: draft, ready for qualified legal review. Not released.**
+> **Status: NASL 1.0 RC5 (release candidate). Attorney review: completed (owner-stated project milestone). Not published.**
 > The badge above shows only the result of the repository's automated
 > consistency checks. It is not legal approval. See
 > [Project status](#project-status).
@@ -53,11 +53,11 @@ replace it.
 | Modification | Permitted under the license terms. |
 | Redistribution | Permitted, subject to the Section 4 conditions. |
 | Nova identity display | Required (C17, C18). Projects that adopt the NASL must show the NOVA INC. logo in their README license section, and anyone who presents the software, its license, docs or credits to others must show it there and may not remove it (Section 4 condition (e)). Purely private use that presents nothing carries no display duty. |
-| SaaS and hosting | Section 2 expressly permits providing the Work or Derivative Works as a hosting, managed or SaaS offering. Its legal effect has not had legal review. |
+| SaaS and hosting | Section 2 expressly permits providing the Work or Derivative Works as a hosting, managed or SaaS offering. |
 | Royalties | Rights are granted free of charge and royalty-free (Section 2). |
 | Patents | Limited grant with termination if You file patent litigation (Section 3). |
 | Termination | Automatic on violation, reinstated if cured within 30 days after You become aware of it (Section 11). |
-| Status | Draft 1.0. Not legally reviewed. Not OSI-approved. No official release. |
+| Status | Version 1.0, release candidate RC5. Attorney-reviewed and approved as a project milestone ([legal review status](docs/legal-review-status.md)). Not published: no tag or release. |
 
 ## Project links
 
@@ -67,7 +67,7 @@ replace it.
 | Official licensing website | https://license.novamail.store | Designated by the owner on 2026-12-05. Verified on 2026-12-05: DNS, HTTPS with a valid certificate, and a `LICENSE` download byte-identical to this repository. See the website verification record in [release readiness](docs/release-readiness.md) |
 | Official licensing contact | osh@novamail.store | Stated by the owner on 2026-12-05. Delivery was not tested. It is not a legal service and promises no response |
 | GitHub repository | https://github.com/segz7448/NASL | Live |
-| License text | [LICENSE](LICENSE) | Draft 1.0 |
+| License text | [LICENSE](LICENSE) | Version 1.0 (release candidate RC5, unpublished) |
 
 ## Project status
 
@@ -76,10 +76,9 @@ replace it.
 | Drafting | Complete for the current draft. Open drafting questions are recorded in [Open issues](docs/open-issues.md). |
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
 | Ownership verification | **Not independently verified.** The owner declared Nova Inc. as copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. No address, registration number or ownership evidence has been established ([ownership verification](docs/ownership-verification.md)). |
-| Qualified legal review | **Not done.** |
+| Attorney legal review | **Completed and passed** (project milestone as stated by the owner). The repository holds no review document. See [legal review status](docs/legal-review-status.md). |
 | Trademark review | Owner declaration: Nova Inc. owns the Nova and license names (not independently verified, no registration recorded). **Clearance not done.** Only a preliminary search has been run, and it found conflicts for "NASL" ([trademark review](docs/trademark-review.md)). Professional clearance is required. |
 | Official publication | **Not done.** No tag or release yet. |
-| OSI approval / SPDX identifier | **None.** NASL is not OSI-approved and has no SPDX identifier. Neither has been requested. |
 
 Passing the automated checks or CI is not legal approval. Release
 requirements are in the [release readiness checklist](docs/release-readiness.md).
@@ -271,7 +270,7 @@ a dual license.
 
 Independent ownership evidence, a trademark clearance, a verified website and canonical download, archive
 checksums, and the owner's written authorization. Each is a gate in the
-[release readiness](docs/release-readiness.md) checklist. The license decisions, including governing law (Delaware, Section 12), were made by the owner and are in the [decision register](docs/decision-register.md). Legal review and enforceability remain unresolved.
+[release readiness](docs/release-readiness.md) checklist. The license decisions, including governing law (Delaware, Section 12), were made by the owner and are in the [decision register](docs/decision-register.md). The attorney review is recorded as complete ([legal review status](docs/legal-review-status.md)). Enforceability in a court is never guaranteed by any document.
 
 ## Patent provisions, termination, warranty, liability
 
@@ -286,7 +285,7 @@ checksums, and the owner's written authorization. Each is a gate in the
   cure and reinstatement from the cure date. Recipients who comply keep
   their rights.
 - **Warranty and liability** (Sections 8, 9): "AS IS", limited to the
-  extent the law allows. Section 9 is flagged for legal review.
+  extent the law allows.
 
 ## Ownership and contributions
 
@@ -319,6 +318,10 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Support and enforcement framework](docs/support-and-enforcement-framework.md) | Nova's role, the owner's role, attribution, violations, lawyer document requests |
 | [Proposed false-ownership clause](docs/proposed-false-ownership-clause.md) | Exact proposed wording and consequences for the owner's approval. Not operative |
 | [Self-audit, round 12](docs/self-audit-round-12.md) | Two independent self-audits of the second master correction |
+| [Legal review status](docs/legal-review-status.md) | The attorney review is recorded as completed (owner-stated) |
+| [Contributor provisions status](docs/contributor-provisions-status.md) | What Section 5 says, and the contributor items with no approved text (Blocked by missing source material) |
+| [RC5 release notes](docs/release-notes-1.0-rc5.md) | What NASL 1.0 RC5 contains and its artifacts. Prepared but not published |
+| [Self-audit, RC5](docs/self-audit-rc5.md) | Two audits of the RC5 work |
 | [Self-audit, round 13](docs/self-audit-round-13.md) | Two self-audits of the final master directive work |
 | [License comparison](docs/comparison.md) | Drafting lineage from MIT and Apache 2.0 |
 | [Patent policy](docs/patent-policy.md) | Plain-language Section 3 |

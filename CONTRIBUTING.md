@@ -32,7 +32,6 @@ contributions beyond the public license.
 
 ## What will not be accepted
 
-- Claims of OSI approval or SPDX identifiers that do not exist.
 - Changes that restrict the permissive permissions NASL is designed to
   grant.
 - Legal conclusions stated without evidence.

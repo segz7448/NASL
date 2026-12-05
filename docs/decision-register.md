@@ -1,6 +1,6 @@
 # Decision register
 
-Each entry is a decision on the license text. The owner, Nova Inc. (owner-declared, see [ownership-verification.md](ownership-verification.md)), decided to complete the license decisions without a lawyer. The project picked a permissive-consistent default for each entry (for C13 the owner chose United States law and Delaware) and recorded it here with the rationale. Every decision is by owner declaration. None has had legal review, and none claims enforceability. C13 (governing law and venue) is decided: the owner chose United States law and Delaware. Explanations are in [license-analysis.md](license-analysis.md).
+Each entry is a decision on the license text. The owner, Nova Inc. (owner-declared, see [ownership-verification.md](ownership-verification.md)), decided the license decisions before the attorney review (see [legal review status](legal-review-status.md)). The project picked a permissive-consistent default for each entry (for C13 the owner chose United States law and Delaware) and recorded it here with the rationale. Every decision is by owner declaration. None has had legal review, and none claims enforceability. C13 (governing law and venue) is decided: the owner chose United States law and Delaware. Explanations are in [license-analysis.md](license-analysis.md).
 
 | ID | Question | Existing text (before this decision) | Alternatives | Consequences | Decision | Rationale | Text change in LICENSE |
 | --- | --- | --- | --- | --- | --- | --- | --- |

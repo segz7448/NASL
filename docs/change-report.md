@@ -9,20 +9,20 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `898edbc74087062a112dddab3d00f845bcf7e2d6` (PR #10, NASL round 12). State verified 2026-12-05 (about 09:00 AM PST) from the public GitHub API (repository, branches, Actions runs and jobs, compare, rulesets and commit-signature endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone. GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `a011a135ad17531edb0afe28bf7f3780fbdd7a6e` (PR #11, NASL round 13). State verified 2026-12-05 (about 11:00 AM PST) from the public GitHub API (repository, branches, Actions runs and jobs, compare, rulesets and commit-signature endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone. GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `898edbc74087062a112dddab3d00f845bcf7e2d6` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47514306699> |
-| CI commit | `898edbc74087062a112dddab3d00f845bcf7e2d6` |
+| Main commit | `a011a135ad17531edb0afe28bf7f3780fbdd7a6e` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47550688681> |
+| CI commit | `a011a135ad17531edb0afe28bf7f3780fbdd7a6e` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
 | Repository validation | `145/145` |
 | Regression tests | `203/203` |
-| Tracked files | `49` |
+| Tracked files | `51` |
 | Tags | `0` |
 | Releases | `0` |
 | Main ruleset | `protect-main` (active) |
@@ -34,6 +34,7 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ### Historical records (superseded)
 
+- Historical main commit 898edbc74087062a112dddab3d00f845bcf7e2d6 (PR #10, NASL round 12). Its run, 47514306699, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4 (PR #9, NASL round 11). Its run, 47490446599, completed with success (job `validate`). At that commit: 142 checks, 47 tracked files. Superseded by the record above.
 - Historical main commit 03dbc03b2027373e9f528543aad358456a7aa4fa (PR #8, NASL round 10). Its run, 47487324518, completed with success (job `validate`). At that commit: 142 checks and 156 regression tests, 47 tracked files. Superseded by the record above.
 - Historical main commit 97eecad68d7691f2e8b64f708eaf2e0aa3f898f5 (PR #7, NASL round 9). Its run, 47441032213, completed with success (job `validate`). Superseded by the record above.
@@ -43,6 +44,8 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 - Historical: 126 checks and 93 tests at the PR #2 commit. Current counts are in the table above and in the Tests run section.
 
 ## Documentation sync after review
+
+Round 14 (RC5 directive, owner-assigned 2026-12-05): inspected live main `a011a135ad17531edb0afe28bf7f3780fbdd7a6e` (51 tracked files, all read) and prepared NASL 1.0 RC5. The attorney review is recorded as completed (owner-stated; no review document, attorney name or date is in the repository). OSI and SPDX were removed from operative files, templates, checks and tests. `LICENSE` is unchanged. Contributor noncommercial terms, the voluntary 10% pool, caps and expiry have no approved text in the repository and were not written (Blocked by missing source material, `docs/contributor-provisions-status.md`). Added validator checks and fixtures. Prepared but not published: no tag, no release.
 
 Round 13 (final master directive, owner-assigned 2026-12-05): verified live main `898edbc74087062a112dddab3d00f845bcf7e2d6` and the deployed website (DNS, HTTPS, certificate, 98 pages, desktop and mobile rendering, byte-identical `LICENSE` download, published hashes) and recorded a dated website verification record; updated every statement that said the site had no DNS or was unpublished and kept the earlier results as labeled history; recorded the security settings read from GitHub; recorded the owner's official licensing contact osh@novamail.store (delivery not tested, confidential handling still BLOCKED); prepared the exact proposed false-ownership clause in `docs/proposed-false-ownership-clause.md` for the owner's approval (not operative, `LICENSE` unchanged); added the `website-record` validator check, an optional deployed-site comparison (`NASL_ONLINE_SITE=1`) and regression fixtures. Decisions 1 and 2 stay pending. `LICENSE` is unchanged.
 
@@ -84,6 +87,8 @@ These are decisions by owner declaration. They are not legal review, not a trade
 
 ## Files changed
 
+Round 14 (RC5 directive): see `docs/self-audit-rc5.md` for the per-file list and reasons. New files: docs/legal-review-status.md, docs/contributor-provisions-status.md, docs/release-notes-1.0-rc5.md, docs/self-audit-rc5.md. `LICENSE` is unchanged.
+
 Round 13 (this correction pass): README.md, CHANGELOG.md, docs/adoption-guide.md, docs/change-report.md (this file), docs/documentation-map.md, docs/faq.md, docs/full-repository-audit.md, docs/open-issues.md, docs/release-readiness.md, docs/support-and-enforcement-framework.md, docs/validation.md, tools/validate.sh, tools/validate_extra.py, tools/test-validate.sh. New file: docs/proposed-false-ownership-clause.md. Reasons: the owner confirmed the website is published and asked for real verification; documents still said it had no DNS record; the owner stated the official licensing contact; and the owner asked for the proposed false-ownership clause for approval. `LICENSE` is unchanged.
 
 Round 12 (this correction pass): .github/workflows/validate.yml, CHANGELOG.md, README.md, docs/change-report.md (this file), docs/full-repository-audit.md, docs/open-issues.md, docs/release-readiness.md, docs/support-and-enforcement-framework.md (rewritten), docs/validation.md, tools/test-validate.sh, tools/validate.sh, tools/validate_extra.py. New files: docs/documentation-map.md, docs/self-audit-round-12.md. Reasons: the owner's second master correction (confirmed Nova model, online verification in CI, documentation map, owner-decision register, audits). `LICENSE` is unchanged.
@@ -116,12 +121,12 @@ reason per file.
 
 ## Tests run
 
-See `docs/validation.md` for what each check covers. Round 13 totals (main 898edbc itself had 145 checks and 203 tests), run on
-the final working tree on 2026-12-05: `tools/validate.sh` 148 checks, 148
-passed, 0 failed. `tools/test-validate.sh` 216 of 216 passed (1 baseline,
+See `docs/validation.md` for what each check covers. Round 14 (RC5) totals (main a011a13 itself had 145 checks and 203 tests), run on
+the working tree on 2026-12-05: `tools/validate.sh` 153 checks, 153
+passed, 0 failed. `tools/test-validate.sh` 238 of 238 passed (1 baseline,
 negative fixtures each matched to a named failing check, positive fixtures,
 offline and online output fixtures with fixture-backed API responses, and 1
-restore test), run in eight shards (`SHARDS=8 SHARD=0..7`). A clean-copy run
+restore test), run in sixteen shards (`SHARDS=16 SHARD=0..15`). A clean-copy run
 (fresh copy of the tree without `.git`) and a live online run against the
 real GitHub API (`NASL_ONLINE=1 NASL_VERIFY_TARGET=current-main` on a clone
 of main) are recorded in `docs/self-audit-round-12.md`.
@@ -149,4 +154,4 @@ produced three commits.
 - Repository settings (re-read 2026-12-05): `protect-main` ruleset active (pull request, 0 approvals, `validate` check, no force push, no deletion). Tag ruleset `protect-release-tags` added on 2026-12-05 about 9:15 AM PST with the user's approval relayed by the coordinating agent (see `docs/release-readiness.md`). The website was verified on 2026-12-05 (see the website verification record in `docs/release-readiness.md`). The required-approvals recommendation is recorded in `docs/release-readiness.md` and was NOT applied.
 - History: the first audit pass is three commits (1598e87, 988db45, c8116bd) instead of one, with two red CI runs. Fixing that needs a force push, which was not done.
 - Sponsor and donate link: waiting for the owner's handle.
-- No legal review, OSI approval, SPDX identifier or enforceability claim is made.
+- No enforceability claim is made. The attorney review is recorded as an owner-stated milestone in `docs/legal-review-status.md`.

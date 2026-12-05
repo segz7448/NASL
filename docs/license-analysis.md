@@ -1,5 +1,8 @@
 # License analysis: worked explanations and decision notes
 
+> **Historical working document.** It was written before the attorney review that the owner states is complete and passed (see [legal review status](legal-review-status.md)). Its open-question wording is the record of that earlier stage and does not describe the current status.
+
+
 This is a drafting aid by the project. It is not legal advice, not legal
 review, and not a statement that any clause is enforceable. It explains
 what the `LICENSE` text says and sets out the options for each decision. It changes no operative text itself. The owner, Nova Inc. (owner-declared, not independently verified), decided each item by declaration, and the choices are in [decision-register.md](decision-register.md). Parts of the analysis below describe the text as it stood before those decisions; the register and `LICENSE` are current. None of it is legal review.

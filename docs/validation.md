@@ -2,11 +2,11 @@
 
 This document says what the automated checks in the repository prove and
 what they cannot. None of it is legal approval. Passing CI is not legal
-approval, and nothing here claims legal review has occurred.
+approval, and the legal review status is recorded in `docs/legal-review-status.md`, not by the checks.
 
 ## 1. What runs
 
-- `tools/validate.sh` runs 148 checks. It calls `tools/validate_extra.py`
+- `tools/validate.sh` runs 153 checks. It calls `tools/validate_extra.py`
   for the wording checks that need more than a one-line `grep`.
 - `tools/test-validate.sh` runs regression tests for the validator. For
   each deliberate defect (a negative fixture) it copies the repository to
@@ -31,7 +31,11 @@ approval, and nothing here claims legal review has occurred.
 | Ownership handling | The owner is exactly Nova Inc. and is described as owner-declared and not independently verified in every status document; no invented address, registration number or entity detail; no document claims independent verification. |
 | One license | No dual-license wording, no competing root license, no NASL wording inside the reference files. |
 | References | SHA-256 checksums match `references/SOURCES.md`; reference files have the canonical identity and source URLs. The texts were also compared by hand with their published sources (see section 4). |
-| Versions and status | NASL version is 1.0 everywhere; the changelog names it; no unsupported claim of legal approval, OSI approval, SPDX registration, universal compatibility, official release, or a live website. |
+| Versions and status | NASL version is 1.0 everywhere; the changelog names it; no unsupported claim of enforceability, trademark clearance, universal compatibility, official release, or a live website. |
+| Legal review record | `docs/legal-review-status.md` records the attorney review as completed, owner-stated, names no attorney and claims no review by the checks; no current-status document calls it pending. |
+| Identifiers removed | The identifiers named in `docs/release-notes-1.0-rc5.md` as removed appear only in historical records, provenance of third-party texts and the tests. |
+| RC5 labels | README, changelog, readiness, versioning and release notes name RC5; `LICENSE` carries no RC label; nothing calls RC5 published, final or stable. |
+| Contributor guard | No income-sharing or noncommercial contributor text appears outside the status record; the gap is recorded. |
 | Links | Every relative Markdown link and anchor resolves; the README links to every required document. |
 | Templates | The four header templates match the Appendix notice. |
 | Branding | The logo is a valid animated SVG with no scripts or external references; the README carries it under the title and under `## License`; `LICENSE` states the mandatory display condition (C17) and the Section 4 display duty (C18) with the raw URL and carries no markup; `NOTICE` and `references/` carry no logo at all; the snippet, the credits template and the adoption guide present the display as required and non-removable; no document implies a trademark registration; `tools/add-nasl-logo.py --check` confirms this README carries the block. |
@@ -65,8 +69,8 @@ Matters that need manual review are tracked in
 
 - MIT and Apache 2.0 reference texts were compared with the canonical
   sources: the Apache text matched apache.org byte for byte (same
-  SHA-256); the MIT text matches the OSI and SPDX wording, differing
-  only in typographic quote characters, as published on the OSI page.
+  SHA-256); the MIT text matches the text published at the URL in
+  `references/SOURCES.md`, differing only in typographic quote characters.
 - The website `https://license.novamail.store` is the official licensing
   website designated by the owner on 2026-12-05. The default validator run
   does not test the network. A manual check on 2026-12-05 verified DNS, HTTPS,
@@ -79,4 +83,4 @@ Matters that need manual review are tracked in
 
 ## 5. Legal review
 
-Not performed. NASL 1.0 remains a draft.
+Not part of the automated checks. The owner states the attorney review is complete and passed (`docs/legal-review-status.md`). The checks only confirm that the record exists and that no document contradicts it.

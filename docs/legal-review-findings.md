@@ -1,5 +1,8 @@
 # Legal review findings: clause-by-clause drafting review
 
+> **Historical working document.** It was written before the attorney review that the owner states is complete and passed (see [legal review status](legal-review-status.md)). Its open-question wording is the record of that earlier stage and does not describe the current status.
+
+
 This is a drafting review by the project, not legal advice and not legal
 review. It does not claim the license is enforceable or approved. Each
 finding gives: section, problem, why it matters, proposed correction,
