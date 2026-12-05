@@ -471,6 +471,8 @@ def _verification_record():
     if len(runs) != 1 or not re.fullmatch(r"\d{8,}", runs[0]):
         fail("current verification record: CI run is missing or malformed (need an actions/runs/<id> URL)")
     run_id = runs[0]
+    if "github.com/segz7448/NASL/actions/runs/%s" % run_id not in fields["CI run"]:
+        fail("current verification record: CI run URL must point at the segz7448/NASL repository")
     concl = fields["CI conclusion"].lower()
     if "success" not in concl or "fail" in concl:
         fail("current verification record: the recorded CI run is not explicitly marked successful")
@@ -564,6 +566,27 @@ def cmd_main_record():
         print("main-record: online GitHub verification performed (branch main and run %s)" % run_id)
     else:
         print("main-record: offline consistency checked only; live GitHub state not verified (set NASL_ONLINE=1 to verify against the GitHub API)")
+
+
+def cmd_support_framework():
+    t = read("docs/support-and-enforcement-framework.md")
+    for sec in ["## 1. Purpose and scope", "## 2. Nova's role as license maintainer",
+                "## 3. Project owner and copyright ownership", "## 4. Forking and redistribution",
+                "## 5. Attribution and copyright notices", "## 6. Contributions and modified projects",
+                "## 7. Alleged license violations", "## 8. Project owner legal representation",
+                "## 9. Support available from Nova", "## 10. Requests from project owners' lawyers",
+                "## 11. Evidence and document integrity", "## 12. Limits of Nova's support",
+                "## 13. Jurisdiction and legal review", "## 14. Document versioning and governance"]:
+        if sec not in t:
+            fail("support framework is missing the section %r" % sec)
+    for need in ["| Attribution issue |", "NSAL 1.0 RC4", "Section 4(c)", "Section 4(e)",
+                 "does not provide legal representation", "not legal advice",
+                 "Open an issue", "SECURITY.md", "Example A", "Example B", "Example C",
+                 "Example D", "Example E", "LICENSE prevails"]:
+        if need not in t:
+            fail("support framework is missing %r" % need)
+    if re.search(r"(?i)mailto:|[A-Za-z0-9_.+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", t):
+        fail("support framework must not invent a contact address (no official channel exists)")
 
 
 def cmd_repo_license():

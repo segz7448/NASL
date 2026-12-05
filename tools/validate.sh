@@ -222,6 +222,7 @@ check "no document or LICENSE text restricts commercial use, and Section 2 permi
 check "no document says the repository is uncommitted, unpushed or without CI" x staterepo
 check "reference source URLs appear in SOURCES.md and NOTICE" x urls
 check "docs/change-report.md has starting SHA, LICENSE statement, tests and open questions" x changereport
+check "support and enforcement framework is complete and stays within Nova's role" x support-framework
 
 echo "== Validation documentation matches this script =="
 check "docs/validation.md states the real number of checks ($((total + 1)))" \
