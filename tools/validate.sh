@@ -53,7 +53,7 @@ for f in LICENSE README.md NOTICE CHANGELOG.md CONTRIBUTING.md SECURITY.md \
          templates/nova-identity-credits.txt \
          docs/decision-register.md docs/change-report.md \
          tools/validate.sh tools/validate_extra.py tools/test-validate.sh \
-         tools/add-nasl-logo.py; do
+         tools/add-nasl-logo.py docs/documentation-map.md docs/self-audit-round-12.md; do
   check "$f exists and is non-empty" test -s "$f"
 done
 
@@ -223,6 +223,7 @@ check "no document says the repository is uncommitted, unpushed or without CI" x
 check "reference source URLs appear in SOURCES.md and NOTICE" x urls
 check "docs/change-report.md has starting SHA, LICENSE statement, tests and open questions" x changereport
 check "support and enforcement framework is complete and stays within Nova's role" x support-framework
+check "documentation map lists every required guide, procedure and example and the README links it" x docmap
 
 echo "== Validation documentation matches this script =="
 check "docs/validation.md states the real number of checks ($((total + 1)))" \
