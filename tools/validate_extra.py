@@ -1210,6 +1210,45 @@ def cmd_contributor_status():
         fail("status record must keep sharing voluntary")
 
 
+def pool_part1():
+    # Part 1 of docs/contributor-pool.md is the only pool text in effect.
+    t = read("docs/contributor-pool.md")
+    m = re.search(r"(?ms)^## Part 1:.*?(?=^## Part 2:)", t)
+    if not m:
+        fail("docs/contributor-pool.md has no Part 1 current-text section before Part 2")
+    return m.group(0)
+
+
+def cmd_pool_structure():
+    # The pool document keeps the owner-supplied structure: Part 1 current,
+    # Part 2 not applied, Part 3 superseded history, and the document is
+    # separate from LICENSE.
+    t = read("docs/contributor-pool.md")
+    for need in ["## Part 1: current text", "Owner decision of 2026-12-05"]:
+        if need not in t:
+            fail("docs/contributor-pool.md must state %r" % need)
+    if not re.search(r"(?m)^## Part 2:.*NOT APPLIED", t):
+        fail("Part 2 (earlier contributor terms) must be marked NOT APPLIED")
+    if not re.search(r"(?m)^## Part 3:.*not in effect", t):
+        fail("Part 3 (superseded pool text) must be marked not in effect")
+    if "not part of `LICENSE`" not in t:
+        fail("the pool document must state that it is not part of LICENSE")
+    if pat_in_license():
+        fail("LICENSE contains pool text; the pool is a separate document")
+
+
+def pat_in_license():
+    return re.search(r"(?i)income[- ]sharing pool|contributor[- ]sharing|ten percent", read("LICENSE")) is not None
+
+
+def cmd_pool_has(*phrases):
+    # Each phrase must appear in Part 1, the only pool text in effect.
+    p1 = pool_part1()
+    for ph in phrases:
+        if ph not in p1:
+            fail("contributor pool Part 1 must state %r" % ph)
+
+
 CMDS = {k[4:]: v for k, v in globals().items() if k.startswith("cmd_")}
 
 if __name__ == "__main__":

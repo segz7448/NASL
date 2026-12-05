@@ -9,20 +9,20 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `20690fb6f416d4d32c7600bf82b87ba9934ddc7a` (PR #12, NASL 1.0 RC5, squash merge). State verified 2026-12-05 (about 11:45 AM PST) from the public GitHub API (repository, branches, Actions runs and jobs, compare, rulesets and commit-signature endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone. GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13, NASL: voluntary contributor pool as a separate document, squash merge). State verified 2026-12-05 (about 3:26 PM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (153 checks, 238 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `20690fb6f416d4d32c7600bf82b87ba9934ddc7a` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47560670580> |
-| CI commit | `20690fb6f416d4d32c7600bf82b87ba9934ddc7a` |
+| Main commit | `e26eeb55aa0b034ee243a431e84e361f4696683a` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47573706983> |
+| CI commit | `e26eeb55aa0b034ee243a431e84e361f4696683a` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
 | Repository validation | `153/153` |
 | Regression tests | `238/238` |
-| Tracked files | `55` |
+| Tracked files | `56` |
 | Tags | `0` |
 | Releases | `0` |
 | Main ruleset | `protect-main` (active) |
@@ -34,6 +34,7 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ### Historical records (superseded)
 
+- Historical main commit 20690fb6f416d4d32c7600bf82b87ba9934ddc7a (PR #12, NASL 1.0 RC5). Its run, 47560670580, completed with success (job `validate`). At that commit: 153 checks, 238 regression tests, 55 tracked files. Superseded by the record above.
 - Historical main commit 898edbc74087062a112dddab3d00f845bcf7e2d6 (PR #10, NASL round 12). Its run, 47514306699, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4 (PR #9, NASL round 11). Its run, 47490446599, completed with success (job `validate`). At that commit: 142 checks, 47 tracked files. Superseded by the record above.
 - Historical main commit 03dbc03b2027373e9f528543aad358456a7aa4fa (PR #8, NASL round 10). Its run, 47487324518, completed with success (job `validate`). At that commit: 142 checks and 156 regression tests, 47 tracked files. Superseded by the record above.
@@ -44,6 +45,8 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 - Historical: 126 checks and 93 tests at the PR #2 commit. Current counts are in the table above and in the Tests run section.
 
 ## Documentation sync after review
+
+Round 17 (documentation synchronization and pool invariant checks, 2026-12-05): the current verification record above was synchronized to live main `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13, CI run 47573706983, workflow and job `validate`, conclusion success, verified against the public GitHub API about 3:26 PM PST), and the PR #12 record moved to the historical list. `docs/adoption-guide.md` no longer describes the text as an unreviewed draft; it matches the other status documents (RC5, owner-stated attorney review). `docs/release-readiness.md` records the RC5 rows as done and adds a dated website verification update: plain HTTP now redirects to HTTPS (301) and the site was redeployed from `main` (`/verify.json` names commit `e26eeb5`, and `/nasl/LICENSE.txt` is byte-identical to `LICENSE`), verified by direct requests about 3:24 PM PST. `docs/open-issues.md` items 26 and 30 and the issue register were updated to match; the owner follow-ups there are done. New validator checks pin the invariants of the owner-supplied pool text in `docs/contributor-pool.md`: the ten percent absolute aggregate maximum that does not scale with the number of contributors or contributions, no separate individual monetary cap, the exact six-month period, voluntary participation, no automatic royalty or guaranteed payment, no amendment of `LICENSE` or its commercial permissions, Parts 2 and 3 marked not in effect, and no noncommercial wording in `LICENSE`. New negative regression fixtures cover each check. `LICENSE` is unchanged.
 
 Round 16 (owner decision on contributor text, 2026-12-05): `docs/contributor-terms.md` was renamed `docs/contributor-pool.md` and restructured: the revised voluntary pool text is current, the noncommercial-only contributor terms are marked not applied by owner decision, and the earlier pool text is marked superseded. `docs/contributor-provisions-status.md` was rewritten (no conflict with `LICENSE` remains once the carve-out is not applied). `CONTRIBUTING.md` gained a short section on the voluntary pool. README, documentation map, audit inventory, release notes, CHANGELOG and the validator allowlist were updated. `LICENSE` and `NOTICE` are unchanged.
 

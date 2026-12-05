@@ -162,8 +162,10 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     the name had no DNS record. Status: RESOLVED for the location. Remaining
     owner question: confirm that the `LICENSE` on `main` stays the controlling
     text and the site copy is a verified mirror, as the site says today.
-    Owner follow-ups: redirect plain HTTP to HTTPS (it answered 200) and
-    redeploy the site from `main` (the mirror still carries earlier wording).
+    Owner follow-ups: done 2026-12-05. Plain HTTP now redirects to HTTPS
+    (301) and the site was redeployed from `main` (`/verify.json` names
+    commit `e26eeb5`; `/nasl/LICENSE.txt` is byte-identical to `LICENSE`),
+    verified by direct requests about 3:24 PM PST (item 30).
     Release impact: gates G and H are Passed for the draft text.
 27. **Decision 8: release authorization.** Has the owner explicitly
     authorized publication of each license version? No. Nothing is published.
@@ -182,13 +184,16 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     has any enforceable right regarding the Nova identity display in a
     project that Nova does not own is not established by the LICENSE text, and the repository records no
     conclusion on it. Status: NOT ESTABLISHED. No claim is made.
-30. **Website follow-ups.** On 2026-12-05 plain HTTP
-    (`http://license.novamail.store/`) answered 200 with no redirect to HTTPS,
-    and the mirrored repository pages on the site still carry
-    the website wording from before the designation until the site is redeployed from
-    `main`. Both are site settings the owner controls. Status: OPEN. Release
-    impact: none for the draft text; the site must be refreshed before an
-    official release (gates G and H must be re-checked then).
+30. **Website follow-ups.** Done 2026-12-05, verified by direct requests
+    about 3:24 PM PST: plain HTTP (`http://license.novamail.store/`) now
+    answers 301 redirecting to HTTPS, and the site was redeployed from
+    `main` (`/verify.json` names commit `e26eeb5`; `/nasl/LICENSE.txt`
+    answers 200 and is byte-identical to `LICENSE`, SHA-256
+    `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
+    Historical: earlier on 2026-12-05 plain HTTP answered 200 with no
+    redirect to HTTPS and the mirrored pages carried the website wording
+    from before the designation. Status: RESOLVED. Release impact: none
+    for the draft text; gates G and H must be re-checked at release time.
 
 ## Issue register
 
@@ -216,7 +221,7 @@ text is in the numbered entries above.
 | 16 | Descriptive trademark use statement (Section 7) | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
 | 17 | Effect of a grant by an authorized Licensor | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
 | 18 | Decisions A5, A8, C1 to C14 recorded in the decision register | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/decision-register.md` | none |
-| 19 | Website `license.novamail.store` (historical: had no DNS record on 2026-12-04 and early 2026-12-05) | Website | Owner designated it official on 2026-12-05 | Plain HTTP redirect and redeploy from `main` remain with the owner | Verified 2026-12-05 | `docs/release-readiness.md` gates G and H and the website verification record | Gates G, H Passed |
+| 19 | Website `license.novamail.store` (historical: had no DNS record on 2026-12-04 and early 2026-12-05) | Website | Owner designated it official on 2026-12-05 | none (plain HTTP redirect and redeploy from `main` completed 2026-12-05) | Verified 2026-12-05 | `docs/release-readiness.md` gates G and H and the website verification record | Gates G, H Passed |
 | 20 | Tag ruleset applied 2026-12-05; no second reviewer | Repository settings | none | Owner to decide on a second reviewer and required approvals | Open | `docs/release-readiness.md` | Gates I, J |
 | 21 | Decision 1, false-ownership prohibition | Owner decision | Pending | Owner chooses A, B or C | Pending owner decision | this file | None until amended |
 | 22 | Decision 2, attribution scope | Owner decision | Pending | Owner chooses a, b or c | Pending owner decision | this file | None until amended |
@@ -227,4 +232,4 @@ text is in the numbered entries above.
 | 27 | Decision 8, release authorization | Release | Not given | Owner authorizes in writing | Blocked | none | Gate J |
 | 28 | Confidential handling for lawyer requests | Documentation | Owner stated the official licensing contact osh@novamail.store (2026-12-05) | Owner confirms whether it may receive confidential requests | Blocked for confidential handling only | delivery not tested; public profile lists no email | None for a draft |
 | 29 | Nova's standing under the display condition | Documentation | none | none | Not established by the LICENSE text, no claim made | LICENSE Section 4(e) text | none |
-| 30 | Plain HTTP answers 200 with no redirect to HTTPS; mirrored pages still carry earlier wording | Website | none | Owner enables the redirect and redeploys the site from `main` | Open | website verification record | None for the draft text |
+| 30 | Plain HTTP redirect to HTTPS and redeploy of the site from `main` (historical: plain HTTP answered 200 with no redirect and the mirror carried earlier wording) | Website | none | none (both completed 2026-12-05, verified by direct requests) | Resolved 2026-12-05 | website verification update record | None for the draft text |

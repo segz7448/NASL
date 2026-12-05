@@ -94,6 +94,23 @@ check "OSI and SPDX appear nowhere except historical records and provenance" x i
 check "attorney review is recorded as completed (owner-stated) and no document calls it pending" x legal-status
 check "RC5 is named consistently, LICENSE text carries no RC label, nothing claims publication" x rc5
 check "contributor income-sharing terms are not invented and the gap is recorded" x contributor-status
+check "contributor pool keeps its owner-supplied structure (Part 1 current, Parts 2 and 3 not in effect, separate from LICENSE)" x pool-structure
+check "contributor pool: ten percent is the absolute aggregate maximum and the pool never exceeds it" \
+  x pool-has "absolute aggregate maximum" "The aggregate pool must never exceed this limit"
+check "contributor pool: the maximum does not scale with contributors, contributions or project size" \
+  x pool-has "regardless of the number of contributors, the number of contributions, or the size of the project"
+check "contributor pool: no separate individual monetary cap" \
+  x pool-has "There is no separate individual monetary cap"
+check "contributor pool: the sharing period is exactly six months" \
+  x pool-has "shall be exactly six (6) months" "shall not be shorter than six months or longer than six months"
+check "contributor pool: participation is voluntary, at the sole discretion of the Licensor or rights holder" \
+  x pool-has "sole discretion" "Participation in this arrangement by the applicable Licensor or rights holder is voluntary"
+check "contributor pool: no automatic royalty, guaranteed payment, recurring obligation or ownership interest" \
+  x pool-has "does not independently create an automatic royalty, guaranteed payment, recurring compensation obligation, or ownership interest"
+check "contributor pool: it does not amend LICENSE, transfer ownership or grant commercial permissions" \
+  x pool-has "does not transfer copyright ownership, grant commercial permissions, amend the underlying license grant, or alter any separate commercial agreement"
+check "LICENSE carries no noncommercial carve-out" \
+  bash -c '! grep -iq "noncommercial" LICENSE'
 check "templates use the official name" bash -c '
   grep -L "Nova All-purpose Software License (NASL)" templates/header-*.txt | (! grep .)'
 check "templates carry the placeholder" bash -c '

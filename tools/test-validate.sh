@@ -188,8 +188,8 @@ expect_fail "survival list in the register and findings matches LICENSE" "regist
 expect_fail "documents agree with the LICENSE section count" "a document says LICENSE has 11 sections" "echo 'The LICENSE has 11 sections.' >> docs/faq.md"
 expect_fail "no document calls governing law pending" "a document calls governing law pending" "echo 'Governing law is still pending.' >> docs/faq.md"
 CR="current verification record is accurate and consistent"
-CUR_SHA=20690fb6f416d4d32c7600bf82b87ba9934ddc7a
-CUR_RUN=47560670580
+CUR_SHA=e26eeb55aa0b034ee243a431e84e361f4696683a
+CUR_RUN=47573706983
 expect_fail "$CR" "duplicate current verification records" "sed -i '0,/^Verified main commit:/s//&\nVerified main commit: `0000000000000000000000000000000000000000` (duplicate)/' docs/change-report.md"
 expect_fail "$CR" "missing main SHA in current record" "sed -i '/^Verified main commit:/d' docs/change-report.md"
 expect_fail "$CR" "invalid main SHA in current record" "sed -i 's/$CUR_SHA/${CUR_SHA%?}Z/g' docs/change-report.md"
@@ -199,7 +199,7 @@ expect_fail "$CR" "CI run associated with a different commit" "sed -i 's/^| CI c
 expect_fail "$CR" "recorded CI run marked failed" "sed -i 's/^| CI conclusion | Success |\$/| CI conclusion | Failure |/' docs/change-report.md"
 expect_fail "$CR" "historical record presented as current (obsolete format)" "echo 'Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9' >> docs/change-report.md"
 expect_fail "$CR" "stale main commit asserted without a historical label" "echo 'The main commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is current.' >> docs/faq.md"
-expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/Round 16/Round X/g' docs/change-report.md"
+expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/Round 17/Round X/g' docs/change-report.md"
 expect_fail "$CR" "current record claims no tag ruleset" "sed -i 's/^| Tag ruleset | .*/| Tag ruleset | none exists |/' docs/change-report.md"
 expect_fail "$CR" "invalid Required job identity in current record" "sed -i 's/^| Required job | \`validate\` |\$/| Required job | \`build\` |/' docs/change-report.md"
 expect_fail "$CR" "CI run URL from a different repository" "sed -i 's#segz7448/NASL/actions/runs/$CUR_RUN#segz7448/OTHER/actions/runs/$CUR_RUN#' docs/change-report.md"
@@ -221,9 +221,9 @@ RUNENV=''
 expect_output "live GitHub state was NOT verified" "ONLINE verification performed" "offline mode states that live verification was not performed" "true"
 # ---- Online mode with mocked GitHub data (fixtures: branch, run, jobs, compare)
 RUNENV="NASL_ONLINE=1 NASL_ONLINE_FIXTURE_DIR=$work/fix"
-GOOD_BRANCH='{"commit":{"sha":"20690fb6f416d4d32c7600bf82b87ba9934ddc7a"}}'
-GOOD_RUN='{"id":47560670580,"name":"validate","path":".github/workflows/validate.yml","head_sha":"20690fb6f416d4d32c7600bf82b87ba9934ddc7a","head_branch":"main","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NASL"},"head_repository":{"full_name":"segz7448/NASL"}}'
-GOOD_JOBS='{"jobs":[{"name":"validate","status":"completed","conclusion":"success","head_sha":"20690fb6f416d4d32c7600bf82b87ba9934ddc7a"}]}'
+GOOD_BRANCH='{"commit":{"sha":"e26eeb55aa0b034ee243a431e84e361f4696683a"}}'
+GOOD_RUN='{"id":47573706983,"name":"validate","path":".github/workflows/validate.yml","head_sha":"e26eeb55aa0b034ee243a431e84e361f4696683a","head_branch":"main","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NASL"},"head_repository":{"full_name":"segz7448/NASL"}}'
+GOOD_JOBS='{"jobs":[{"name":"validate","status":"completed","conclusion":"success","head_sha":"e26eeb55aa0b034ee243a431e84e361f4696683a"}]}'
 GOOD_CMP='{"status":"identical","ahead_by":0,"behind_by":0}'
 setfx() { # setfx BRANCH RUN JOBS COMPARE (raw JSON text)
   mkdir -p "$work/fix"; printf '%s' "$1" >"$work/fix/branch.json"; printf '%s' "$2" >"$work/fix/run.json"
@@ -243,11 +243,11 @@ expect_fail "$CR" "online: GitHub main head differs from the recorded commit" "s
 expect_fail "$CR" "online: CI run conclusion failed" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"success\"/\"failure\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: CI run cancelled" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"success\"/\"cancelled\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: CI run missing or invalid" "setfx '$GOOD_BRANCH' '{\"message\":\"Not Found\"}' '$GOOD_JOBS' '$GOOD_CMP'"
-expect_fail "$CR" "online: CI run id in the response is another run" "setfx '$GOOD_BRANCH' '${GOOD_RUN/47560670580/123456789}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: CI run id in the response is another run" "setfx '$GOOD_BRANCH' '${GOOD_RUN/47573706983/123456789}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: run belongs to another repository" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"repository\":{\"full_name\":\"segz7448\/NASL\"}/\"repository\":{\"full_name\":\"someone\/else\"}}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: run ran on another branch" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_branch\":\"main\"/\"head_branch\":\"dev\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: wrong workflow" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"name\":\"validate\"/\"name\":\"other\"}' '$GOOD_JOBS' '$GOOD_CMP'"
-expect_fail "$CR" "online: historical successful run for an older commit" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_sha\":\"20690fb6f416d4d32c7600bf82b87ba9934ddc7a\"/\"head_sha\":\"03dbc03b2027373e9f528543aad358456a7aa4fa\"}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: historical successful run for an older commit" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_sha\":\"e26eeb55aa0b034ee243a431e84e361f4696683a\"/\"head_sha\":\"03dbc03b2027373e9f528543aad358456a7aa4fa\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: wrong required job name" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"name\":\"validate\"/\"name\":\"build\"}' '$GOOD_CMP'"
 expect_fail "$CR" "online: required job failed although the run is green" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"conclusion\":\"success\"/\"conclusion\":\"failure\"}' '$GOOD_CMP'"
 expect_fail "$CR" "online: required job cancelled" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"conclusion\":\"success\"/\"conclusion\":\"cancelled\"}' '$GOOD_CMP'"
@@ -409,6 +409,30 @@ expect_fail "$CG" "automatic royalty text in CONTRIBUTING" "echo 'Contributors r
 expect_fail "$CG" "status record removed" "rm docs/contributor-provisions-status.md"
 expect_fail "$CG" "status record no longer says blocked" "sed -i 's/Blocked by missing source material/Done/g' docs/contributor-provisions-status.md"
 expect_fail "$CG" "income sharing text inserted into LICENSE" "sed -i 's/royalty-free/royalty-free, with a 10% income share/' LICENSE"
+
+# Round 17: contributor pool invariants and the noncommercial guard.
+PS="contributor pool keeps its owner-supplied structure"
+expect_fail "$PS" "Part 2 no longer marked not applied" "sed -i 's/NOT APPLIED (owner decision 2026-12-05)/APPLIED/' docs/contributor-pool.md"
+expect_fail "$PS" "Part 3 no longer marked not in effect" "sed -i 's/(history only, not in effect)/(history only)/' docs/contributor-pool.md"
+expect_fail "$PS" "pool document no longer says it is separate from LICENSE" "sed -i 's/It is not part of/It is now part of/' docs/contributor-pool.md"
+P1="contributor pool: ten percent is the absolute aggregate maximum"
+expect_fail "$P1" "aggregate maximum weakened" "sed -i 's/absolute aggregate maximum/aggregate maximum/' docs/contributor-pool.md"
+expect_fail "$P1" "never-exceed sentence removed" "sed -i 's/The aggregate pool must never exceed this limit.//' docs/contributor-pool.md"
+P2="contributor pool: the maximum does not scale"
+expect_fail "$P2" "scaling guard removed" "sed -i 's/regardless of the number of contributors, the number of contributions, or the size of the project/regardless of the project/' docs/contributor-pool.md"
+P3="contributor pool: no separate individual monetary cap"
+expect_fail "$P3" "individual cap introduced" "sed -i 's/There is no separate individual monetary cap/There is a separate individual monetary cap/' docs/contributor-pool.md"
+P4="contributor pool: the sharing period is exactly six months"
+expect_fail "$P4" "exact period weakened" "sed -i 's/shall be exactly six (6) months/shall be up to six (6) months/' docs/contributor-pool.md"
+expect_fail "$P4" "shorter-or-longer guard removed" "sed -i 's/shall not be shorter than six months or longer than six months/shall be renewable at the same rate/' docs/contributor-pool.md"
+P5="contributor pool: participation is voluntary"
+expect_fail "$P5" "participation made mandatory" "sed -i 's/may, at its sole discretion, elect to establish/shall establish/' docs/contributor-pool.md"
+P6="contributor pool: no automatic royalty"
+expect_fail "$P6" "automatic royalty guard removed" "sed -i 's/does not independently create an automatic royalty, guaranteed payment, recurring compensation obligation, or ownership interest/independently creates an automatic royalty for every contributor/' docs/contributor-pool.md"
+P7="contributor pool: it does not amend LICENSE"
+expect_fail "$P7" "no-amendment sentence removed" "sed -i 's/does not transfer copyright ownership, grant commercial permissions, amend the underlying license grant, or alter any separate commercial agreement/transfers copyright ownership to the pool/' docs/contributor-pool.md"
+NC="LICENSE carries no noncommercial carve-out"
+expect_fail "$NC" "noncommercial carve-out inserted into LICENSE" "sed -i 's/royalty-free/royalty-free, noncommercial only,/' LICENSE"
 
 # Restoring correct content must pass again.
 n=$((n + 1))
