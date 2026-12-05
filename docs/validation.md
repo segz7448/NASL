@@ -6,7 +6,7 @@ approval, and nothing here claims legal review has occurred.
 
 ## 1. What runs
 
-- `tools/validate.sh` runs 141 checks. It calls `tools/validate_extra.py`
+- `tools/validate.sh` runs 142 checks. It calls `tools/validate_extra.py`
   for the wording checks that need more than a one-line `grep`.
 - `tools/test-validate.sh` runs regression tests for the validator. For
   each deliberate defect (a negative fixture) it copies the repository to
@@ -40,6 +40,7 @@ approval, and nothing here claims legal review has occurred.
 | Verification record | The current verification record in `docs/change-report.md` is unique, well formed and internally consistent: the verified main commit, the CI run and the CI commit agree, the run is marked successful, the recorded LICENSE SHA-256 matches the file, historical records are labelled and kept separate, the changelog and this report record the same latest round, and the recorded commit exists in local git history as an ancestor of HEAD. With `NASL_ONLINE=1` the record is also verified against the public GitHub API (main head and run metadata); without it only offline consistency is checked, and the check says so. |
 | Inventory | `docs/full-repository-audit.md` lists exactly the files in the repository, each with a valid status, and states the starting SHA and audit date. |
 | NSAL and placeholders | `LICENSE` has no NSAL or source-available wording. The adopter placeholder appears exactly twice in `LICENSE`. The owner placeholder no longer appears there; only historical records may quote it. |
+| Support framework | The support and enforcement framework document has all fourteen required sections, the NASL/NSAL attribution comparison citing the license sections, the five worked examples, the statement that Nova does not provide legal representation, the practical lawyer-request procedure through the repository's issue templates and the SECURITY.md route, and no invented contact address. |
 | Documentation | This file states the real number of checks. |
 
 ## 3. What the checks cannot prove

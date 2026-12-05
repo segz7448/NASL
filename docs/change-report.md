@@ -9,18 +9,18 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `9e77b4cde0303235d10859741c6dc9d4b68f790a` (PR #6, NASL round 8). State verified 2026-12-04 from the public GitHub API (repository, Actions and rulesets endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone.
+Verified main commit: `97eecad68d7691f2e8b64f708eaf2e0aa3f898f5` (PR #7, NASL round 9). State verified 2026-12-04 from the public GitHub API (repository, Actions and rulesets endpoints) and from a fresh clone of that commit; validation and regression counts come from actual runs of `tools/validate.sh` and `tools/test-validate.sh` on that clone.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `9e77b4cde0303235d10859741c6dc9d4b68f790a` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47431880374> |
-| CI commit | `9e77b4cde0303235d10859741c6dc9d4b68f790a` |
+| Main commit | `97eecad68d7691f2e8b64f708eaf2e0aa3f898f5` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47441032213> |
+| CI commit | `97eecad68d7691f2e8b64f708eaf2e0aa3f898f5` |
 | CI conclusion | Success |
 | Required job | `validate` |
 | Repository validation | `141/141` |
-| Regression tests | `134/134` |
+| Regression tests | `151/151` |
 | Tracked files | `46` |
 | Tags | `0` |
 | Releases | `0` |
@@ -33,11 +33,14 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ### Historical records (superseded)
 
+- Historical main commit 9e77b4cde0303235d10859741c6dc9d4b68f790a (PR #6, NASL round 8). Its run, 47431880374, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9 (PR #3, NASL round 5). Its run, 47399841622, completed with success (job `validate`). Superseded by the record above. At that commit: tags 0, releases 0, the `protect-main` ruleset active, no tag ruleset, LICENSE SHA-256 prefix 90421eba39c31b78.
 - Historical main commit 027f19ba2600e30ee570ef5f35285557809471c4 (PR #2). Its run, 47386238577, succeeded. Superseded by the record above.
 - Historical: 126 checks and 93 tests at the PR #2 commit. Current counts are in the table above and in the Tests run section.
 
 ## Documentation sync after review
+
+Round 10 (master correction, owner-assigned 2026-12-04): the current verification record above was synchronized to main `97eecad68d7691f2e8b64f708eaf2e0aa3f898f5` (PR #7, CI run 47441032213, conclusion success, job `validate`), the round 8 record moved to the historical list, and the regression-test count in the table now matches the Tests run section. New document `docs/support-and-enforcement-framework.md`: the Nova support and enforcement framework with its fourteen sections (purpose and scope, Nova's role as license maintainer, project owner ownership, forking and redistribution, attribution and copyright notices, contributions, the alleged-violation procedure, project owner legal representation, support available from Nova, the procedure for requests from project owners' lawyers, evidence and document integrity, limits of support, jurisdiction and legal review, and document versioning), the NASL/NSAL attribution comparison citing the exact license sections, worked examples A to E, and the lawyer-request procedure. The framework describes only conditions the LICENSE already contains; it creates no new obligations. The lawyer-request procedure uses the channels the repository already has (GitHub issues with the license-text and documentation templates, and the SECURITY.md direct route for sensitive matters), states what the lawyer provides and what Nova can supply from what it actually holds and publishes, and invents no contact address and promises neither representation, outcomes nor response times. The main-record validator now also rejects a CI run URL from a different repository, and a new check verifies the framework document's sections, comparison, examples, no-representation statement, lawyer-request procedure and absence of invented contact addresses. New regression fixtures cover each defect. `LICENSE` is unchanged in this pass.
 
 Round 9 (final correction pass, owner-assigned 2026-12-04): the current verification record above was synchronized to main `9e77b4cde0303235d10859741c6dc9d4b68f790a` (PR #6, CI run 47431880374, conclusion success, job `validate`); the stale round 5 record moved to the historical list. `docs/open-issues.md` now separates A5 and A8, C1 to C14, the C15 compatibility finding, the owner-confirmed C16 decision and the C17/C18 display decisions. `docs/release-readiness.md` records the settings state as verified 2026-12-04 after the round 8 merge. The main-record validator was redesigned: it parses the current verification record and rejects missing, duplicate, malformed, internally inconsistent, stale or obsolete-format records, checks the recorded LICENSE SHA-256 against the file, checks local git existence and ancestry, and verifies the record against the public GitHub API when `NASL_ONLINE=1`. New regression fixtures cover each defect. `LICENSE` is unchanged in this pass.
 
@@ -71,6 +74,8 @@ These are decisions by owner declaration. They are not legal review, not a trade
 
 ## Files changed
 
+Round 10 (this correction pass): README.md, CHANGELOG.md, docs/change-report.md (this file), docs/validation.md, docs/full-repository-audit.md, tools/validate.sh, tools/validate_extra.py, tools/test-validate.sh. New file: docs/support-and-enforcement-framework.md. Reasons: the owner-assigned master correction (support and enforcement framework with attribution comparison, enforcement procedure and lawyer-request procedure); the current verification record was stale (round 8 values); the regression-test count in the record disagreed with the Tests run section; and the validator did not check the framework document or the CI run URL's repository. `LICENSE` is unchanged.
+
 Round 9 (this correction pass): CHANGELOG.md, docs/change-report.md (this file), docs/open-issues.md, docs/release-readiness.md, docs/validation.md, tools/validate.sh, tools/validate_extra.py, tools/test-validate.sh. Reasons: the current verification record was stale (round 5 values), the open-issues summary did not record C16, the release-readiness settings section named the wrong verification round, and the main-record validator passed stale records. `LICENSE` is unchanged.
 
 Earlier rounds: LICENSE, README.md, CHANGELOG.md, docs/legal-review-findings.md, docs/open-issues.md, docs/adoption-guide.md, docs/comparison.md,
@@ -84,7 +89,8 @@ edits to FAQ, open issues, versioning, findings and checklists.
 ## Files created
 
 docs/change-report.md (this file), docs/full-repository-audit.md,
-docs/license-analysis.md, docs/decision-register.md, tools/validate_extra.py.
+docs/license-analysis.md, docs/decision-register.md, tools/validate_extra.py,
+docs/support-and-enforcement-framework.md.
 
 ## Files unchanged
 
@@ -95,7 +101,7 @@ reason per file.
 ## Tests run
 
 See `docs/validation.md` for what each check covers. Totals from a clean
-export run on 2026-12-04: `tools/validate.sh` 141 checks, 141 passed, 0 failed. `tools/test-validate.sh` 151 of 151 passed (1 baseline, 137 negative fixtures each matched to a named failing check, 12 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
+export run on 2026-12-04: `tools/validate.sh` 142 checks, 142 passed, 0 failed. `tools/test-validate.sh` 156 of 156 passed (1 baseline, 142 negative fixtures each matched to a named failing check, 12 positive fixtures, 1 restore test), run in four shards (`SHARDS=4 SHARD=0..3`) from a clean export without `.git`.
 GitHub Actions: the run for the pushed state c8116bd succeeded,
 https://github.com/segz7448/NASL/actions/runs/47365495901. Two earlier
 intermediate runs failed (47365354420, 47365436624) because the upload

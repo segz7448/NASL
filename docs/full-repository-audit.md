@@ -175,6 +175,7 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `docs/project-governance.md` | Governance | Yes | VERIFIED | No | Yes | none | Read in full. | Owner identity not recorded. |
 | `docs/redistribution-guide.md` | Plain-language Section 4 | Yes | VERIFIED | No | Yes | none | Matches Section 4. States recipients get rights from the original owners, which fits approach A in A8. | A8 open. |
 | `docs/release-readiness.md` | Release checklist and gates | Yes | CORRECTED | Corrected in this audit | No, changed | AF-01 | Gates A to J added; DNS result recorded under gate G. | All gates open. |
+| `docs/support-and-enforcement-framework.md` | Nova support and enforcement framework | Yes | VERIFIED | No | Yes | none | New framework document from the December 4 master correction (support, attribution, enforcement, lawyer requests). | none |
 | `docs/trademark-review.md` | Trademark record | Yes | OPEN LEGAL REVIEW | Yes, open (see Unresolved) | Not yet | AF-02 | Preliminary search record added. | Official register search not performed; professional clearance needed. |
 | `docs/validation.md` | What validation proves | Yes | CORRECTED | Corrected in this audit | No, changed | AF-03 | Check counts and coverage updated. | none |
 | `docs/versioning.md` | Version lifecycle | Yes | CORRECTED | Corrected in this audit | No, changed | none | One unclear sentence reworded. | none |
