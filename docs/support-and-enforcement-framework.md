@@ -665,15 +665,21 @@ the owner has authorized, may ask Nova for the official licensing documents
 in Section 9. The channels this repository actually has are:
 
 1. **Where to submit.** Open an issue in this repository using the
-   license-text or documentation issue template. The issue is public.
-   **BLOCKED: confidential requests.** No private or confidential channel for
-   documentary requests is verified in this repository, so none is promised.
-   [SECURITY.md](../SECURITY.md) refers to a channel the owner publishes in the
-   repository profile. The public GitHub profile of the repository owner lists
-   no email address, so that channel is unverified. Owner action required to
-   unblock: publish a real, working, private contact route, and then record
-   it in this document and in SECURITY.md. Until then, do not put confidential
-   or personal information in a public issue.
+   license-text or documentation issue template. The issue is public. The
+   owner stated on 2026-12-05 that the official licensing contact is
+   osh@novamail.store. Delivery to that address was not tested, and it
+   promises no response time. A request sent there is still a request for
+   official documents only, and Nova answers it within the limits of this
+   document.
+   **BLOCKED: confidential requests.** The owner has not confirmed that this
+   mailbox is suitable for confidential or personal material, and no
+   separate private channel is verified. [SECURITY.md](../SECURITY.md) refers
+   to a channel the owner publishes in the repository profile, and the public
+   GitHub profile lists no email address. Owner action required to unblock:
+   confirm in writing whether osh@novamail.store may receive confidential
+   requests, and then record that in this document and in SECURITY.md. Until
+   then, do not put confidential or personal information in a public issue
+   or in an email to that address.
 2. **What to include.** The lawyer's name and professional contact details;
    the identity of the client; confirmation of the lawyer's authority to make
    the request; the project repository URL; the applicable license and
@@ -707,8 +713,8 @@ in Section 9. The channels this repository actually has are:
 9. **Confidentiality and personal data.** Requests in a public issue are
    public. Nova asks requesters not to include confidential or personal
    information there, and Nova will not publish more personal data than the
-   requester already put in the thread. A private route is not verified (see
-   item 1).
+   requester already put in the thread. The confidentiality of the
+   official licensing contact is not confirmed (see item 1).
 10. **If the request exceeds Nova's authority or capability.** Nova says so
     in the thread and explains the limit. If Nova does not possess a
     requested record, it says so. If Nova cannot verify a requested fact, it

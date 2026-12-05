@@ -14,7 +14,8 @@ as "NASL, Version 1.0". It is created for **Nova**.
 > [Project status](#project-status).
 
 - Company: **Nova**, https://novamail.store
-- Intended official website (publication not verified): https://license.novamail.store
+- Official licensing website (designated by the owner on 2026-12-05, verified reachable the same day): https://license.novamail.store
+- Official licensing contact (stated by the owner on 2026-12-05, delivery not tested): osh@novamail.store
 - Repository: https://github.com/segz7448/NASL
 
 ## Contents
@@ -63,7 +64,8 @@ replace it.
 | Item | Link | Status |
 | --- | --- | --- |
 | Company website (Nova) | https://novamail.store | Responded successfully when last checked |
-| Intended official website | https://license.novamail.store | Publication not verified. Intended location only; see [release readiness](docs/release-readiness.md), gate G |
+| Official licensing website | https://license.novamail.store | Designated by the owner on 2026-12-05. Verified on 2026-12-05: DNS, HTTPS with a valid certificate, and a `LICENSE` download byte-identical to this repository. See the website verification record in [release readiness](docs/release-readiness.md) |
+| Official licensing contact | osh@novamail.store | Stated by the owner on 2026-12-05. Delivery was not tested. It is not a legal service and promises no response |
 | GitHub repository | https://github.com/segz7448/NASL | Live |
 | License text | [LICENSE](LICENSE) | Draft 1.0 |
 
@@ -186,11 +188,12 @@ What must be confirmed before official publication is listed in
 
 ## Quick adoption guide
 
-1. **Get the text.** From [LICENSE](LICENSE) in this repository. The
-   intended official website (https://license.novamail.store) is not
-   verified as published, so it is not yet a source for the canonical
-   text. Do not treat the current draft as final until a release is
-   announced.
+1. **Get the text.** From [LICENSE](LICENSE) in this repository, or from
+   the official licensing website (https://license.novamail.store/nasl/LICENSE.txt).
+   On 2026-12-05 the website file was byte-identical to `LICENSE` (same
+   SHA-256, see [release readiness](docs/release-readiness.md)). The
+   controlling text is the `LICENSE` file on `main`. Do not treat the
+   current draft as final until a release is announced.
 2. **Include it unchanged.** Put the complete `LICENSE` text in your
    project root. Do not edit operative provisions.
 3. **Fill in your own copyright line.** Replace `[YEAR]` and
@@ -314,7 +317,9 @@ version change under the [versioning policy](docs/versioning.md); see
 | [FAQ](docs/faq.md) | Common questions |
 | [Documentation map](docs/documentation-map.md) | Where each guide, procedure and example is, for developers |
 | [Support and enforcement framework](docs/support-and-enforcement-framework.md) | Nova's role, the owner's role, attribution, violations, lawyer document requests |
+| [Proposed false-ownership clause](docs/proposed-false-ownership-clause.md) | Exact proposed wording and consequences for the owner's approval. Not operative |
 | [Self-audit, round 12](docs/self-audit-round-12.md) | Two independent self-audits of the second master correction |
+| [Self-audit, round 13](docs/self-audit-round-13.md) | Two self-audits of the final master directive work |
 | [License comparison](docs/comparison.md) | Drafting lineage from MIT and Apache 2.0 |
 | [Patent policy](docs/patent-policy.md) | Plain-language Section 3 |
 | [Redistribution guide](docs/redistribution-guide.md) | Plain-language Section 4 |

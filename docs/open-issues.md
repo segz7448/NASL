@@ -97,7 +97,7 @@ answered here. Nothing here invents legal facts. Clause-level detail is in
     None has had legal review, and none is claimed to be enforceable.
 19. **Website verification.** The official website did not resolve in
     DNS when checked on 2026-12-04 (`docs/release-readiness.md`, gate G).
-20. **Branch protection, tag protection and second reviewer.** The `protect-main` ruleset is active (pull request, 0 approvals, `validate` check, no force push, no deletion). No tag ruleset exists. No second reviewer is configured; one for `LICENSE` is recommended (`docs/release-readiness.md`).
+20. **Branch protection, tag protection and second reviewer.** The `protect-main` ruleset is active (pull request, 0 approvals, `validate` check, no force push, no deletion). Tag ruleset `protect-release-tags` was applied on 2026-12-05 (restricts creation, update and deletion, no bypass actors); before that none existed. No second reviewer is configured; one for `LICENSE` is recommended (`docs/release-readiness.md`).
 
 ## Pending owner decisions (recorded 2026-12-05)
 
@@ -127,8 +127,12 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
       until separately approved.** The owner sees exact wording and
       consequences first, nothing changes meanwhile, and the work is a
       separate proposed amendment document.
-    Status: PENDING OWNER DECISION. Release impact: does not block a draft
-    release of the current text, but a later amendment would change the text.
+    Status: PENDING OWNER DECISION. The exact proposed wording and its
+    consequences are prepared in
+    [the proposed clause](proposed-false-ownership-clause.md) for the owner's
+    approval. It is not operative and `LICENSE` is unchanged. Release impact:
+    does not block a draft release of the current text, but a later amendment
+    would change the text.
 22. **Decision 2: attribution scope.** Should attribution requirements apply
     to (a) every fork and redistribution, (b) unmodified and modified
     versions with different notice requirements, or (c) only the notices and
@@ -151,22 +155,41 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     BLOCKED. Release impact: gate E.
 26. **Decision 7: website and canonical distribution.** What is the official
     publication and download location? The repository homepage field is
-    `https://license.novamail.store`. On 2026-12-05 about 02:35 PST it had no DNS
-    record. Status: BLOCKED until the owner confirms the location and it
-    resolves. Release impact: gates G and H.
+    `https://license.novamail.store`. The owner designated it the official
+    licensing website on 2026-12-05 (directive of that date). Verified the same
+    day (about 9:00 AM PST): DNS, HTTPS with a valid certificate, and
+    `/nasl/LICENSE.txt` byte-identical to `LICENSE` at `898edbc` (record in
+    `docs/release-readiness.md`). Historical: at about 02:35 PST the same day
+    the name had no DNS record. Status: RESOLVED for the location. Remaining
+    owner question: confirm that the `LICENSE` on `main` stays the controlling
+    text and the site copy is a verified mirror, as the site says today.
+    Owner follow-ups: redirect plain HTTP to HTTPS (it answered 200) and
+    redeploy the site from `main` (the mirror still carries earlier wording).
+    Release impact: gates G and H are Passed for the draft text.
 27. **Decision 8: release authorization.** Has the owner explicitly
     authorized publication of each license version? No. Nothing is published.
     Status: BLOCKED. Release impact: gate J.
 28. **Confidential channel for lawyer requests.** The lawyer-request
     procedure uses public GitHub issues. No private channel is verified: the
-    repository owner's public GitHub profile lists no email address.
-    Status: BLOCKED. Owner action: publish a working private contact route
-    and record it in the framework (Section 10) and in `SECURITY.md`.
+    repository owner's public GitHub profile lists no email address. The
+    owner stated on 2026-12-05 that the official licensing contact is
+    osh@novamail.store; delivery was not tested and no mail was sent. The
+    framework (Section 10) now names it for requests for official documents.
+    Confidential handling stays BLOCKED until the owner confirms in writing
+    that the mailbox may receive confidential requests, and `SECURITY.md`
+    records the route.
 29. **Nova's standing under the display condition.** The framework describes
     Nova's protection of its own materials as a separate matter. Whether Nova
     has any enforceable right regarding the Nova identity display in a
     project that Nova does not own is not established by the LICENSE text and
     has not had legal review. Status: OPEN LEGAL REVIEW. No claim is made.
+30. **Website follow-ups.** On 2026-12-05 plain HTTP
+    (`http://license.novamail.store/`) answered 200 with no redirect to HTTPS,
+    and the mirrored repository pages on the site still carry
+    the website wording from before the designation until the site is redeployed from
+    `main`. Both are site settings the owner controls. Status: OPEN. Release
+    impact: none for the draft text; the site must be refreshed before an
+    official release (gates G and H must be re-checked then).
 
 ## Issue register
 
@@ -194,14 +217,15 @@ text is in the numbered entries above.
 | 16 | Descriptive trademark use statement (Section 7) | Legal review | Decided (C7) | Counsel review | Decided, not reviewed | `docs/decision-register.md` | Gate F |
 | 17 | Effect of a grant by an authorized Licensor | Legal review | none | Counsel review | Open | `docs/legal-review-findings.md` A2 | Gate F |
 | 18 | Decisions A5, A8, C1 to C14 have no legal review | Legal review | All decided by owner | Counsel review | Decided, not reviewed | `docs/decision-register.md` | Gate F |
-| 19 | Website `license.novamail.store` has no DNS record | Website | none | Create DNS record, publish LICENSE | Open | `docs/release-readiness.md` gate G | Gates G, H |
-| 20 | No tag ruleset and no second reviewer | Repository settings | none | Owner to decide protection settings | Open | `docs/release-readiness.md` | Gates I, J |
+| 19 | Website `license.novamail.store` (historical: had no DNS record on 2026-12-04 and early 2026-12-05) | Website | Owner designated it official on 2026-12-05 | Plain HTTP redirect and redeploy from `main` remain with the owner | Verified 2026-12-05 | `docs/release-readiness.md` gates G and H and the website verification record | Gates G, H Passed |
+| 20 | Tag ruleset applied 2026-12-05; no second reviewer | Repository settings | none | Owner to decide on a second reviewer and required approvals | Open | `docs/release-readiness.md` | Gates I, J |
 | 21 | Decision 1, false-ownership prohibition | Owner decision | Pending | Owner chooses A, B or C | Pending owner decision | this file | None until amended |
 | 22 | Decision 2, attribution scope | Owner decision | Pending | Owner chooses a, b or c | Pending owner decision | this file | None until amended |
 | 23 | Decision 4, legal review | Legal review | Not performed | Qualified counsel review | Blocked | none exists | Gate F |
 | 24 | Decision 5, ownership evidence | Ownership evidence | Not provided | Owner supplies documents | Blocked | none provided | Gate D |
 | 25 | Decision 6, trademark clearance | Trademark | Not provided | Owner obtains clearance | Blocked | none provided | Gate E |
-| 26 | Decision 7, website and canonical distribution | Website | Not provided | Owner names the location | Blocked | DNS check 2026-12-05 | Gates G, H |
+| 26 | Decision 7, website and canonical distribution | Website | Owner designated https://license.novamail.store on 2026-12-05 | Owner confirms the `LICENSE` on `main` stays controlling | Resolved for the location | website verification record | Gates G, H Passed |
 | 27 | Decision 8, release authorization | Release | Not given | Owner authorizes in writing | Blocked | none | Gate J |
-| 28 | No verified private channel for lawyer requests | Documentation | none | Owner publishes a private contact | Blocked | public profile lists no email | None for a draft |
+| 28 | Confidential handling for lawyer requests | Documentation | Owner stated the official licensing contact osh@novamail.store (2026-12-05) | Owner confirms whether it may receive confidential requests | Blocked for confidential handling only | delivery not tested; public profile lists no email | None for a draft |
 | 29 | Nova's standing under the display condition | Legal review | none | Counsel review | Open legal review | LICENSE Section 4(e) text | Gate F |
+| 30 | Plain HTTP answers 200 with no redirect to HTTPS; mirrored pages still carry earlier wording | Website | none | Owner enables the redirect and redeploys the site from `main` | Open | website verification record | None for the draft text |

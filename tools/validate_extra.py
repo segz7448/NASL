@@ -211,6 +211,18 @@ def cmd_stale():
                 fail("stale statement in %s: %s" % (f, p))
 
 
+def _site_verified():
+    m = re.search(r"(?m)^## Website verification record \((\d{4}-\d{2}-\d{2})\)\n(.*?)(?=^## |\Z)", read("docs/release-readiness.md"), re.S)
+    if not m:
+        return False
+    rows = {}
+    for line in m.group(2).splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(cells) == 3:
+            rows[cells[0]] = cells[1]
+    return all(rows.get(k) == "PASSED" for k in ("DNS", "HTTPS", "Canonical text and download"))
+
+
 def cmd_claims():
     pats = [r"NASL (is|has been) (now )?(OSI.approved|approved by (the )?OSI)",
             r"NASL (has|was) (been )?(assigned )?(an )?SPDX (identifier|registered)",
@@ -218,9 +230,14 @@ def cmd_claims():
             r"(has|have) been (legally )?(reviewed|approved|cleared) by (a )?(lawyer|counsel|attorney)",
             r"NASL (is|has been) (legally (approved|enforceable|cleared)|trademark.cleared)",
             r"NASL is compatible with (all|every|any)",
-            r"(official )?(NASL )?website is (now )?(live|published|available)",
-            r"NASL (1\.0 )?(has been|was) (officially )?(released|published|announced)",
-            r"(website|web site|site)[^.\n]{0,30}\b(is|are|went|now)\s+(now\s+)?(live|online|up and running|operational)"]
+            r"NASL (1\.0 )?(has been|was) (officially )?(released|published|announced)"]
+    # A statement that the website is live is a claim that needs evidence: it is
+    # accepted only while the dated website verification record shows DNS, HTTPS
+    # and the canonical text as PASSED. Without that record it is unsupported.
+    site_pats = [r"(official )?(NASL )?website is (now )?(live|published|available)",
+                 r"(website|web site|site)[^.\n]{0,30}\b(is|are|went|now)\s+(now\s+)?(live|online|up and running|operational)"]
+    if not _site_verified():
+        pats = pats + site_pats
     sent_pats = [
         r"\b(has|have|had|is|was|are|now|been) (been )?(now )?(legally|lawyer|counsel|attorney)[ -](reviewed|approved|cleared|vetted)",
         r"(reviewed|approved|vetted|cleared) by (our |a |the )?(qualified )?(lawyer|lawyers|counsel|attorney|attorneys|legal team)",
@@ -498,8 +515,8 @@ def _verification_record():
         fail("current verification record: Main ruleset must record protect-main as active")
     if "validate" not in fields["Required status check"]:
         fail("current verification record: Required status check must name 'validate'")
-    if not re.search(r"(?i)none|no tag ruleset", fields["Tag ruleset"]):
-        fail("current verification record: Tag ruleset must record that none exists (do not claim one)")
+    if "protect-release-tags" not in fields["Tag ruleset"] or "active" not in fields["Tag ruleset"]:
+        fail("current verification record: Tag ruleset must record protect-release-tags as active")
     if not re.fullmatch(r"[0-9a-f]{64}", fields["LICENSE SHA-256"]):
         fail("current verification record: LICENSE SHA-256 is malformed")
     import hashlib
@@ -678,8 +695,10 @@ def cmd_support_framework():
                  "Example D", "Example E", "LICENSE prevails"]:
         if need not in t:
             fail("support framework is missing %r" % need)
-    if re.search(r"(?i)mailto:|[A-Za-z0-9_.+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", t):
-        fail("support framework must not invent a contact address (no official channel exists)")
+    # Only the owner-stated official licensing contact (directive of 2026-12-05) may appear.
+    others = [a for a in re.findall(r"[A-Za-z0-9_.+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", t) if a.lower() != "osh@novamail.store"]
+    if others or re.search(r"(?i)mailto:", t):
+        fail("support framework must not invent a contact address (only the owner-stated osh@novamail.store is allowed)")
     # Round 12: the owner's confirmed model. Required content and forbidden promises.
     for need in ["[NASL condition]", "[Guidance]", "[Not approved]", "Original project owner",
                  "Original project: Jerry's Project", "ALEX FORKS IT", "Jerry retains",
@@ -726,6 +745,66 @@ def cmd_docmap():
             fail("framework lacks the required example text %r" % need)
 
 
+def cmd_website_record():
+    """The dated website verification record in docs/release-readiness.md must
+    exist, name the real LICENSE hash and a full main commit, use only allowed
+    statuses, and no document may present the old no-DNS state as current.
+    With NASL_ONLINE_SITE=1 (or NASL_SITE_FIXTURE=<file>) the deployed license
+    text is also fetched and compared with LICENSE. This is kept out of the
+    default CI run on purpose: a LICENSE amendment must be able to merge before
+    the site copy is updated."""
+    import hashlib
+    rr = read("docs/release-readiness.md")
+    m = re.search(r"(?m)^## Website verification record \((\d{4}-\d{2}-\d{2})\)\n(.*?)(?=^## |\Z)", rr, re.S)
+    if not m:
+        fail("docs/release-readiness.md lacks a dated '## Website verification record (YYYY-MM-DD)' section")
+    body = m.group(2)
+    real = hashlib.sha256(open("LICENSE", "rb").read()).hexdigest()
+    if real not in body:
+        fail("website verification record does not contain the SHA-256 of the current LICENSE (%s)" % real[:12])
+    if not re.search(r"`[0-9a-f]{40}`", body):
+        fail("website verification record does not name a full 40-character main commit")
+    rows = {}
+    for line in body.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(cells) == 3 and cells[0] not in ("Check", "---"):
+            rows[cells[0]] = cells
+    for label in ["DNS", "HTTPS", "Certificate", "Plain HTTP", "Responses", "Desktop and mobile rendering",
+                  "NASL landing page", "Canonical text and download", "Published hashes",
+                  "Version identification", "Release archive", "Mirror freshness"]:
+        if label not in rows:
+            fail("website verification record lacks the row %r" % label)
+        elif rows[label][1] not in ("PASSED", "PARTIAL", "BLOCKED", "FAILED", "NOT STARTED", "NOT APPLICABLE", "VERIFIED"):
+            fail("website verification row %r has a status outside the allowed set: %r" % (label, rows[label][1]))
+    if real not in rows.get("Canonical text and download", ["", "", ""])[2]:
+        fail("the 'Canonical text and download' row must carry the SHA-256 of the current LICENSE")
+    stale = re.compile(r"(?i)(has no DNS record|intended official website|publication (is )?not verified|not verified as published|website (is )?unverified|site (is )?unverified)")
+    hist = re.compile(r"(?i)(historical|had no|2026-12-04|early 2026-12-05|about 2:35|02:35|result on 2026-12-04)")
+    for f in md_files():
+        for sentence in re.split(r"(?<=[.?!])\s+|\n\n|\n(?=\|)", read(f)):
+            if stale.search(sentence) and not hist.search(sentence):
+                fail("%s presents the old website state as current: %s" % (f, flat(sentence)[:90]))
+    fx = os.environ.get("NASL_SITE_FIXTURE")
+    if os.environ.get("NASL_ONLINE_SITE") == "1" or fx:
+        url = os.environ.get("NASL_SITE_URL", "https://license.novamail.store/nasl/LICENSE.txt")
+        if fx:
+            if not os.path.exists(fx):
+                fail("website check: the deployed license could not be fetched (fixture missing)")
+            data = open(fx, "rb").read()
+        else:
+            import urllib.request
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "nasl-validator"}), timeout=20) as r:
+                    data = r.read()
+            except Exception as e:
+                fail("website check: the deployed license at %s could not be fetched (%s)" % (url, e))
+        if hashlib.sha256(data).hexdigest() != real:
+            fail("website check: the deployed license text differs from LICENSE (hash mismatch)")
+        print("website-record: ONLINE site check performed (deployed license is byte-identical to LICENSE)")
+    else:
+        print("website-record: record structure checked only; the deployed site was NOT fetched (set NASL_ONLINE_SITE=1)")
+
+
 def cmd_repo_license():
     # C16: the repository's other files are licensed under NASL itself; owner-confirmed 2026-12-04.
     reg = [l for l in read("docs/decision-register.md").splitlines() if l.startswith("| C16 |")]
@@ -746,7 +825,7 @@ def cmd_repo_license():
 
 def cmd_settings_state():
     rr = flat(read("docs/release-readiness.md"))
-    for need in ["protect-main", "No tag ruleset exists", "`validate`", "0 required approvals", "unverified"]:
+    for need in ["protect-main", "protect-release-tags", "`validate`", "0 required approvals", "## Security settings read from GitHub"]:
         if need not in rr:
             fail("docs/release-readiness.md must record the current settings state: missing %r" % need)
     stale = re.compile(r"(?i)no rulesets exist|main. is not protected|you haven.t created any rulesets|no ruleset or branch protection found|proposed main protection has not been applied")

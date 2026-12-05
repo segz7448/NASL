@@ -15,8 +15,8 @@ marked "Done" are verified in this repository; everything else is open.
 | 7 | Automated validation | Done for this draft | `tools/validate.sh`. Proves consistency only (`docs/validation.md`). |
 | 8 | CI success | Check on the release commit | The `validate` workflow must pass on the release commit. CI is not legal approval. |
 | 9 | Version and changelog consistency | Checked by validator | Must be re-checked at release. |
-| 10 | Official website publication | Open | Publish https://license.novamail.store with the canonical LICENSE and confirm it serves the release text. |
-| 11 | Downloadable canonical LICENSE file | Open | To be published with the site and the release. |
+| 10 | Official website publication | Passed for the draft text on 2026-12-05 | Verified: see the website verification record below. Must be refreshed after any change to `LICENSE` or to the mirrored documents. |
+| 11 | Downloadable canonical LICENSE file | Passed for the draft text on 2026-12-05 | `https://license.novamail.store/nasl/LICENSE.txt` is byte-identical to `LICENSE` (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). |
 | 12 | Stable version identifier | Open | "NASL, Version 1.0" is used; confirm at release. |
 | 13 | Release notes | Open | Prepare at release from `CHANGELOG.md`. |
 | 14 | Archive integrity | Open | Publish checksums of the release archive. |
@@ -35,27 +35,27 @@ records its evidence, who verified it and when. Gate C has passed. Every other g
 
 | Gate | Requirement | Status | Evidence needed | Evidence today |
 | --- | --- | --- | --- | --- |
-| A | Technical validation | Open | `tools/validate.sh` and `tools/test-validate.sh` pass on the release commit, and the CI run is linked. | Both pass locally and the `validate` workflow (job `validate`) succeeded on main commit `1c1ace5` in run 47490446599. No release candidate commit has been designated, so no release-commit run exists. Technical completion is not legal approval. |
+| A | Technical validation | Open | `tools/validate.sh` and `tools/test-validate.sh` pass on the release commit, and the CI run is linked. | Both pass locally and the `validate` workflow (job `validate`) succeeded on main commit `898edbc` in run 47514306699. No release candidate commit has been designated, so no release-commit run exists. Technical completion is not legal approval. |
 | B | Documentation consistency | Open | README, guides, findings and register agree with the final text. | Checked by the validator for consistency only. Manual read needed at release. |
 | C | Owner decisions | Passed (evidence: every entry in `docs/decision-register.md` is decided by the owner, including C13, Delaware law and courts in Section 12; ownership evidence and legal review are separate gates D and F) | A written owner decision for each entry in `docs/decision-register.md`. | Owner decisions are complete. They are recorded in the register and in the user's messages of 2026-12-04. |
 | D | Ownership evidence | Open | Every row of the checklist in `docs/ownership-verification.md` is Verified. | None provided. |
 | E | Trademark clearance | Open | Official register searches and professional clearance (`docs/trademark-review.md`). | Preliminary search only. Conflicts found for "NASL". |
 | F | Legal review | Open | Written review by a qualified lawyer, and resolution of the counsel items. | Not performed. |
-| G | Website | Open | DNS, HTTPS with a valid certificate, the canonical license text, version 1.0, and content matching this repository. | On 2026-12-04 at 7:11 AM PST and again on 2026-12-05 at about 2:35 AM PST, `license.novamail.store` had no DNS record (name not found), so nothing could be fetched. The apex `novamail.store` resolved and answered with HTTP 200 on 2026-12-05. The site is not verified. |
-| H | Canonical download | Open | A downloadable `LICENSE` at a stable URL whose checksum equals the repository file. | Not available. Depends on gate G. |
+| G | Website | Passed (evidence: the website verification record below, 2026-12-05) | DNS, HTTPS with a valid certificate, the canonical license text, version 1.0, and content matching this repository. | On 2026-12-05 about 9:00 AM PST `license.novamail.store` resolved, answered over HTTPS with a certificate valid for the name, served the NASL page (version 1.0 draft, commit `898edbc`) and a license file with the repository's SHA-256. The owner designated it the official licensing website on 2026-12-05. Earlier checks (2026-12-04 and 2026-12-05 about 2:35 AM PST) found no DNS record and are kept in the history below. |
+| H | Canonical download | Passed (evidence: the website verification record below) | A downloadable `LICENSE` at a stable URL whose checksum equals the repository file. | `https://license.novamail.store/nasl/LICENSE.txt`: 30754 bytes, `text/plain`, SHA-256 equal to the repository file at `898edbc`, byte-identical by `cmp`. |
 | I | Archive integrity | Open | Checksums published for the release archive. | No archive exists. |
 | J | Owner authorization | Open | Explicit written owner approval to tag, release, publish and announce. | None. |
 
-## CI and repository settings (state verified 2026-12-05, after the round 11 merge)
+## CI and repository settings (state verified 2026-12-05 about 9:00 AM PST, main `898edbc`)
 
 Earlier on 2026-12-04 a read-only check found no rulesets and no branch protection. That is historical. The owner then approved and applied a main branch ruleset. The current state was read again from the public GitHub rulesets API on 2026-12-05 (about 2:35 AM PST) with main at `1c1ace5`:
 
-- One ruleset exists: `protect-main`, enforcement active, target the default branch (`main`), no bypass actors.
+- Two rulesets exist: `protect-main` and `protect-release-tags` (added 2026-12-05, see below). `protect-main`, enforcement active, target the default branch (`main`), no bypass actors.
 - It restricts deletions, blocks force pushes, requires a pull request before merging with 0 required approvals, no code-owner review, no dismissal of stale approvals, no last-push approval and no review-thread resolution, and requires the status check `validate` (GitHub Actions, not strict).
 - Because code-owner review is off, `.github/CODEOWNERS` is not enforced.
-- No tag ruleset exists. Nothing in the settings stops a tag or release from being created. There are no tags and no releases.
+- Historical (read 2026-12-05 about 9:02 AM PST): no tag ruleset existed. At about 9:15 AM PST the ruleset `protect-release-tags` (id 28823613) was created, active, targeting all tags with the rules restrict creations, restrict updates, restrict deletions and block force pushes, and an empty bypass list. The checkbox state was re-read from the saved ruleset page. This was done with the user's approval relayed by the coordinating agent. Because the bypass list is empty, nobody can create a tag until the ruleset is changed by the owner. There are no tags and no releases.
 - Commit signatures: GitHub reports the main commit signature as verified (reason valid, committer GitHub). Signature verification by GitHub is not a release signing key.
-- The website `license.novamail.store` is unverified: it had no DNS record on 2026-12-04 and on 2026-12-05. This is a recorded fact, not a claim that it is up.
+- Historical: on 2026-12-04 and on 2026-12-05 about 2:35 AM PST `license.novamail.store` had no DNS record. That is superseded by the website verification record below (2026-12-05, about 9:00 AM PST).
 - The workflow itself creates no release and uses no secrets. It has read-only permissions (contents and actions) and sets `NASL_ONLINE=1` so the verification-record check reads live GitHub data (see `docs/validation.md`).
 
 ### Is independent approval needed for this release?
@@ -68,17 +68,17 @@ Yes, in the sense that a release should not rest on the same single account that
 | Code owner review | Off | Turn on once a second reviewer exists | `.github/CODEOWNERS` would then be enforced |
 | Dismiss stale approvals on new commits | Off | Turn on with required review | An approval no longer covers later edits |
 | Required status check | `validate` required | Keep | None |
-| Tag creation controls | No tag ruleset | Add a tag ruleset restricting creation | A tag then needs the owner's action |
-| Tag update and deletion protection | No tag ruleset | Add to the same ruleset | Published tags could not be moved or deleted |
+| Tag creation controls | APPLIED: `protect-release-tags` restricts creation | Keep | A tag needs the owner to change or disable the ruleset first |
+| Tag update and deletion protection | APPLIED in the same ruleset | Keep | Published tags cannot be moved or deleted |
 | Release authorization procedure | None recorded | Record written owner approval per version before any tag, release or announcement | Prevents publication because the code is technically ready |
 
-None of these was applied. The exact missing settings are the tag ruleset and the review rules above. Applying them is an owner action in the repository settings.
+Only the tag rows were applied (2026-12-05). The review rules above were not applied. Applying them is an owner action in the repository settings.
 
 ### Remaining steps for the owner (not applied)
 
-1. Add a tag ruleset (New tag ruleset) that restricts creation, update and deletion, so a release needs approval.
+1. Tag ruleset: applied (`protect-release-tags`). To publish an approved release the owner must first edit or disable it, then restore it.
 2. Decide whether to require an approving review and add a second reviewer.
-3. Website: create the DNS record for `license.novamail.store`, publish the canonical `LICENSE`, then record the result under gate G. Until then the site stays unverified.
+3. Website: done and verified on 2026-12-05 (gates G and H). Remaining owner action: make plain HTTP redirect to HTTPS (the site answered HTTP 200 without a redirect), and refresh the mirrored pages from `main` after this documentation change.
 
 ## Gate assessment history
 
@@ -88,16 +88,17 @@ Earlier assessments are kept. A new row is added for each reassessment.
 | --- | --- |
 | 2026-12-04 | A Open, B Open, C Passed, D Open, E Open, F Open, G Open, H Open, I Open, J Open. Gate C passed because every register entry was decided. |
 | 2026-12-05 | Rechecked against live evidence. A Open: CI is green on main `1c1ace5` but no release candidate exists. B Open: the framework and README were rewritten and still need a manual read at release. C Passed, unchanged: every register entry is decided. The owner's Decisions 1 and 2 (`docs/open-issues.md`, items 21 and 22) are pending and are not register entries. If the owner approves a license amendment, gate C reopens for that entry. D Open: no ownership evidence provided. E Open: no clearance. F Open: no legal review. G Open: no DNS. H Open: depends on G. I Open: no archive. J Open: no owner authorization. No gate was changed to Passed. |
+| 2026-12-05 (about 9:00 AM PST) | Website verified after the owner's designation. G Passed and H Passed for the draft text (evidence in the website verification record). A Open: no release candidate designated. B Open: documentation needs a final read. D Open: no ownership evidence. E Open: no trademark clearance. F Open: no legal review. I Open: an archive was built locally and is not published. J Open: no release authorization. C Passed, unchanged. |
 
 ## Release candidate and current evidence (2026-12-05)
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| Current main SHA | VERIFIED | `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4`, read from the GitHub API |
-| Current validation run | VERIFIED | Run 47490446599, success, workflow `validate`, job `validate` |
+| Current main SHA | VERIFIED | `898edbc74087062a112dddab3d00f845bcf7e2d6`, read from GitHub (`git ls-remote`) on 2026-12-05 about 9:00 AM PST. Historical: `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
+| Current validation run | VERIFIED | Run 47514306699 for `898edbc`, success, workflow `validate`, job `validate`. Historical: run 47490446599 for `1c1ace5` |
 | Actual release candidate SHA | NOT STARTED | None designated. The owner has not chosen a release candidate |
-| Website verification | BLOCKED | No DNS record for `license.novamail.store` |
-| Official download availability | PARTIAL | `raw.githubusercontent.com` serves the LICENSE with the same SHA-256 as the repository file, but it is not an official download location |
+| Website verification | VERIFIED | See the website verification record below (2026-12-05) |
+| Official download availability | VERIFIED | `https://license.novamail.store/nasl/LICENSE.txt` serves the LICENSE with the same SHA-256 as the repository file. `raw.githubusercontent.com` also matches |
 | Archive and checksum status | NOT STARTED | No release archive exists |
 | Ownership evidence | BLOCKED | None provided; owner declaration only |
 | Trademark evidence | BLOCKED | None provided |
@@ -106,3 +107,44 @@ Earlier assessments are kept. A new row is added for each reassessment.
 
 Technical completion (validator and CI) is separate from legal approval and
 release authorization. A green run proves none of the BLOCKED rows.
+
+## Security settings read from GitHub (2026-12-05, about 9:02 AM PST)
+
+Read from the repository settings pages while signed in as the owner, and from the public rulesets API. Nothing was changed.
+
+| Setting | State confirmed by GitHub | Note |
+| --- | --- | --- |
+| Branch ruleset `protect-main` | Active, 4 rules, targets the default branch, no bypass actors | Rules: deletion, non-fast-forward, pull request (0 approvals), required status check `validate` |
+| Tag ruleset | `protect-release-tags`, active, id 28823613, all tags, restrict creations, updates and deletions, block force pushes, no bypass actors (created 2026-12-05 about 9:15 AM PST; earlier at 9:02 AM none existed) | A tag cannot be created, moved or deleted until the owner changes the ruleset. Creation is a separate rule and is included |
+| Required reviewers and CODEOWNERS | 0 required approvals, code-owner review off | `.github/CODEOWNERS` is not enforced. No second reviewer exists and none was invented |
+| Default workflow permissions | Read repository contents and packages | `validate.yml` sets `contents: read` and `actions: read` |
+| Actions allowed | All actions and reusable workflows. Pinning to a full commit SHA is not required by the setting | The workflow pins its checkout action by commit SHA itself |
+| Fork pull request workflows | Approval required for first-time contributors | |
+| Actions may approve pull requests | No | |
+| Secret protection (secret scanning) | Enabled (the page offers "Disable") | |
+| Push protection | On | |
+| Dependabot alerts | Off | No dependencies are declared, so there is nothing to alert on, but the feature is not enabled |
+| Dependency graph | Off | |
+| Private vulnerability reporting | Not enabled (the page offers "Enable") | `SECURITY.md` describes the route in use |
+| Signed tags, release signing key | None exist. A signing process is documented as a procedure only | No key was created or tested |
+
+## Website verification record (2026-12-05)
+
+Verified by the engineering agent on 2026-12-05 from about 9:00 AM to 9:03 AM PST against `main` `898edbc74087062a112dddab3d00f845bcf7e2d6`. This record is current. The records dated 2026-12-04 and the early 2026-12-05 entries are historical. The owner designated https://license.novamail.store as the official licensing website on 2026-12-05. This is an engineering check, not legal review.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| DNS | PASSED | `license.novamail.store` resolved to Cloudflare addresses (`2606:4700:3030::6815:1fa4`, `2606:4700:3034::ac43:b248`) |
+| HTTPS | PASSED | HTTP/2 200 for `/` |
+| Certificate | PASSED | Subject `novamail.store`, subject alternative names include `license.novamail.store`, issuer Google Trust Services WE1, valid 2026-12-05 15:39:32 GMT to 2027-03-05 16:39:29 GMT |
+| Plain HTTP | PARTIAL | `http://license.novamail.store/` answered 200 and did not redirect to HTTPS. Owner action: enable the redirect |
+| Responses | PASSED | All 98 URLs in `/sitemap.xml` answered 200. `/nope` answered 404 |
+| Desktop and mobile rendering | PASSED | Screenshots of `/nasl/` at desktop width and at 390 px. At 390 px the page width equals the viewport width (no sideways scrolling) |
+| NASL landing page | PASSED | `/nasl/` shows version 1.0 (draft), commit `898edbc`, the SHA-256 below, legal review "Not done", OSI approved "No", SPDX "None" |
+| Canonical text and download | PASSED | `/nasl/LICENSE.txt`: 30754 bytes, `text/plain`, SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, `cmp` shows it is byte-identical to `LICENSE` at `898edbc` |
+| Published hashes | PASSED | `/verify.json` lists the same NASL SHA-256 and commit `898edbc` |
+| Version identification | PASSED | The page and the license text both say Version 1.0; the page labels it a draft |
+| Release archive | PARTIAL | A source archive for `898edbc` was built locally (`NASL-1.0-draft-898edbc.tar.gz`, SHA-256 `07f26e6191175049bd22dd6b5b82831d13943a1a6a197235fa64752c83b75819`). Its `LICENSE` matches. It is not published and no tag or release exists |
+| Mirror freshness | PARTIAL | The site mirrors repository documents from `898edbc`. Until it is rebuilt from `main`, the mirrored `README`, release readiness, audit and validation pages still carry the website wording from before the owner designated the site |
+
+The site is a Cloudflare Worker deployed by the owner's agent, not connected to Git, so each update is a manual redeploy. Owner of the follow-up: the owner.

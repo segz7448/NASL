@@ -26,6 +26,9 @@ never a license condition.
 | Example: a fork with modifications | [Framework Example B](support-and-enforcement-framework.md#4-forking-and-redistribution) |
 | Example: an attribution notice | [Framework Section 4, fork notice example](support-and-enforcement-framework.md#4-forking-and-redistribution) |
 | Example: a false ownership claim | [Framework Section 7, Example E](support-and-enforcement-framework.md#7-alleged-license-violations) |
+| Proposed false-ownership clause (not operative) | [Proposed clause and consequences](proposed-false-ownership-clause.md), pending the owner's Decision 1 and Decision 2 |
+| Round 13 self-audit | [Round 13 self-audit](self-audit-round-13.md), two audits of the final master directive work |
+| Official website, downloads and checksums | [Website verification record](release-readiness.md#website-verification-record-2026-12-05) |
 | Release and version history | [CHANGELOG](../CHANGELOG.md), [versioning policy](versioning.md) and [change report](change-report.md) |
 
 ## Choosing between NASL and NSAL, in short
