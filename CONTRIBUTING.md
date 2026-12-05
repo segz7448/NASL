@@ -30,6 +30,14 @@ keeps ownership. This project does not
 ask for, and does not claim, commercial relicensing rights over your
 contributions beyond the public license.
 
+## Voluntary sharing with contributors
+
+The owner has supplied a voluntary pool provision, recorded in
+[docs/contributor-pool.md](docs/contributor-pool.md). It is
+voluntary: it creates no royalty, guaranteed payment or entitlement, and it
+does not change the license grant, the commercial permissions in the license
+or Section 5. Contributions to this project stay under NASL.
+
 ## What will not be accepted
 
 - Changes that restrict the permissive permissions NASL is designed to

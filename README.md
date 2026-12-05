@@ -319,7 +319,8 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Proposed false-ownership clause](docs/proposed-false-ownership-clause.md) | Exact proposed wording and consequences for the owner's approval. Not operative |
 | [Self-audit, round 12](docs/self-audit-round-12.md) | Two independent self-audits of the second master correction |
 | [Legal review status](docs/legal-review-status.md) | The attorney review is recorded as completed (owner-stated) |
-| [Contributor provisions status](docs/contributor-provisions-status.md) | What Section 5 says, and the contributor items with no approved text (Blocked by missing source material) |
+| [Contributor provisions status](docs/contributor-provisions-status.md) | NASL keeps its existing license and contribution model; how the voluntary pool relates to it; definitions still missing (Blocked by missing source material) |
+| [Voluntary contributor pool](docs/contributor-pool.md) | The owner's revised voluntary pool wording, recorded verbatim, separate from `LICENSE` |
 | [RC5 release notes](docs/release-notes-1.0-rc5.md) | What NASL 1.0 RC5 contains and its artifacts. Prepared but not published |
 | [Self-audit, RC5](docs/self-audit-rc5.md) | Two audits of the RC5 work |
 | [Self-audit, round 13](docs/self-audit-round-13.md) | Two self-audits of the final master directive work |

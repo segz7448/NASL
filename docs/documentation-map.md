@@ -28,7 +28,8 @@ never a license condition.
 | Example: a false ownership claim | [Framework Section 7, Example E](support-and-enforcement-framework.md#7-alleged-license-violations) |
 | Proposed false-ownership clause (not operative) | [Proposed clause and consequences](proposed-false-ownership-clause.md), pending the owner's Decision 1 and Decision 2 |
 | Legal review status | [Legal review status](legal-review-status.md), the attorney review recorded as completed (owner-stated) |
-| Contributor provisions | [Contributor provisions status](contributor-provisions-status.md), Section 5 today and the items with no approved text |
+| Contributor provisions | [Contributor provisions status](contributor-provisions-status.md), the owner's decision that NASL keeps its existing license, and the pool definitions still missing |
+| Voluntary sharing pool text | [Voluntary contributor income-sharing pool](contributor-pool.md), the owner's wording recorded verbatim, a separate document outside `LICENSE` |
 | RC5 release notes | [RC5 release notes](release-notes-1.0-rc5.md), contents and artifacts, prepared but not published |
 | RC5 self-audit | [RC5 self-audit](self-audit-rc5.md), two audits of the RC5 work |
 | Round 13 self-audit | [Round 13 self-audit](self-audit-round-13.md), two audits of the final master directive work |

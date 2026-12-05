@@ -29,6 +29,18 @@ Candidate: NASL 1.0 RC5 on top of main `a011a135ad17531edb0afe28bf7f3780fbdd7a6e
 | History kept? | The 1.0 draft changelog heading and all earlier entries remain. Legal review documents carry historical banners and were not deleted. |
 | Claim of publication, tag or release? | None. The validator fails if RC5 is called published, released, final or stable. 0 tags and 0 releases. |
 
+## Round 15 addendum (owner-supplied contributor text)
+
+- The owner's wording was copied byte for byte from the supplied files into `docs/contributor-pool.md` by a program, not retyped, and checked against the source text.
+- `LICENSE` was not edited (SHA-256 unchanged). No definition of eligible licensing income, qualifying contribution records or the allocation method was invented. The revised pool text replaced the earlier one; the earlier text is kept as marked history.
+- Conflicts with `LICENSE` Sections 2 and 5 are listed in `docs/contributor-provisions-status.md`, with no operative change made.
+
+## Round 16 addendum (owner decision)
+
+- The owner decided that NASL keeps its existing license and contribution model. The noncommercial-only terms are marked not applied; the earlier pool text is marked superseded. Both are kept unchanged and byte for byte.
+- `LICENSE` SHA-256 is unchanged. Search of `LICENSE`, README and FAQ shows no new payment duty and no restriction of a commercial permission. The pool is described as voluntary, as the owner's text says.
+- No definition of eligible licensing income, the allocation method, qualifying contribution records or distribution rules was invented.
+
 ## Limits
 
 The attorney review is owner-stated. This audit did not verify it and the repository holds no opinion, name or date. Contributor provisions are Blocked by missing source material. The website still needs a redeploy after the merge.
