@@ -32,7 +32,7 @@ Legal impact: none. No license text changed. Release impact: none; gates unchang
 | Accidental license change | `git diff -- LICENSE` is empty; hash matches |
 | NSAL touched | No NSAL path in the diff |
 | Inventory complete | 47 tracked files at base plus 2 new files; inventory check passes |
-| Settings | Re-read live: ruleset `protect-main` active; no tag ruleset. Recommendations recorded, NOT applied |
+| Settings | Re-read live: ruleset `protect-main` active; no tag ruleset (historical, a tag ruleset was added in round 13). Recommendations recorded, NOT applied |
 
 Audit 2 found no further defect beyond those in Audit 1. Limits: the online `ci` target was exercised by fixtures, and the live run covered only `current-main`. A GitHub run of the new workflow can only exist after publication (NOT STARTED).
 

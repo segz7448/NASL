@@ -6,7 +6,7 @@ approval, and nothing here claims legal review has occurred.
 
 ## 1. What runs
 
-- `tools/validate.sh` runs 145 checks. It calls `tools/validate_extra.py`
+- `tools/validate.sh` runs 148 checks. It calls `tools/validate_extra.py`
   for the wording checks that need more than a one-line `grep`.
 - `tools/test-validate.sh` runs regression tests for the validator. For
   each deliberate defect (a negative fixture) it copies the repository to
@@ -42,6 +42,7 @@ approval, and nothing here claims legal review has occurred.
 | NSAL and placeholders | `LICENSE` has no NSAL or source-available wording. The adopter placeholder appears exactly twice in `LICENSE`. The owner placeholder no longer appears there; only historical records may quote it. |
 | Support framework | The support and enforcement framework document has all fourteen required sections, the NASL/NSAL attribution comparison citing the license sections, the five worked examples, the ownership illustration, the support request template, the Classification column, the labels that separate license conditions from guidance, the pending owner decisions, no promise that Nova investigates, contacts alleged violators or enforces for adopters, the statement that Nova does not provide legal representation, the practical lawyer-request procedure through the repository's issue templates and the SECURITY.md route, and no invented contact address. |
 | Documentation map | `docs/documentation-map.md` lists every required guide, procedure and example, the README links it, and its links and anchors resolve. |
+| Website record | `docs/release-readiness.md` has a dated website verification record with the real `LICENSE` SHA-256, a full main commit, every required row with an allowed status, and no document presents the old no-DNS state as current. With `NASL_ONLINE_SITE=1` it also downloads the deployed license and compares it byte for byte. That online step is not part of the default CI run, so a license amendment can merge before the site copy is updated. Run it before a release. |
 | Documentation | This file states the real number of checks. |
 
 ## 3. What the checks cannot prove
@@ -66,10 +67,13 @@ Matters that need manual review are tracked in
   sources: the Apache text matched apache.org byte for byte (same
   SHA-256); the MIT text matches the OSI and SPDX wording, differing
   only in typographic quote characters, as published on the OSI page.
-- The website `https://license.novamail.store` is the owner's intended
-  address. The validator does not test the network. A manual check on
-  2026-12-04 found no DNS record for it, so it is unverified
-  (`docs/release-readiness.md`, gate G).
+- The website `https://license.novamail.store` is the official licensing
+  website designated by the owner on 2026-12-05. The default validator run
+  does not test the network. A manual check on 2026-12-05 verified DNS, HTTPS,
+  the certificate, the pages and a byte-identical `LICENSE` download (record
+  in `docs/release-readiness.md`, gates G and H). Historical: a check on
+  2026-12-04 found no DNS record. `NASL_ONLINE_SITE=1 bash tools/validate.sh`
+  repeats the download comparison.
 - The workflow's checkout action was verified against the action's
   published release (v7.0.1, Node 24) before pinning its commit.
 
