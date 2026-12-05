@@ -16,7 +16,7 @@ Unacceptable behavior:
 
 - Harassment, personal attacks, or discrimination of any kind.
 - Presenting legal conclusions as settled when they are not.
-- Misrepresenting NASL as MIT, Apache, OSI-approved, or SPDX-registered.
+- Misrepresenting NASL as MIT or Apache.
 
 ## Enforcement
 

@@ -1,10 +1,14 @@
 # Changelog
 
 All notable changes to the NASL project are recorded here. The release
-lifecycle (draft, owner-reviewed draft, legal-review candidate, legally
-reviewed candidate, owner-approved release, official NASL release) is
+lifecycle (draft, owner-reviewed draft, legal-review candidate, attorney-reviewed
+release candidate, owner-approved release, official NASL release) is
 defined in `docs/versioning.md`. Nothing on this page is an official
 release.
+
+## 1.0 RC5 - release candidate, not published (2026-12-05)
+
+- Round 14 (owner-assigned RC5 directive, 2026-12-05): NASL 1.0 RC5 prepared. The attorney review is recorded as completed and passed, as an owner-stated project milestone (`docs/legal-review-status.md`); every statement that called it pending, required or not done was updated, and the earlier working documents are kept with a historical note. The identifiers OSI and SPDX were removed from the README, FAQ, comparison, contributor files, pull request template, validator and tests. `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`), so the license text stays Version 1.0. Contributor terms: no approved text for noncommercial-only contributor terms or for a voluntary 10% sharing pool exists in the repository, so none was written; the gap is recorded as Blocked by missing source material in `docs/contributor-provisions-status.md`. New files: `docs/legal-review-status.md`, `docs/contributor-provisions-status.md`, `docs/release-notes-1.0-rc5.md`, `docs/self-audit-rc5.md`. New validator checks for the legal-review record, the identifier removal, RC5 consistency and the contributor-text guard. Prepared but not published: no tag, no release.
 
 ## Final master directive - 2026-12-05 (draft, not released)
 
