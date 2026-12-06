@@ -21,7 +21,7 @@ and an earlier state never proves a later one.
 1. **Draft.** Working text. Not approved by anyone. Current state of
    NASL 1.0.
 2. **Owner-reviewed draft.** The project owner reviewed the draft.
-3. **Legal-review candidate.** Sent to a licensed attorney. Completed.
+3. **Legal-review candidate.** Sent to a licensed attorney (Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). Completed.
 4. **Attorney-reviewed release candidate.** The owner states the attorney
    review is complete and passed. Recorded in `docs/legal-review-status.md`.
    NASL 1.0 RC5 is at this state.
