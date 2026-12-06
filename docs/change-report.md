@@ -7,9 +7,22 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 27 (2026-12-06): master correction directive, NASL half
+
+Changes on top of main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 26, PR #23). `LICENSE` is unchanged (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`). No tag, release asset or release body was touched. The released text at `nasl-1.0` (`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) is unchanged.
+
+- NASL-01 and NASL-04: `docs/versioning.md` lifecycle rewritten (eight states, a current-state table, post-release maintenance and future-version states). NASL 1.0 is an official release, not a draft. `LICENSE` on `main` is recorded as a post-release change that is not part of the release, with the one-sentence difference stated; the attorney review is not extended to it. The version identity is an open owner decision (`docs/open-issues.md` item 31). No version number is invented.
+- NASL-02: the GitHub release body is not edited (needs the owner's authenticator step). The dated post-release note to add is in `docs/release-body-post-release-note.md`.
+- NASL-03: website read on 2026-12-06 16:03 UTC (`docs/release-readiness.md`, website record). `/nasl/LICENSE.txt` serves the `main` text. README no longer says no website copy is verified.
+- NASL-05: `tools/occurrence-register.py` generates `docs/file-inventory.md` (every file), `docs/occurrence-register.md` and `docs/occurrence-register.json` (every occurrence of the directive's 29 terms with file, line, wording, class and resolution). The Round 26 report's 58-file scan excluded four files; all files are now accounted for.
+- NASL-06: `docs/validation.md` separates the automated validator from the independent verification (VER-002).
+- NASL-07: `tools/test-validate.sh`: the backtick in the duplicate-record fixture was expanded by the shell (`0000...: command not found`) and is escaped; `eval` is gone; every mutation must exit 0, print no shell error and change the copy, or the test fails as MUTATION NOT APPLIED; four harness self-tests added.
+- NASL-08: `docs/release-readiness.md`: gate ledger for A to J, post-release maintenance section, stale website, redirect and tag-ruleset steps reconciled. Gate B is not retroactively passed.
+- Validator: four new checks (169 in total): file inventory coverage, version identity with recomputed checksums, validation scope, gate ledger. The generated register is verified in CI by `tools/occurrence-register.py --verify`.
+
 ## Round 26 (2026-12-06): ownership, Decision 5, legal and trademark reconciliation, enforcement
 
-Changes on top of main `9469d0dd954db5fbed5734a19c4d71dc2605271b` (Round 25, PR #22). `LICENSE` is unchanged. No tag or release was touched.
+Changes on top of main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 25, PR #22). `LICENSE` is unchanged. No tag or release was touched.
 
 - `docs/ownership-verification.md` rewritten: every evidence row is Verified on the owner's statement of 2026-12-05, each with an evidence location (held by the owner, not stored in the repository), verifier and date. The unresolved and "not established" wording is gone. Decision 5 is resolved.
 - `docs/open-issues.md` (intro, items 1, 3, 24 and register row 24), `docs/project-governance.md` (roles and organizational information), `README.md` and `docs/legal-review-checklist.md` synchronized with it.
@@ -22,22 +35,22 @@ Changes on top of main `9469d0dd954db5fbed5734a19c4d71dc2605271b` (Round 25, PR 
 
 ## Current verification
 
-This record is the verified state of Round 25 main (the base of Round 26). Round 26 changes are listed in the section above and become part of main when PR for Round 26 merges.
+This record is the verified state of Round 26 main (the base of Round 27). Round 27 changes are listed in the section above and become part of main when the Round 27 pull request merges.
 
-Verified main commit: `9469d0dd954db5fbed5734a19c4d71dc2605271b` (PR #22, Round 25, squash merge). The successful CI run on that commit (run 47635003982, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 2:35 AM PST). The counts below are those carried from the Round 24 record and the Round 25 fixtures; the Round 26 pull request re-runs both tools.
+Verified main commit: `ea0967f86cc3fb856b041d126477e68fe2ae375b` (PR #23, Round 26, squash merge). The successful CI run on that commit (run 47643500306, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 8:02 AM PST). The counts below are those reported by the Round 26 pull request and recorded by its author. The run's own log was not re-read in Round 27; the status and conclusion above were read from the API.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `9469d0dd954db5fbed5734a19c4d71dc2605271b` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47635003982> |
-| CI commit | `9469d0dd954db5fbed5734a19c4d71dc2605271b` |
+| Main commit | `ea0967f86cc3fb856b041d126477e68fe2ae375b` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47643500306> |
+| CI commit | `ea0967f86cc3fb856b041d126477e68fe2ae375b` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
-| Repository validation | `162/162` |
-| Regression tests | `259/259` |
-| Tracked files | `58` |
+| Repository validation | `165/165` |
+| Regression tests | `276/276` |
+| Tracked files | `62` |
 | Tags | `1` |
 | Releases | `1` |
 | Main ruleset | `protect-main` (active) |
