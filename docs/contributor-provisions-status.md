@@ -1,6 +1,6 @@
-# Contributor provisions status (RC5)
+# Contributor provisions status
 
-Status: **owner decision recorded (2026-12-05, phonemsg-01M941JW77DCJ8YBESDHK89HZ1).** NASL keeps its existing license and contribution model. The earlier noncommercial-only contributor terms are not applied. The owner's revised voluntary pool (a 10% aggregate maximum, no individual monetary cap, a six-month sharing period) applies to NASL as a separate document, [contributor-pool.md](contributor-pool.md), without overriding anything in `LICENSE`. `LICENSE` is unchanged. Still **Blocked by missing source material**: the definitions the pool text relies on (section 4). Nothing was written to stand in for them.
+Status: **owner decision recorded (2026-12-05, phonemsg-01M941JW77DCJ8YBESDHK89HZ1).** NASL keeps its existing license and contribution model. The earlier noncommercial-only contributor terms are not applied. The owner's revised voluntary pool (a 10% aggregate maximum, no individual monetary cap, a six-month sharing period) applies to NASL as a separate document, [contributor-pool.md](contributor-pool.md), without overriding anything in `LICENSE`. `LICENSE` is unchanged. Still **open owner decisions** (no definition supplied): the definitions the pool text relies on (section 4). Nothing was written to stand in for them.
 
 ## 1. What the repository text says
 
@@ -29,7 +29,7 @@ Status: **owner decision recorded (2026-12-05, phonemsg-01M941JW77DCJ8YBESDHK89H
 
 One wording point for the owner: "Licensor or rights holder" is wider than the "Licensor" that `LICENSE` Section 1 defines, and no definition of "rights holder" was supplied. It does not conflict, since the pool is voluntary and outside `LICENSE`, but it leaves open who may elect a pool for a project that uses NASL. The text also says a pool "shall not exceed" 10%. It does not say what happens to a pool below 10%.
 
-## 4. Still Blocked by missing source material
+## 4. Open owner decisions: definitions not supplied (formerly labeled "Blocked by missing source material")
 
 | Missing item | Needed by | Where it would go |
 | --- | --- | --- |

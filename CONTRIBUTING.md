@@ -1,7 +1,6 @@
 # Contributing to the NASL project
 
-NASL 1.0 is a draft. It has not been tagged, published, or officially
-released. A pull request alone cannot change the official license: any
+NASL 1.0 is released (tag `nasl-1.0`). A pull request alone cannot change the official license: any
 change to the legal terms needs explicit project owner approval and a
 version decision (`docs/versioning.md`, `docs/project-governance.md`).
 

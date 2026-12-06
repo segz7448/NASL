@@ -9,20 +9,20 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `45198fc66df538fef703787de3866a9f73d649c4` (PR #17, Round 20, squash merge). State verified 2026-12-05 (about 9:10 PM PST, after the release was published) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (153 checks, 238 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `476f923e900539d6def6e664612697314420bfc7` (PR #18, Round 21, squash merge). State verified 2026-12-05 (about 10:30 PM PST, after the release was published) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (162 checks, 259 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `45198fc66df538fef703787de3866a9f73d649c4` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47602724331> |
-| CI commit | `45198fc66df538fef703787de3866a9f73d649c4` |
+| Main commit | `476f923e900539d6def6e664612697314420bfc7` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47614671876> |
+| CI commit | `476f923e900539d6def6e664612697314420bfc7` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
-| Repository validation | `153/153` |
-| Regression tests | `238/238` |
-| Tracked files | `56` |
+| Repository validation | `162/162` |
+| Regression tests | `259/259` |
+| Tracked files | `57` |
 | Tags | `1` |
 | Releases | `1` |
 | Main ruleset | `protect-main` (active) |
@@ -34,6 +34,7 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ### Historical records (superseded)
 
+- Historical main commit 45198fc66df538fef703787de3866a9f73d649c4 (PR #17, Round 20). Its run, 47602724331, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 20690fb6f416d4d32c7600bf82b87ba9934ddc7a (PR #12, NASL 1.0 RC5). Its run, 47560670580, completed with success (job `validate`). At that commit: 153 checks, 238 regression tests, 55 tracked files. Superseded by the record above.
 - Historical main commit 898edbc74087062a112dddab3d00f845bcf7e2d6 (PR #10, NASL round 12). Its run, 47514306699, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4 (PR #9, NASL round 11). Its run, 47490446599, completed with success (job `validate`). At that commit: 142 checks, 47 tracked files. Superseded by the record above.
@@ -46,9 +47,11 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ## Documentation sync after review
 
+Round 22 (post-release audit, 2026-12-05): see `docs/FINAL-POST-RELEASE-AUDIT.md`. Stale status text was corrected, the verification record moved to main `476f923e900539d6def6e664612697314420bfc7` (PR #18, CI run 47614671876), and `LICENSE`, the tag `nasl-1.0` and the release assets were not changed.
+
 Round 21 (post-release synchronization, 2026-12-05): the 1.0 release was published. Tag `nasl-1.0` points to `45198fc66df538fef703787de3866a9f73d649c4` and the release "NASL 1.0" carries `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS`. The tag ruleset was disabled to create the tag and set back to active. The README, readiness record, versioning, adoption guide, release notes and documentation map now say so. Public announcement is not done.
 
-Round 20 (README and status wording, 2026-12-05): the README status line, status row and license-text row, the adoption guide, versioning, readiness and legal-review status no longer describe NASL 1.0 as a release candidate; they say it is owner-approved for release and name RC5 as the earlier candidate. RC5 records, release notes and history are unchanged. The verification record is synced to main `45198fc66df538fef703787de3866a9f73d649c4` (PR #16, CI run 47602724331, success). `LICENSE` is unchanged. No tag or release exists yet.
+Round 20 (README and status wording, 2026-12-05): the README status line, status row and license-text row, the adoption guide, versioning, readiness and legal-review status no longer describe NASL 1.0 as a release candidate; they say it is owner-approved for release and name RC5 as the earlier candidate. RC5 records, release notes and history are unchanged. The verification record is synced to main `459eee8f1daa4dc70a5fa3895c5a917333004950` (PR #16, CI historical run 47594564477, success). `LICENSE` is unchanged. No tag or release exists yet.
 
 Round 19 (release preparation, 2026-12-05): recorded the owner's go-ahead (voice message `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`, owner-stated) as gate J Passed, and the owner's acceptance of checksum-only integrity with no signature (`phonemsg-01M94C6MHWA78XZWJC9FQRGTK5`). Ownership evidence and release authorization rows of the evidence table updated. Added `docs/release-notes-1.0.md`. Tag `nasl-1.0`, release title "NASL 1.0". `LICENSE` is unchanged and already carries no RC label. Gate I stays open until the archive and `SHA256SUMS` are built from the release commit and published. No tag or release exists yet.
 

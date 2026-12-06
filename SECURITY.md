@@ -27,4 +27,4 @@ explicit project owner approval (`docs/project-governance.md`).
 ## Response
 
 The project owner gives security reports priority review. There is no
-formal response-time commitment while the project is a draft.
+formal response-time commitment.

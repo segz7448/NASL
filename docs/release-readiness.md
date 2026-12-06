@@ -106,7 +106,7 @@ Earlier assessments are kept. A new row is added for each reassessment.
 | Release authorization | GIVEN (owner-stated) | `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`; the tag `nasl-1.0` was created on `45198fc66df538fef703787de3866a9f73d649c4` and the release published on 2026-12-05 |
 
 Technical completion (validator and CI) is separate from legal approval and
-release authorization. A green run proves none of the BLOCKED rows.
+release authorization. A green run proves none of the owner-stated rows.
 
 ## Security settings read from GitHub (2026-12-05, about 9:02 AM PST)
 
@@ -128,9 +128,26 @@ Read from the repository settings pages while signed in as the owner, and from t
 | Private vulnerability reporting | Not enabled (the page offers "Enable") | `SECURITY.md` describes the route in use |
 | Signed tags, release signing key | None exist. A signing process is documented as a procedure only | No key was created or tested |
 
+## Website verification record (2026-12-05, about 10:30 PM PST, post-release)
+
+Read by direct requests (curl) to https://license.novamail.store at about 10:32 PM PST, from the workspace. This is an engineering check, not legal review.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Pages | PASSED | `/`, `/nasl/`, `/nsal/`, `/announcements/`, `/verify.json`, `/sitemap.xml` answered 200. All 117 URLs in `/sitemap.xml` answered 200 |
+| Plain HTTP | PASSED | `http://license.novamail.store/nasl/` answered `301 Moved Permanently` |
+| NASL text | PASSED | `/nasl/LICENSE.txt`: 200, `text/plain`, 30754 bytes, SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, equal to `LICENSE` at the tag `nasl-1.0` |
+| Published hashes | PASSED | `/verify.json` lists NASL commit `45198fc66df538fef703787de3866a9f73d649c4` and the same NASL SHA-256 |
+| Announcement | PASSED (present) | `/announcements/` carries a release announcement for NASL 1.0 and NSAL 1.0 |
+| Release archive link | NOT PRESENT | The site links `LICENSE.txt` and `verify.json`. It does not link `NASL-1.0.tar.gz`. The archive is a GitHub release asset only |
+| Mirror freshness | PARTIAL | The `/nasl/` page mirrors the README from before the release (it still says the tag and release do not exist). The mirror must be rebuilt from `main` after the documentation sync of this round |
+| Not checked | NOT CHECKED | Certificate details, desktop and mobile rendering were not re-run in this record |
+
+The NSAL text served by the site is outside this repository's record.
+
 ## Website verification update (2026-12-05, about 3:24 PM PST)
 
-Read by the engineering agent from the public site after the site was redeployed from main `e26eeb5` (Worker version 6921df8e, reported by the agent that deployed it). This update is current. The record below it was made against main `898edbc` and is historical.
+Read by the engineering agent from the public site after the site was redeployed from main `e26eeb5` (Worker version 6921df8e, reported by the agent that deployed it). Historical: superseded by the record dated 2026-12-05 about 10:30 PM PST above. The record below it was made against main `898edbc` and is also historical.
 
 | Check | Result | Evidence |
 | --- | --- | --- |
@@ -141,7 +158,7 @@ Read by the engineering agent from the public site after the site was redeployed
 
 ## Website verification record (2026-12-05)
 
-Verified by the engineering agent on 2026-12-05 from about 9:00 AM to 9:03 AM PST against `main` `898edbc74087062a112dddab3d00f845bcf7e2d6`. This record is current. The records dated 2026-12-04 and the early 2026-12-05 entries are historical. The owner designated https://license.novamail.store as the official licensing website on 2026-12-05. This is an engineering check, not legal review.
+Verified by the engineering agent on 2026-12-05 from about 9:00 AM to 9:03 AM PST against `main` `898edbc74087062a112dddab3d00f845bcf7e2d6`. Historical: superseded by the record dated 2026-12-05 about 10:30 PM PST. The records dated 2026-12-04 and the early 2026-12-05 entries are historical. The owner designated https://license.novamail.store as the official licensing website on 2026-12-05. This is an engineering check, not legal review.
 
 | Check | Result | Evidence |
 | --- | --- | --- |

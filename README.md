@@ -33,7 +33,7 @@ as "NASL, Version 1.0". It is created for **Nova**.
 - [Examples](#examples)
 - [Reporting a defect](#reporting-a-defect)
 - [Questions and comparison](#questions-and-comparison)
-- [Required before an official release](#required-before-an-official-release)
+- [Release requirements](#release-requirements)
 - [Patent provisions, termination, warranty, liability](#patent-provisions-termination-warranty-liability)
 - [Ownership and contributions](#ownership-and-contributions)
 - [Contributing and governance](#contributing-and-governance)
@@ -73,7 +73,7 @@ replace it.
 
 | Area | State |
 | --- | --- |
-| Drafting | Complete for the current draft. Open drafting questions are recorded in [Open issues](docs/open-issues.md). |
+| Drafting | Complete for NASL 1.0 as released. Open owner decisions are recorded in [Open issues](docs/open-issues.md). |
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
 | Ownership verification | **Not independently verified.** The owner declared Nova Inc. as copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. No address, registration number or ownership evidence has been established ([ownership verification](docs/ownership-verification.md)). |
 | Attorney legal review | **Completed and passed** (project milestone as stated by the owner; completion date 2026-12-05, owner-stated, not independently verified). Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified). The repository holds no review document. See [legal review status](docs/legal-review-status.md). |
@@ -191,8 +191,8 @@ What must be confirmed before official publication is listed in
    the official licensing website (https://license.novamail.store/nasl/LICENSE.txt).
    On 2026-12-05 the website file was byte-identical to `LICENSE` (same
    SHA-256, see [release readiness](docs/release-readiness.md)). The
-   controlling text is the `LICENSE` file on `main`. Do not treat the
-   current draft as final until a release is announced.
+   controlling text is the `LICENSE` file on `main`. The
+   released text is the `LICENSE` at the tag `nasl-1.0`.
 2. **Include it unchanged.** Put the complete `LICENSE` text in your
    project root. Do not edit operative provisions.
 3. **Fill in your own copyright line.** Replace `[YEAR]` and
@@ -266,9 +266,9 @@ a project owner's lawyer can ask Nova for official licensing documents. The
 example lives. NASL is its own text. It is not MIT, not Apache 2.0, and not
 a dual license.
 
-## Required before an official release
+## Release requirements
 
-Independent ownership evidence, a trademark clearance, a verified website and canonical download, archive
+The requirements recorded for the 1.0 release were: independent ownership evidence, a trademark clearance, a verified website and canonical download, archive
 checksums, and the owner's written authorization. Each is a gate in the
 [release readiness](docs/release-readiness.md) checklist. The license decisions, including governing law (Delaware, Section 12), were made by the owner and are in the [decision register](docs/decision-register.md). The attorney review is recorded as complete ([legal review status](docs/legal-review-status.md)). Enforceability in a court is never guaranteed by any document.
 
@@ -319,10 +319,10 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Proposed false-ownership clause](docs/proposed-false-ownership-clause.md) | Exact proposed wording and consequences for the owner's approval. Not operative |
 | [Self-audit, round 12](docs/self-audit-round-12.md) | Two independent self-audits of the second master correction |
 | [Legal review status](docs/legal-review-status.md) | The attorney review is recorded as completed (owner-stated) |
-| [Contributor provisions status](docs/contributor-provisions-status.md) | NASL keeps its existing license and contribution model; how the voluntary pool relates to it; definitions still missing (Blocked by missing source material) |
+| [Contributor provisions status](docs/contributor-provisions-status.md) | NASL keeps its existing license and contribution model; how the voluntary pool relates to it; definitions not supplied (open owner decisions) |
 | [Voluntary contributor pool](docs/contributor-pool.md) | The owner's revised voluntary pool wording, recorded verbatim, separate from `LICENSE` |
 | [NASL 1.0 release notes](docs/release-notes-1.0.md) | What NASL 1.0 contains, its integrity information and where it is published |
-| [RC5 release notes](docs/release-notes-1.0-rc5.md) | What NASL 1.0 RC5 contains and its artifacts. Prepared but not published |
+| [RC5 release notes](docs/release-notes-1.0-rc5.md) | Historical: what the RC5 release candidate contained. RC5 was prepared and never published as a release; NASL 1.0 superseded it |
 | [Self-audit, RC5](docs/self-audit-rc5.md) | Two audits of the RC5 work |
 | [Self-audit, round 13](docs/self-audit-round-13.md) | Two self-audits of the final master directive work |
 | [License comparison](docs/comparison.md) | Drafting lineage from MIT and Apache 2.0 |

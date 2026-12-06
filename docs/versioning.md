@@ -36,6 +36,6 @@ Changes of state are recorded in `CHANGELOG.md`.
 
 ## Current status
 
-NASL 1.0 is owner-approved for release. The license text itself is
+NASL 1.0 was owner-approved and is now released. The license text itself is
 Version 1.0 and carries no RC label. RC5 was the repository and
 documentation release candidate. NASL 1.0 is released: tag `nasl-1.0` on commit `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0" (2026-12-05).

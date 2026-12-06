@@ -141,8 +141,8 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     consequences are prepared in
     [the proposed clause](proposed-false-ownership-clause.md) for the owner's
     approval. It is not operative and `LICENSE` is unchanged. Release impact:
-    does not block a draft release of the current text, but a later amendment
-    would change the text.
+    none for NASL 1.0 as released; a later amendment would be a new version
+    decision.
 22. **Decision 2: attribution scope.** Should attribution requirements apply
     to (a) every fork and redistribution, (b) unmodified and modified
     versions with different notice requirements, or (c) only the notices and
@@ -182,17 +182,18 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     (301) and the site was redeployed from `main` (`/verify.json` names
     commit `e26eeb5`; `/nasl/LICENSE.txt` is byte-identical to `LICENSE`),
     verified by direct requests about 3:24 PM PST (item 30).
-    Release impact: gates G and H are Passed for the draft text.
+    Release impact: gates G and H were Passed when recorded (historical wording: "draft text" meant the text before release).
 27. **Decision 8: release authorization.** Has the owner explicitly
-    authorized publication of each license version? No. Nothing is published.
-    Status: BLOCKED. Release impact: gate J.
+    authorized publication of NASL 1.0? Yes (owner-stated, `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`,
+    2026-12-05). The 1.0 release was published the same day (tag `nasl-1.0`).
+    Status: RESOLVED. Release impact: gate J Passed.
 28. **Confidential channel for lawyer requests.** The lawyer-request
     procedure uses public GitHub issues. No private channel is verified: the
     repository owner's public GitHub profile lists no email address. The
     owner stated on 2026-12-05 that the official licensing contact is
     osh@novamail.store; delivery was not tested and no mail was sent. The
     framework (Section 10) now names it for requests for official documents.
-    Confidential handling stays BLOCKED until the owner confirms in writing
+    Confidential handling stays an open owner decision until the owner confirms in writing
     that the mailbox may receive confidential requests, and `SECURITY.md`
     records the route.
 29. **Nova's standing under the display condition.** The framework describes
@@ -209,7 +210,7 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     Historical: earlier on 2026-12-05 plain HTTP answered 200 with no
     redirect to HTTPS and the mirrored pages carried the website wording
     from before the designation. Status: RESOLVED. Release impact: none
-    for the draft text; gates G and H must be re-checked at release time.
+    at the time recorded (the text then was a draft). Gates G and H were re-checked after release (`docs/release-readiness.md`).
 
 ## Issue register
 
@@ -245,7 +246,7 @@ text is in the numbered entries above.
 | 24 | Decision 5, ownership evidence | Ownership evidence | Not provided | Owner decision | Open | none provided | Gate D (Passed, owner-stated) |
 | 25 | Decision 6, trademark clearance | Trademark | Owner stated clearance done 2026-12-05 | none | Resolved (owner-stated, not independently verified) | `docs/trademark-review.md` | Gate E Passed (owner-stated) |
 | 26 | Decision 7, website and canonical distribution | Website | Owner designated https://license.novamail.store on 2026-12-05 | Owner confirms the `LICENSE` on `main` stays controlling | Resolved for the location | website verification record | Gates G, H Passed |
-| 27 | Decision 8, release authorization | Release | Not given | Owner authorizes in writing | Blocked | none | Gate J |
-| 28 | Confidential handling for lawyer requests | Documentation | Owner stated the official licensing contact osh@novamail.store (2026-12-05) | Owner confirms whether it may receive confidential requests | Blocked for confidential handling only | delivery not tested; public profile lists no email | None for a draft |
+| 27 | Decision 8, release authorization | Release | Given 2026-12-05 (owner-stated, `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`) | none | Resolved (owner-stated) | tag `nasl-1.0` and the GitHub release | Gate J Passed |
+| 28 | Confidential handling for lawyer requests | Documentation | Owner stated the official licensing contact osh@novamail.store (2026-12-05) | Owner confirms whether it may receive confidential requests | Open owner decision (confidential handling only) | delivery not tested; public profile lists no email | None for NASL 1.0 as released |
 | 29 | Nova's standing under the display condition | Documentation | none | none | Not established by the LICENSE text, no claim made | LICENSE Section 4(e) text | none |
-| 30 | Plain HTTP redirect to HTTPS and redeploy of the site from `main` (historical: plain HTTP answered 200 with no redirect and the mirror carried earlier wording) | Website | none | none (both completed 2026-12-05, verified by direct requests) | Resolved 2026-12-05 | website verification update record | None for the draft text |
+| 30 | Plain HTTP redirect to HTTPS and redeploy of the site from `main` (historical: plain HTTP answered 200 with no redirect and the mirror carried earlier wording) | Website | none | none (both completed 2026-12-05, verified by direct requests) | Resolved 2026-12-05 | website verification update record | None for NASL 1.0 as released |

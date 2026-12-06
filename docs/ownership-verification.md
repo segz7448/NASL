@@ -81,7 +81,7 @@ evidence of ownership.
 | Brand owner (Nova, NASL) | Not confirmed | Not established |
 | GitHub repository maintainer | The account `segz7448` owns the repository on GitHub | Establishes repository access only, not copyright |
 
-Release stays blocked while any of the evidence above is missing. The
+The owner authorized and made the NASL 1.0 release on the owner's statement that the legal process is complete (owner-stated, not independently verified). The independent evidence above is not held in this repository. It is recorded as an open owner decision (Decision 5), not as a release blocker. The
 owner's declaration names Nova Inc. in the `LICENSE` notice. It does not
 replace the evidence above.
 

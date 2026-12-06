@@ -9,7 +9,7 @@ How the pool relates to `LICENSE` (details in [contributor-provisions-status.md]
 - The pool is voluntary. Section 5 of the text says no pool, distribution or payment is required, and Section 6 says it does not amend the underlying license grant or alter a separate agreement. So `LICENSE` Section 2 ("no mandatory payment conditions") and Section 5 (contributions under the License, without additional terms) stay true.
 - Nothing here adds a duty for anyone who uses, copies, modifies or distributes the Work.
 - Part 1 is the current text. Part 2 and Part 3 are kept as history and are **not in effect**.
-- Three terms in Part 1 are not defined anywhere in the repository and were not defined here: "eligible licensing income", the "contribution-size allocation method" with the "qualifying contribution records", and the "governing distribution records and rules" at the end of the six months (Blocked by missing source material). "Licensor or rights holder" is wider than the "Licensor" that `LICENSE` Section 1 defines, and no definition of "rights holder" was supplied.
+- Three terms in Part 1 are not defined anywhere in the repository and were not defined here: "eligible licensing income", the "contribution-size allocation method" with the "qualifying contribution records", and the "governing distribution records and rules" at the end of the six months (open owner decisions, not defects). "Licensor or rights holder" is wider than the "Licensor" that `LICENSE` Section 1 defines, and no definition of "rights holder" was supplied.
 
 ---
 
