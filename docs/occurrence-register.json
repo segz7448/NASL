@@ -32,7 +32,7 @@
    "treatment": "N"
   },
   {
-   "bytes": 33875,
+   "bytes": 33886,
    "occurrences": 66,
    "path": "CHANGELOG.md",
    "treatment": "Q"
@@ -98,7 +98,7 @@
    "treatment": "N"
   },
   {
-   "bytes": 43433,
+   "bytes": 43445,
    "occurrences": 55,
    "path": "docs/change-report.md",
    "treatment": "Q"
