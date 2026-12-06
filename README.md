@@ -8,7 +8,7 @@ The **Nova All-purpose Software License (NASL)**, Version 1.0, is an
 independent permissive software license. The license identifies itself
 as "NASL, Version 1.0". It is created for **Nova**.
 
-> **Status: NASL 1.0, owner-approved for release (tag `nasl-1.0`; RC5 was the release candidate). Legal process: completed and legally approved (owner-stated, not independently verified). Attorney review: completed (owner-stated project milestone; attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). Not yet published: the tag and GitHub release do not exist until the release is made.**
+> **Status: NASL 1.0 is released (tag `nasl-1.0`, commit `45198fc66df538fef703787de3866a9f73d649c4`; RC5 was the release candidate). Legal process: completed and legally approved (owner-stated, not independently verified). Attorney review: completed (owner-stated project milestone; attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). Release: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>.**
 > The badge above shows only the result of the repository's automated
 > consistency checks. It is not legal approval. See
 > [Project status](#project-status).
@@ -57,7 +57,7 @@ replace it.
 | Royalties | Rights are granted free of charge and royalty-free (Section 2). |
 | Patents | Limited grant with termination if You file patent litigation (Section 3). |
 | Termination | Automatic on violation, reinstated if cured within 30 days after You become aware of it (Section 11). |
-| Status | Version 1.0, owner-approved for release (RC5 was the release candidate). Attorney-reviewed and approved as a project milestone; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) ([legal review status](docs/legal-review-status.md)). Not yet published: no tag or release exists yet. |
+| Status | Version 1.0, released (tag `nasl-1.0`, commit `45198fc66df538fef703787de3866a9f73d649c4`; RC5 was the release candidate). Attorney-reviewed and approved as a project milestone; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) ([legal review status](docs/legal-review-status.md)). Release page: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>. |
 
 ## Project links
 
@@ -67,7 +67,7 @@ replace it.
 | Official licensing website | https://license.novamail.store | Designated by the owner on 2026-12-05. Verified on 2026-12-05: DNS, HTTPS with a valid certificate, and a `LICENSE` download byte-identical to this repository. See the website verification record in [release readiness](docs/release-readiness.md) |
 | Official licensing contact | osh@novamail.store | Stated by the owner on 2026-12-05. Delivery was not tested. It is not a legal service and promises no response |
 | GitHub repository | https://github.com/segz7448/NASL | Live |
-| License text | [LICENSE](LICENSE) | Version 1.0 (owner-approved for release; RC5 was the release candidate; not yet tagged) |
+| License text | [LICENSE](LICENSE) | Version 1.0 (released, tag `nasl-1.0`; RC5 was the release candidate) |
 
 ## Project status
 
@@ -77,8 +77,8 @@ replace it.
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
 | Ownership verification | **Not independently verified.** The owner declared Nova Inc. as copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. No address, registration number or ownership evidence has been established ([ownership verification](docs/ownership-verification.md)). |
 | Attorney legal review | **Completed and passed** (project milestone as stated by the owner). Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified). The repository holds no review document. See [legal review status](docs/legal-review-status.md). |
-| Trademark review | Owner declaration: Nova Inc. owns the Nova and license names (not independently verified, no registration recorded). **Clearance not done.** Only a preliminary search has been run, and it found conflicts for "NASL" ([trademark review](docs/trademark-review.md)). Professional clearance is required. |
-| Official publication | **Not done.** No tag or release yet. |
+| Trademark review | Owner declaration: Nova Inc. owns the Nova and license names (not independently verified, no registration recorded). **Clearance completed (owner-stated 2026-12-05, not independently verified).** No clearance evidence is held and no registration is claimed. The preliminary search of 2026-12-04 found conflicts for "NASL" and is kept as history ([trademark review](docs/trademark-review.md)). |
+| Official publication | **Done.** Tag `nasl-1.0` on commit `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0" with `NASL-1.0.tar.gz` and `SHA256SUMS`. Checksum-only integrity, no signature ([release notes](docs/release-notes-1.0.md)). |
 
 Passing the automated checks or CI is not legal approval. Release
 requirements are in the [release readiness checklist](docs/release-readiness.md).
@@ -321,7 +321,7 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Legal review status](docs/legal-review-status.md) | The attorney review is recorded as completed (owner-stated) |
 | [Contributor provisions status](docs/contributor-provisions-status.md) | NASL keeps its existing license and contribution model; how the voluntary pool relates to it; definitions still missing (Blocked by missing source material) |
 | [Voluntary contributor pool](docs/contributor-pool.md) | The owner's revised voluntary pool wording, recorded verbatim, separate from `LICENSE` |
-| [NASL 1.0 release notes](docs/release-notes-1.0.md) | What NASL 1.0 contains and its integrity information. Prepared, not yet published |
+| [NASL 1.0 release notes](docs/release-notes-1.0.md) | What NASL 1.0 contains, its integrity information and where it is published |
 | [RC5 release notes](docs/release-notes-1.0-rc5.md) | What NASL 1.0 RC5 contains and its artifacts. Prepared but not published |
 | [Self-audit, RC5](docs/self-audit-rc5.md) | Two audits of the RC5 work |
 | [Self-audit, round 13](docs/self-audit-round-13.md) | Two self-audits of the final master directive work |

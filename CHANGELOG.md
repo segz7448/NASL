@@ -6,8 +6,9 @@ release candidate, owner-approved release, official NASL release) is
 defined in `docs/versioning.md`. Nothing on this page is an official
 release.
 
-## 1.0 - owner-approved, release prepared (2026-12-05)
+## 1.0 - released (2026-12-05)
 
+- Round 21 (post-release synchronization, 2026-12-05): NASL 1.0 is released. Tag `nasl-1.0` points to commit `45198fc66df538fef703787de3866a9f73d649c4` and the GitHub release "NASL 1.0" carries `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS`. Integrity is checksum-only, no signature, as the owner accepted. The tag ruleset was disabled briefly to create the tag and set back to active, with the owner's authenticator code. The README, readiness record, versioning, adoption guide, release notes and documentation map were synchronized. `LICENSE` is unchanged.
 - Round 20 (README and status wording): the README, adoption guide, versioning, readiness and legal-review status now say NASL 1.0 is owner-approved for release and name RC5 as the earlier candidate; the verification record is synced to main `459eee8f1daa4dc70a5fa3895c5a917333004950`. `LICENSE` is unchanged; no tag or release exists yet.
 - Round 19 (release preparation): the owner stated on 2026-12-05 that the master correction prompt, including its release steps, is the go-ahead (voice message `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`), and accepted checksum-only release integrity with no signature (`phonemsg-01M94C6MHWA78XZWJC9FQRGTK5`, "Yes"). The release tag is `nasl-1.0` and the release title is "NASL 1.0". `LICENSE` is unchanged: its text already says Version 1.0 and carries no RC label (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). The release notes are `docs/release-notes-1.0.md`. Nothing here is published until the tag and the GitHub release exist; the release record is updated after publication.
 
