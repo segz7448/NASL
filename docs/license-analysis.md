@@ -189,5 +189,5 @@ Timeline: violation, then termination of rights on that date, then awareness, th
 
 - Benefit of adding a clause: predictable law and venue. Disadvantage: it favors one place, may conflict with mandatory local law, and may deter adopters elsewhere.
 - Benefit of staying silent: matches MIT and Apache 2.0 and avoids choosing a place. Disadvantage: disputes fall to general conflict rules.
-- A lawyer must review because the right choice depends on the owner's location, which is unknown until ownership evidence exists.
+- A lawyer must review because the right choice depends on the owner's location. The owner chose Delaware law (decision register C13).
 

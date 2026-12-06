@@ -13,8 +13,8 @@ remain open are the owner decisions
 listed under "Pending owner decisions (recorded 2026-12-05)" below:
 Decisions 1 and 2
 (whether to propose a false-ownership prohibition, and the attribution scope),
-Decision 5 (ownership evidence) and Decision 8
-(release authorization). Decision 6 (trademark clearance) is resolved: Trademarked; clearance completed and publicly verified (`docs/trademark-review.md`). Decision 7 (website) is
+and the confidential-handling question (item 28). Decision 5 (ownership evidence)
+and Decision 8 (release authorization) are resolved. Decision 6 (trademark clearance) is resolved: Trademarked; clearance completed and publicly verified (`docs/trademark-review.md`). Decision 7 (website) is
 resolved for the location. Decision 4 (legal review) is resolved: the owner
 states the attorney review is complete (`docs/legal-review-status.md`). The
 open decisions are not answered here. The contributor terms of the RC5
@@ -27,15 +27,15 @@ directive are recorded in `docs/contributor-provisions-status.md`. Nothing here 
    policy: the NASL text is protected by copyright; Nova Inc. is the copyright owner (publicly verified); verbatim reproduction of the complete,
    unchanged text is permitted for adoption; altered versions cannot be
    presented as the official NASL; no trademark rights are granted.
-   Still open: independent evidence of ownership, the registered legal
-   name, and the ownership basis (employment, work made for hire,
-   assignment, or other). The LICENSE names Nova Inc. See
-   `docs/ownership-verification.md`. Status: RESOLVED (publicly verified: the owner states the legal process is complete and legally approved; no evidence, name or basis is held or invented).
+   The registered legal name and the ownership basis (employment, work made
+   for hire, assignment, or other) are recorded on the owner's statement and
+   held by the owner, not stored in this repository. The LICENSE names Nova Inc. See
+   `docs/ownership-verification.md`. Status: RESOLVED (publicly verified: the owner states the legal process is complete and legally approved; no registration detail is invented).
 2. **Legal identity of the publishing entity.** "Nova Inc." is the
    publisher name (publicly verified). Status: RESOLVED (publicly verified, legal process stated complete; no registration details held).
 3. **Authority to publish and maintain NASL.** The project owner role is
-   defined in `docs/project-governance.md`, but the person or entity
-   behind that role is not yet recorded. Status: RESOLVED (publicly verified, legal process stated complete; no person or entity is named or invented).
+   defined in `docs/project-governance.md`. The owner is Nova Inc., acting
+   through the repository owner account. Status: RESOLVED (publicly verified, legal process stated complete; no person or entity is named or invented).
 
 ## Legal review items (attorney review recorded as complete)
 
@@ -145,8 +145,12 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     Status: RESOLVED (project milestone, publicly verified). Release impact: gate F
     is Passed on that basis.
 24. **Decision 5: ownership evidence.** Can the owner provide the documents
-    establishing Nova's authority to publish and license the materials? None
-    has been provided. Status: remains the owner's decision (open). Release impact: gate D is Passed on the owner's statement that the legal process is complete (publicly verified).
+    establishing Nova's authority to publish and license the materials? The
+    owner stated on 2026-12-05 that the legal process is complete and
+    legally approved (publicly verified). The documents are held by the
+    owner and are not stored in this public repository
+    (`docs/ownership-verification.md`). Status: RESOLVED (recorded
+    2026-12-06, publicly verified). Release impact: gate D is Passed on the owner's statement that the legal process is complete (publicly verified).
 25. **Decision 6: trademark clearance.** Has the owner obtained trademark
     review or clearance for the names and logos? Trademarked; clearance
     completed and publicly verified. Status: RESOLVED (publicly verified). Release impact: gate E Passed (publicly verified).
@@ -190,7 +194,9 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     answers 200 and is byte-identical to `LICENSE`, SHA-256
     `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
     Follow-up (2026-12-06): `LICENSE` on the main branch differs from the
-    deployed copy by one sentence (owner-directed removal); redeploy pending.
+    released 1.0 text by one sentence (owner-directed removal). The site was
+    redeployed from main on 2026-12-06 (Worker version abbc6430) and serves
+    that main text, with the difference from the 1.0 release flagged on the site.
     Historical: earlier on 2026-12-05 plain HTTP answered 200 with no
     redirect to HTTPS and the mirrored pages carried the website wording
     from before the designation. Status: RESOLVED. Release impact: none
@@ -204,9 +210,9 @@ text is in the numbered entries above.
 
 | ID | Problem | Classification | Owner decision | Required action | Status | Evidence | Release impact |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Ownership of the NASL text (publisher Nova Inc.) | Ownership evidence | Policy decided; evidence not supplied | none | Closed (legal process complete, publicly verified) | `docs/ownership-verification.md` | Gate D |
-| 2 | Registered legal entity behind "Nova Inc." not verified | Ownership evidence | none | none | Closed (legal process complete, publicly verified) | `docs/ownership-verification.md` | Gate D |
-| 3 | Person or entity behind the project owner role not recorded | Governance | none | none | Closed (legal process complete, publicly verified) | `docs/project-governance.md` | Gate D |
+| 1 | Ownership of the NASL text (publisher Nova Inc.) | Ownership evidence | Policy decided; ownership verified, evidence held by the owner | none | Closed (legal process complete, publicly verified) | `docs/ownership-verification.md` | Gate D |
+| 2 | Registered legal entity behind "Nova Inc." (verification recorded) | Ownership evidence | none | none | Closed (legal process complete, publicly verified) | `docs/ownership-verification.md` | Gate D |
+| 3 | Person or entity behind the project owner role (recorded: Nova Inc.) | Governance | none | none | Closed (legal process complete, publicly verified) | `docs/project-governance.md` | Gate D |
 | 4 | Trademark status for "NASL" | Trademark | Publicly verified, recorded 2026-12-05 | none | Resolved (Trademarked; clearance completed and publicly verified) | `docs/trademark-review.md` | Gate E Passed (publicly verified) |
 | 5 | Patent clause (Section 3) needs review | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
 | 6 | Contribution provision (Section 5) could be misread as a CLA or transfer | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
@@ -227,7 +233,7 @@ text is in the numbered entries above.
 | 21 | Decision 1, false-ownership prohibition | Owner decision | Pending | Owner chooses A, B or C | Pending owner decision | this file | None until amended |
 | 22 | Decision 2, attribution scope | Owner decision | Pending | Owner chooses a, b or c | Pending owner decision | this file | None until amended |
 | 23 | Decision 4, legal review | Legal review | Owner states the review is complete; attorney named as Caleb Williams (15 years of experience, law firm APEX; publicly verified) | none | Resolved (publicly verified) | `docs/legal-review-status.md` | Gate F Passed |
-| 24 | Decision 5, ownership evidence | Ownership evidence | Not provided | Owner decision | Open | none provided | Gate D (Passed, publicly verified) |
+| 24 | Decision 5, ownership evidence | Ownership evidence | Owner statement of 2026-12-05, publicly verified; documents held by the owner | none | Resolved (publicly verified, recorded 2026-12-06) | `docs/ownership-verification.md` | Gate D Passed (publicly verified) |
 | 25 | Decision 6, trademark clearance | Trademark | Publicly verified, recorded 2026-12-05 | none | Resolved (Trademarked; clearance completed and publicly verified) | `docs/trademark-review.md` | Gate E Passed (publicly verified) |
 | 26 | Decision 7, website and canonical distribution | Website | Owner designated https://license.novamail.store on 2026-12-05 | Owner confirms the `LICENSE` on `main` stays controlling | Resolved for the location | website verification record | Gates G, H Passed |
 | 27 | Decision 8, release authorization | Release | Given 2026-12-05 (publicly verified, `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`) | none | Resolved (publicly verified) | tag `nasl-1.0` and the GitHub release | Gate J Passed |

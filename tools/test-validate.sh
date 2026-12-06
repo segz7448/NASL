@@ -148,7 +148,27 @@ expect_fail "workflow triggers" "workflow step disabled with if: false" "sed -i 
 expect_fail "docs/validation.md states the real number of checks" "wrong validation count" "sed -i -E 's/[0-9]+ checks/3 checks/g' docs/validation.md"
 expect_fail "decision register and findings" "decision register row removed" "sed -i '/^| C10 |/d' docs/decision-register.md"
 expect_fail "decision register and findings" "finding closed without evidence" "sed -i '0,/| C5 | DECIDED BY OWNER DECLARATION/s//| C5 | CLOSED/' docs/legal-review-findings.md"
-expect_fail "ownership evidence table" "ownership row Verified without a verifier" "sed -i '0,/| Not provided | Not provided | None | None |/s//| Not provided | Verified | None | None |/' docs/ownership-verification.md"
+expect_fail "ownership evidence table" "ownership row Verified without a verifier" "sed -i '0,/| Verified | Owner (repository account segz7448), statement | 2026-12-05 |/s//| Verified | None | None |/' docs/ownership-verification.md"
+OS="Decision 5, gate D and the ownership evidence table agree"
+expect_fail "$OS" "ownership row Verified with no evidence location" "sed -i '0,/| Held by the owner; not stored in this repository | Verified/s//| Not provided | Verified/' docs/ownership-verification.md"
+expect_fail "$OS" "ownership row reverted to Not provided while gate D is Passed" "sed -i '0,/| Verified | Owner (repository account segz7448), statement | 2026-12-05 |/s//| Not provided | None | None |/' docs/ownership-verification.md"
+expect_fail "$OS" "Decision 5 reopened while every ownership row is Verified" "sed -i 's/Resolved (publicly verified, recorded 2026-12-06)/Open/' docs/open-issues.md"
+expect_fail "$OS" "ownership record keeps unverified wording while rows are Verified" "printf '%s\\n' 'The registered legal name remains unverified.' >> docs/ownership-verification.md"
+expect_fail "$OS" "gate D Passed while a row is not Verified" "sed -i '0,/| Verified | Owner (repository account segz7448), statement | 2026-12-05 |/s//| Provided (unverified) | None | None |/' docs/ownership-verification.md && sed -i 's/| Resolved (publicly verified, recorded 2026-12-06) |/| Open |/' docs/open-issues.md"
+expect_pass "ownership honestly reopened: one row Not provided, gate D Open, Decision 5 Open" "sed -i '0,/| Verified | Owner (repository account segz7448), statement | 2026-12-05 |/s//| Not provided | None | None |/' docs/ownership-verification.md && sed -i 's/^| D | Ownership evidence | Passed ([^)]*) |/| D | Ownership evidence | Open |/' docs/release-readiness.md && sed -i 's/| Resolved (publicly verified, recorded 2026-12-06) |/| Open |/' docs/open-issues.md && sed -i 's/Decision 5 (ownership evidence) is resolved/Decision 5 (ownership evidence) is open/;s/\*\*Decision 5 (ownership evidence) is resolved\*\*/**Decision 5 (ownership evidence) is open**/' docs/ownership-verification.md"
+ER="verification evidence register is complete, dated and cites existing files"
+expect_fail "$ER" "evidence register entry loses its date" "sed -i '0,/| 2026-12-05 (owner statement) |/s//| undated |/' docs/verification-evidence-register.md"
+expect_fail "$ER" "evidence register entry marked failed" "sed -i '0,/| Completed, verified | Independent |/s//| Failed | Independent |/' docs/verification-evidence-register.md"
+expect_fail "$ER" "evidence register row removed" "sed -i '/^| VER-004 |/d' docs/verification-evidence-register.md"
+expect_fail "$ER" "evidence register cites a missing file" "sed -i '0,/\`docs\/trademark-review.md\`/s//\`docs\/no-such-file.md\`/' docs/verification-evidence-register.md"
+expect_fail "$ER" "ownership record stops citing the evidence register" "sed -i 's/verification-evidence-register.md/evidence.md/g' docs/ownership-verification.md"
+SS="current-status documents carry no outdated ownership, trademark or approval wording"
+expect_fail "$SS" "README says ownership is not independently verified" "echo 'Nova Inc. ownership is not independently verified.' >> README.md"
+expect_fail "$SS" "trademark review says clearance is still pending" "echo 'Trademark clearance is still pending.' >> docs/trademark-review.md"
+expect_fail "$SS" "governance calls Nova ownership merely declared" "echo 'Nova Inc. is only declared as the owner.' >> docs/project-governance.md"
+expect_fail "$SS" "ownership record merges roles (Original Author row removed)" "sed -i '/^| Original Author |/d' docs/ownership-verification.md"
+expect_fail "$SS" "trademark review invents a registration number" "echo 'Registration number: 1234567' >> docs/trademark-review.md"
+expect_pass "historical changelog may keep the old wording" "echo '- Historical: ownership was not independently verified on 2026-12-04.' >> CHANGELOG.md"
 expect_fail "release gates A to J" "release gate passed without evidence" "sed -i 's/^| I | Archive integrity | Passed (evidence: [^)]*) |/| I | Archive integrity | Passed |/' docs/release-readiness.md"
 expect_fail "release gates A to J" "release gate removed" "sed -i '/^| J |/d' docs/release-readiness.md"
 expect_fail "trademark review records Trademarked" "trademarked status dropped from the trademark review" "sed -i 's/Trademarked; clearance completed and publicly verified/Clearance pending/g' docs/trademark-review.md"
@@ -191,8 +211,8 @@ expect_fail "survival list in the register and findings matches LICENSE" "regist
 expect_fail "documents agree with the LICENSE section count" "a document says LICENSE has 11 sections" "echo 'The LICENSE has 11 sections.' >> docs/faq.md"
 expect_fail "no document calls governing law pending" "a document calls governing law pending" "echo 'Governing law is still pending.' >> docs/faq.md"
 CR="current verification record is accurate and consistent"
-CUR_SHA=ed7b6baa088fcf22fc2228bcbc5de51102f57021
-CUR_RUN=47630141419
+CUR_SHA=9469d0dd954db5fbed5734a19c4d71dc2605271b
+CUR_RUN=47635003982
 expect_fail "$CR" "duplicate current verification records" "sed -i '0,/^Verified main commit:/s//&\nVerified main commit: `0000000000000000000000000000000000000000` (duplicate)/' docs/change-report.md"
 expect_fail "$CR" "missing main SHA in current record" "sed -i '/^Verified main commit:/d' docs/change-report.md"
 expect_fail "$CR" "invalid main SHA in current record" "sed -i 's/$CUR_SHA/${CUR_SHA%?}Z/g' docs/change-report.md"
@@ -202,7 +222,7 @@ expect_fail "$CR" "CI run associated with a different commit" "sed -i 's/^| CI c
 expect_fail "$CR" "recorded CI run marked failed" "sed -i 's/^| CI conclusion | Success |\$/| CI conclusion | Failure |/' docs/change-report.md"
 expect_fail "$CR" "historical record presented as current (obsolete format)" "echo 'Recorded main commit: 72a13ee8bc27d9c37c4fcc448aec9a64e460b1b9' >> docs/change-report.md"
 expect_fail "$CR" "stale main commit asserted without a historical label" "echo 'The main commit: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is current.' >> docs/faq.md"
-expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/Round 25/Round X/g' docs/change-report.md"
+expect_fail "$CR" "current record inconsistent with the changelog" "sed -i 's/Round 26/Round X/g' docs/change-report.md"
 expect_fail "$CR" "current record claims no tag ruleset" "sed -i 's/^| Tag ruleset | .*/| Tag ruleset | none exists |/' docs/change-report.md"
 expect_fail "$CR" "invalid Required job identity in current record" "sed -i 's/^| Required job | \`validate\` |\$/| Required job | \`build\` |/' docs/change-report.md"
 expect_fail "$CR" "CI run URL from a different repository" "sed -i 's#segz7448/NASL/actions/runs/$CUR_RUN#segz7448/OTHER/actions/runs/$CUR_RUN#' docs/change-report.md"
@@ -224,9 +244,9 @@ RUNENV=''
 expect_output "live GitHub state was NOT verified" "ONLINE verification performed" "offline mode states that live verification was not performed" "true"
 # ---- Online mode with mocked GitHub data (fixtures: branch, run, jobs, compare)
 RUNENV="NASL_ONLINE=1 NASL_ONLINE_FIXTURE_DIR=$work/fix"
-GOOD_BRANCH='{"commit":{"sha":"ed7b6baa088fcf22fc2228bcbc5de51102f57021"}}'
-GOOD_RUN='{"id":47630141419,"name":"validate","path":".github/workflows/validate.yml","head_sha":"ed7b6baa088fcf22fc2228bcbc5de51102f57021","head_branch":"main","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NASL"},"head_repository":{"full_name":"segz7448/NASL"}}'
-GOOD_JOBS='{"jobs":[{"name":"validate","status":"completed","conclusion":"success","head_sha":"ed7b6baa088fcf22fc2228bcbc5de51102f57021"}]}'
+GOOD_BRANCH='{"commit":{"sha":"9469d0dd954db5fbed5734a19c4d71dc2605271b"}}'
+GOOD_RUN='{"id":47635003982,"name":"validate","path":".github/workflows/validate.yml","head_sha":"9469d0dd954db5fbed5734a19c4d71dc2605271b","head_branch":"main","status":"completed","conclusion":"success","repository":{"full_name":"segz7448/NASL"},"head_repository":{"full_name":"segz7448/NASL"}}'
+GOOD_JOBS='{"jobs":[{"name":"validate","status":"completed","conclusion":"success","head_sha":"9469d0dd954db5fbed5734a19c4d71dc2605271b"}]}'
 GOOD_CMP='{"status":"identical","ahead_by":0,"behind_by":0}'
 setfx() { # setfx BRANCH RUN JOBS COMPARE (raw JSON text)
   mkdir -p "$work/fix"; printf '%s' "$1" >"$work/fix/branch.json"; printf '%s' "$2" >"$work/fix/run.json"
@@ -246,11 +266,11 @@ expect_fail "$CR" "online: GitHub main head differs from the recorded commit" "s
 expect_fail "$CR" "online: CI run conclusion failed" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"success\"/\"failure\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: CI run cancelled" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"success\"/\"cancelled\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: CI run missing or invalid" "setfx '$GOOD_BRANCH' '{\"message\":\"Not Found\"}' '$GOOD_JOBS' '$GOOD_CMP'"
-expect_fail "$CR" "online: CI run id in the response is another run" "setfx '$GOOD_BRANCH' '${GOOD_RUN/47630141419/123456789}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: CI run id in the response is another run" "setfx '$GOOD_BRANCH' '${GOOD_RUN/47635003982/123456789}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: run belongs to another repository" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"repository\":{\"full_name\":\"segz7448\/NASL\"}/\"repository\":{\"full_name\":\"someone\/else\"}}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: run ran on another branch" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_branch\":\"main\"/\"head_branch\":\"dev\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: wrong workflow" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"name\":\"validate\"/\"name\":\"other\"}' '$GOOD_JOBS' '$GOOD_CMP'"
-expect_fail "$CR" "online: historical successful run for an older commit" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_sha\":\"ed7b6baa088fcf22fc2228bcbc5de51102f57021\"/\"head_sha\":\"03dbc03b2027373e9f528543aad358456a7aa4fa\"}' '$GOOD_JOBS' '$GOOD_CMP'"
+expect_fail "$CR" "online: historical successful run for an older commit" "setfx '$GOOD_BRANCH' '${GOOD_RUN/\"head_sha\":\"9469d0dd954db5fbed5734a19c4d71dc2605271b\"/\"head_sha\":\"03dbc03b2027373e9f528543aad358456a7aa4fa\"}' '$GOOD_JOBS' '$GOOD_CMP'"
 expect_fail "$CR" "online: wrong required job name" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"name\":\"validate\"/\"name\":\"build\"}' '$GOOD_CMP'"
 expect_fail "$CR" "online: required job failed although the run is green" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"conclusion\":\"success\"/\"conclusion\":\"failure\"}' '$GOOD_CMP'"
 expect_fail "$CR" "online: required job cancelled" "setfx '$GOOD_BRANCH' '$GOOD_RUN' '${GOOD_JOBS/\"conclusion\":\"success\"/\"conclusion\":\"cancelled\"}' '$GOOD_CMP'"

@@ -2,6 +2,22 @@
 
 Status: **Trademarked; clearance completed and publicly verified.**
 
+## Current record (reconciled 2026-12-06, Round 26)
+
+| Concept | Current position |
+| --- | --- |
+| Trademark ownership | Nova Inc. owns the Nova and license names, including "NASL". Completed, publicly verified. |
+| Trademark clearance | Completed, publicly verified, and covered by the completed legal approval. No clearance is outstanding. |
+| Public trademark verification | Completed. |
+| Legal approval of the trademark process | Completed (`docs/legal-review-status.md`, `docs/open-issues.md` item 25). |
+| Trademark registration | Registration is a separate concept from ownership and clearance. This repository records no registration number and no registration status, and claims none. Any such reference is an administrative field held by the owner (`docs/verification-evidence-register.md`). |
+
+Earlier wording in the historical records (changelog, change report and
+audit documents of 2026-12-04 and 2026-12-05) said that clearance was still
+needed and that a preliminary search had been made. Those statements were
+accurate on their dates, remain identifiable as historical in those
+documents, and are superseded by this record.
+
 ## Ownership of the names
 
 Nova Inc. owns rights in the Nova and license names, including "NASL". This is publicly verified.
@@ -32,9 +48,10 @@ The animated NOVA INC. logo (`assets/nova-inc-logo.svg`, see `docs/branding.md`)
   trademark rights. Trademark policy is kept separate from copyright
   licensing.
 
-## Open question for counsel
+## Adopter statement
 
-Whether the adopter statement "Licensed under the Nova All-purpose
-Software License (NASL), Version 1.0" is intended to be permitted
-descriptive use. Section 7 permits use "in describing the origin of the
-Work", which may not clearly cover it. See `docs/legal-review-findings.md`.
+The adopter statement "Licensed under the Nova All-purpose Software
+License (NASL), Version 1.0" is permitted descriptive use under Section 7
+(decision register C7). The completed attorney review covers it
+(`docs/legal-review-status.md`, `docs/legal-review-findings.md`). No
+question about it remains open.

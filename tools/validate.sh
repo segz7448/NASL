@@ -221,6 +221,9 @@ check "Section 11 keeps the 30-day cure and reinstatement" x sec-has 11 "within 
 check "Section 11 keeps patent termination outside the cure period" x sec-has 11 "is not subject to the cure period in this section"
 check "decision register and findings reconciliation are complete, none closed without evidence" x register
 check "ownership evidence table is complete and nothing is Verified without a verifier" x ownership-table
+check "Decision 5, gate D and the ownership evidence table agree" x ownership-status
+check "verification evidence register is complete, dated and cites existing files" x evidence-register
+check "current-status documents carry no outdated ownership, trademark or approval wording and keep roles distinct" x stale-status
 check "gate C status agrees with the decision register" x gate-register
 check "survival list in the register and findings matches LICENSE" x survival-docs
 check "documents agree with the LICENSE section count" x section-count

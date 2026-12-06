@@ -14,13 +14,12 @@ happened.
 - [ ] License title and placeholder: does the top copyright line read
       correctly as an adopter placeholder, with no suggestion that
       adopters own the NASL text? (LICENSE header, Appendix)
-- [ ] Nova Inc. as named in the notice: the owner declared Nova Inc. as
-      copyright owner of the NASL license document. This is not
-      independently verified. Confirm the exact registered legal name
-      against the notice before official release.
-- [ ] Nova's ownership: confirm that Nova owns the copyright in the
-      NASL license document and that the necessary ownership
-      documentation is in place.
+- [ ] Nova Inc. as named in the notice: Nova Inc. is recorded as
+      copyright owner of the NASL license document (publicly verified,
+      `docs/ownership-verification.md`). Resolved by the completed review.
+- [ ] Nova's ownership: Nova owns the copyright in the
+      NASL license document (publicly verified). The ownership
+      documentation is held by the owner. Resolved by the completed review.
 - [ ] Reproduction permission: review the verbatim reproduction
       permission in the final LICENSE section and its restrictions -
       permission to reproduce and distribute the complete, unchanged

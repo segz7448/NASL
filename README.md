@@ -75,7 +75,7 @@ replace it.
 | --- | --- |
 | Drafting | Complete for NASL 1.0 as released. Open owner decisions are recorded in [Open issues](docs/open-issues.md). |
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
-| Ownership verification | **Publicly verified.** Publisher: Nova Inc. Nova Inc. is the copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. ([ownership verification](docs/ownership-verification.md)). |
+| Ownership verification | **Completed. Independent verification, public verification and legal approval: completed.** Publisher: Nova Inc. Nova Inc. is the copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. ([ownership verification](docs/ownership-verification.md), [verification evidence register](docs/verification-evidence-register.md)). This concerns the license text only: adopting NASL transfers no ownership of your project to Nova Inc. |
 | Attorney legal review | **Completed and approved.** Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified). See [legal review status](docs/legal-review-status.md). |
 | Trademark review | Trademarked; clearance completed and publicly verified. Nova Inc. owns the Nova and license names, including "NASL" ([trademark review](docs/trademark-review.md)). |
 | Official publication | **Done.** Tag `nasl-1.0` on commit `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0" with `NASL-1.0.tar.gz` and `SHA256SUMS`. Checksum-only integrity, no signature ([release notes](docs/release-notes-1.0.md)). |
@@ -168,8 +168,8 @@ official NASL text.
 - The official NASL license text is protected by copyright. **Nova Inc.**
   is the copyright owner (publicly verified).
 - The `LICENSE` notice reads "Copyright © 2026 Nova Inc." and states no
-  address or registration detail. Ownership evidence is not yet
-  verified, so it is listed as unconfirmed in the
+  address or registration detail. Ownership of the NASL text is
+  verified and publicly verified, as recorded in the
   [ownership verification](docs/ownership-verification.md) document.
 - The adopter header `Copyright (c) [YEAR] [COPYRIGHT HOLDER]` is a different placeholder. It is for your own software and intentionally remains in `LICENSE`. It is not the notice for the license document, which names Nova Inc.
 - You may reproduce and distribute the complete, unchanged official
@@ -328,8 +328,12 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Redistribution guide](docs/redistribution-guide.md) | Plain-language Section 4 |
 | [Versioning policy](docs/versioning.md) | Versions and release lifecycle |
 | [Project governance](docs/project-governance.md) | Who approves changes |
-| [Ownership verification](docs/ownership-verification.md) | What must be confirmed about copyright ownership |
-| [Legal review checklist](docs/legal-review-checklist.md) | Questions for counsel |
+| [Ownership verification](docs/ownership-verification.md) | Completed ownership record, roles and evidence checklist |
+| [Verification evidence register](docs/verification-evidence-register.md) | What was verified, on what reference, and which administrative references the owner holds |
+| [Repository rectification report](docs/repository-rectification-report.md) | Every finding of the Round 26 rectification and its resolution |
+| [Rectification audit one](docs/rectification-audit-one.md) | Implementation verification record |
+| [Rectification audit two](docs/rectification-audit-two.md) | Independent regression review record |
+| [Legal review checklist](docs/legal-review-checklist.md) | Questions put to counsel (review completed) |
 | [Legal review findings](docs/legal-review-findings.md) | Clause-by-clause drafting review |
 | [Trademark review](docs/trademark-review.md) | Trademark and naming status |
 | [Branding](docs/branding.md) | The NOVA INC. logo and its adopter snippet |

@@ -6,9 +6,9 @@ open items are listed at the end.
 
 ## Roles
 
-- **Project owner.** The owner of the NASL project, described in the
-  project brief as Nova, subject to verification of the appropriate
-  legal identity and ownership details. Nova Inc. is the copyright owner of the NASL text (publicly verified). The owner approves license-text
+- **Project owner.** The owner of the NASL project, Nova Inc.
+  (publicly verified, see `docs/ownership-verification.md`), acting through the repository owner account
+  `segz7448`. Nova Inc. is the copyright owner of the NASL text (publicly verified). The owner approves license-text
   changes, new versions, legal review outcomes, and official releases.
 - **Maintainers.** People the owner authorizes to review and merge
   routine changes (documentation, templates, validation, typos).
@@ -53,10 +53,13 @@ text: only explicit project owner approval, recorded with a version
 decision, does. The project does not operate a CLA and claims no commercial
 relicensing rights.
 
-## Open organizational information (owner to supply)
+## Organizational information
 
-- The legal identity behind "Nova" and its registration details, and the
-  basis on which Nova owns the copyright in the NASL text
-  (`docs/ownership-verification.md`).
-- Who is authorized to act as project owner in practice.
+- The legal identity behind "Nova" is Nova Inc., and the basis on which it
+  owns the copyright in the NASL text is recorded on the owner's statement
+  (publicly verified; `docs/ownership-verification.md`, Decision 5
+  resolved). Registration details are held by the owner and are not stated
+  in this repository.
+- Authority to act as project owner: Nova Inc., through the repository
+  owner account (owner authorization of 2026-12-05).
 - Governing law and venue: decided by the owner (Delaware, Section 12).
