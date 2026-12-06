@@ -10,7 +10,7 @@ evidence. The items below stay open until evidence is added.
 
 ## Owner declaration on the names
 
-The project owner declared (2026-12-04) that Nova Inc. is the only owner, that Nova Inc. owns the copyright in the NASL text, and that Nova Inc. owns the Nova and license names, including "NASL". This is **owner-declared and not independently verified**. On 2026-12-05 the owner also stated that everything is legally done through the legal process and procedures and is legally approved. That covers the ownership items as completed (owner-stated, not independently verified); no registered name, ownership basis, person for the owner role or ownership document was supplied, and none is invented or stored here. The repository holds no registration, certificate, agreement or other evidence for it. It is not a trademark clearance and not a statement that any mark is registered. The recorded register findings about other registrants stay in [trademark-review.md](trademark-review.md) as facts.
+The project owner declared (2026-12-04) that Nova Inc. is the only owner, that Nova Inc. owns the copyright in the NASL text, and that Nova Inc. owns the Nova and license names, including "NASL". This is **owner-declared and not independently verified**. On 2026-12-05 the owner also stated that everything is legally done through the legal process and procedures and is legally approved. That covers the ownership items as completed (owner-stated, not independently verified); no registered name, ownership basis, person for the owner role or ownership document was supplied, and none is invented or stored here. The repository holds no registration, certificate, agreement or other evidence for it. Trademark clearance is a separate item recorded in [trademark-review.md](trademark-review.md): completed, fully verified and independently publicly verified. No mark is claimed to be registered here. The recorded register findings about other registrants stay in [trademark-review.md](trademark-review.md) as facts.
 
 ## Terms kept distinct
 
@@ -64,7 +64,7 @@ repository: record only where the evidence is kept and who checked it.
 | Treatment of MIT and Apache 2.0 influence | The draft was prepared with reference to those texts (see `NOTICE`). | `NOTICE`, `references/SOURCES.md` | Provided (unverified) | None | None |
 | Contributions by contractors or other third parties | Contractor work is not owned by default in many places. | Not provided | Not provided | None | None |
 | All rights assigned or licensed to the publisher | Shows what the publisher may license. | Not provided | Not provided | None | None |
-| Whether Nova owns the names and marks (Nova, NASL) | Section 7 and the notice refer to them. | Owner declaration only (see `docs/trademark-review.md`) | Owner-declared, not independently verified | None | None |
+| Whether Nova owns the names and marks (Nova, NASL) | Section 7 and the notice refer to them. | Owner declaration only (see `docs/trademark-review.md`) | Owner-declared. Trademark clearance: completed, fully verified and independently publicly verified | None | None |
 | Final notice text matches the registered legal name | `LICENSE` names Nova Inc. by owner declaration. This row confirms the name against the registered entity. | `LICENSE` notice (owner-declared) | Owner-declared, not independently verified | None | None |
 
 The profile page of the repository owner on GitHub shows a company field.

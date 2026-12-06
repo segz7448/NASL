@@ -16,7 +16,7 @@ This report is an engineering audit. It is not legal review, and it does not reo
 | Assets | `NASL-1.0.tar.gz` (171323 bytes) and `SHA256SUMS` (165 bytes) |
 | Archive SHA-256 | `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9` (a fresh download matched the local build and `SHA256SUMS`) |
 | LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, equal at the tag, at main and on the website |
-| Main audited | `476f923e900539d6def6e664612697314420bfc7` (PR #18, Round 21). CI run 47614671876 on that commit: success |
+| Main audited | `476f923e900539d6def6e664612697314420bfc7` (PR #18, Round 21). Historical CI run 47614671876 on that commit: success |
 | Only commit after the release | `476f923` (documentation, tests; no LICENSE change) |
 
 The final main SHA after this audit's pull request cannot be written into this file, because a file cannot hold the hash of the commit that contains it. The merge commit and its CI run are recorded in the closeout message and in the next verification record.
@@ -105,7 +105,7 @@ RELEASED WITH DOCUMENTED OWNER DECISIONS STILL OPEN.
 | `.github/ISSUE_TEMPLATE/documentation.md` | Markdown | Issue template | Current | Passed | Read | none | read |
 | `.github/ISSUE_TEMPLATE/license-text.md` | Markdown | Issue template | Current | Passed | Read | none | read |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Markdown | PR checklist | Current | Passed | Scanned; no stale status | none | read |
-| `.github/workflows/validate.yml` | Workflow | CI workflow (job validate) | Current | Passed | Permissions contents read and actions read; actions/checkout pinned to a commit SHA; persist-credentials false; no pull_request_target; no secrets beyond the read-only workflow token; runs validate.sh online then test-validate.sh offline | none | CI run 47614671876 success on 476f923 |
+| `.github/workflows/validate.yml` | Workflow | CI workflow (job validate) | Current | Passed | Permissions contents read and actions read; actions/checkout pinned to a commit SHA; persist-credentials false; no pull_request_target; no secrets beyond the read-only workflow token; runs validate.sh online then test-validate.sh offline | none | Historical CI run 47614671876 success on 476f923 |
 | `CHANGELOG.md` | Markdown | Version history | Current top section, historical entries | Corrected | Intro said nothing on the page is an official release; entries labeled draft or not released are historical | Intro now states the release and that entries below the 1.0 section are historical; Round 21 and 22 entries added | `tools/validate.sh` (162 checks) and CI |
 | `CODE_OF_CONDUCT.md` | Markdown | Conduct policy | Current | Passed | Scanned (stale-language search and link check; read in full in earlier rounds); no status wording | none | `tools/validate.sh` (162 checks) and CI |
 | `CONTRIBUTING.md` | Markdown | Contribution rules | Current | Corrected | Said NASL 1.0 is a draft, not tagged or released | Now says released (tag nasl-1.0); contribution licensing text unchanged | `tools/validate.sh` (162 checks) and CI |
