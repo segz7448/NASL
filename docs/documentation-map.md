@@ -31,7 +31,8 @@ never a license condition.
 | Contributor provisions | [Contributor provisions status](contributor-provisions-status.md), the owner's decision that NASL keeps its existing license, and the pool definitions still missing |
 | Voluntary sharing pool text | [Voluntary contributor income-sharing pool](contributor-pool.md), the owner's wording recorded verbatim, a separate document outside `LICENSE` |
 | NASL 1.0 release notes | [NASL 1.0 release notes](release-notes-1.0.md), contents, integrity information and where it is published |
-| RC5 release notes | [RC5 release notes](release-notes-1.0-rc5.md), contents and artifacts, prepared but not published |
+| RC5 release notes | [RC5 release notes](release-notes-1.0-rc5.md), historical record of the RC5 release candidate, never published as a release and superseded by NASL 1.0 |
+| Final post-release audit | [Final post-release audit](FINAL-POST-RELEASE-AUDIT.md), file matrix, checks and open owner decisions after the 1.0 release |
 | RC5 self-audit | [RC5 self-audit](self-audit-rc5.md), two audits of the RC5 work |
 | Round 13 self-audit | [Round 13 self-audit](self-audit-round-13.md), two audits of the final master directive work |
 | Official website, downloads and checksums | [Website verification record](release-readiness.md#website-verification-record-2026-12-05) |
