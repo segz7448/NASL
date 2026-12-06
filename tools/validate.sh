@@ -89,7 +89,7 @@ check "Apache-2.0.txt is the real Apache 2.0 text" \
 echo "== Naming and version consistency (project files, not references) =="
 check "NASL is never expanded as the NSAL name" \
   bash -c '! grep -rIE "Nova Source Available License \(NASL\)|NASL \(Nova Source Available" --exclude-dir=references --exclude=validate.sh .'
-check "README states release candidate RC5 status" grep -q "RC5" README.md
+check "README names RC5 as the earlier release candidate" grep -q "RC5" README.md
 check "named third-party identifiers appear nowhere in the repository (files, history records, tests)" x identifiers
 check "attorney review is recorded as completed (owner-stated) and no document calls it pending" x legal-status
 check "RC5 is named consistently, LICENSE text carries no RC label, nothing claims publication" x rc5
