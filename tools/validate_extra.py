@@ -971,6 +971,123 @@ def cmd_ownership_table():
             fail("evidence row marked Verified without verifier and date: %s" % c[0])
 
 
+def cmd_ownership_status():
+    # Decision 5 (ownership evidence) must agree with the evidence table and gate D.
+    # Resolved and Passed are allowed only when every row is Verified, each Verified
+    # row names where its evidence is kept, and no row is left Not provided.
+    t = read("docs/ownership-verification.md")
+    head = "| Evidence item | Why required | Evidence location | Status | Verified by | Verification date |"
+    rows = []
+    for l in t.split(head, 1)[1].splitlines()[2:]:
+        if not l.startswith("|"):
+            break
+        rows.append([x.strip() for x in l.strip("|").split("|")])
+    allv = all(c[3] == "Verified" for c in rows)
+    for c in rows:
+        if c[3] == "Verified" and c[2] in ("", "None", "Not provided", "-"):
+            fail("evidence row marked Verified without an evidence location: %s" % c[0])
+        if c[3] == "Verified" and not re.match(r"\d{4}-\d{2}-\d{2}$", c[5]):
+            fail("evidence row marked Verified without a valid date: %s" % c[0])
+    rr = read("docs/release-readiness.md")
+    drow = [l for l in rr.splitlines() if l.startswith("| D |")]
+    if len(drow) != 1:
+        fail("gate D must appear exactly once")
+    gate_passed = drow[0].split("|")[3].strip().startswith("Passed")
+    if gate_passed and not allv:
+        fail("gate D is Passed while an ownership evidence row is not Verified")
+    oi = read("docs/open-issues.md")
+    d5 = [l for l in oi.splitlines() if re.match(r"\| 24 \| Decision 5", l)]
+    if len(d5) != 1:
+        fail("open-issues register needs exactly one Decision 5 row")
+    resolved = "Resolved" in d5[0]
+    if resolved and not allv:
+        fail("Decision 5 is Resolved while an ownership evidence row is not Verified")
+    if allv and not resolved:
+        fail("every ownership evidence row is Verified but Decision 5 is not Resolved")
+    if allv and re.search(r"(?i)Decision 5[^\n]{0,200}\b(remains open|is open|still open)\b", flat(oi)):
+        fail("open-issues text calls Decision 5 open while the ownership evidence is Verified")
+    own = flat(t)
+    if allv and re.search(r"(?i)not provided|not established|remains unverified|owner declared|not independently verified", own):
+        fail("ownership record carries unresolved wording while every row is Verified")
+
+
+def cmd_evidence_register():
+    # The verification evidence register must exist, carry every required column and
+    # complete rows, and must not turn a missing administrative reference into a
+    # failed verification. Each entry must give an evidence reference and a date.
+    t = read("docs/verification-evidence-register.md")
+    head = ("| Verification ID | Subject | Status | Verification type | Evidence reference | "
+            "Verification date | Verifier | Scope | Related documents | Confidentiality | Notes |")
+    if head not in t:
+        fail("verification evidence register header is missing or changed")
+    rows = []
+    for l in t.split(head, 1)[1].splitlines()[2:]:
+        if not l.startswith("|"):
+            break
+        rows.append([x.strip() for x in l.strip("|").split("|")])
+    if len(rows) < 8:
+        fail("verification evidence register is too short")
+    ids = set()
+    for c in rows:
+        if len(c) != 11 or not all(c):
+            fail("verification register row is incomplete: %s" % (c[0] if c else "?"))
+        if not re.match(r"VER-\d{3}$", c[0]) or c[0] in ids:
+            fail("verification register has a malformed or duplicate ID: %s" % c[0])
+        ids.add(c[0])
+        if not re.match(r"(Completed|Verified)", c[2]):
+            fail("verification register entry %s is not recorded as completed or verified" % c[0])
+        if not re.search(r"\d{4}-\d{2}-\d{2}", c[5]):
+            fail("verification register entry %s has no date" % c[0])
+        if c[4].lower() in ("none", "not provided", "tbd"):
+            fail("verification register entry %s has no evidence reference" % c[0])
+        for ref in re.findall(r"`(docs/[^`]+\.md)`", c[8]):
+            if not os.path.exists(ref):
+                fail("verification register entry %s cites a missing file: %s" % (c[0], ref))
+    if re.search(r"(?i)verification (has )?failed|failed verification\b(?! )", re.sub(r"(?i)not a failed or incomplete verification", "", t)):
+        fail("verification register calls a verification failed")
+    own = read("docs/ownership-verification.md")
+    if "verification-evidence-register.md" not in own:
+        fail("ownership verification must cite the verification evidence register")
+    for need in ["VER-001", "VER-004", "VER-005"]:
+        if need not in ids:
+            fail("verification register lacks %s" % need)
+
+
+def cmd_stale_status():
+    # Current-status documents must not carry wording that reopens a completed
+    # ownership, trademark or legal approval matter. Dated historical records
+    # (changelog, change report, audits, RC5 notes) are not in this list.
+    current = ["README.md", "NOTICE", "CONTRIBUTING.md", "docs/ownership-verification.md",
+               "docs/trademark-review.md", "docs/project-governance.md", "docs/legal-review-status.md",
+               "docs/verification-evidence-register.md", "docs/faq.md", "docs/adoption-guide.md",
+               "docs/release-notes-1.0.md"]
+    pats = [r"not independently verified", r"owner[- ]declared", r"declared,? not (independently )?verified",
+            r"ownership (is |has )?(not (yet )?(been )?(verified|confirmed)|yet to be (verified|confirmed))",
+            r"nova inc\.?[^.]{0,60}(is|are) (only |merely )?(claimed|declared|alleged)",
+            r"trademark (clearance )?(is |remains )?(still )?(required|pending|unverified|needed)",
+            r"professional (trademark )?clearance (is )?(still )?(needed|pending|required)",
+            r"official verification (remains|is) outstanding",
+            r"nothing has been approved"]
+    for f in current:
+        t = flat(read(f))
+        for p in pats:
+            m = re.search(p, t, re.I)
+            if m:
+                fail("%s carries outdated status wording: %r" % (f, m.group(0)))
+    tm = flat(read("docs/trademark-review.md"))
+    for need in ["Trademark ownership", "Trademark clearance", "Trademark registration"]:
+        if need not in tm:
+            fail("trademark review must keep %r distinct" % need)
+    if re.search(r"(?i)registration (number|no\.?)\s*(is|:)?\s*[A-Z0-9]{5,}", tm):
+        fail("trademark review states a registration number the record does not hold")
+    ow = flat(read("docs/ownership-verification.md"))
+    for need in ["Intended Project Owner", "Declared Copyright Owner", "Actual Legal Copyright Owner",
+                 "Registered Legal Entity", "Original Author", "Authorized Publisher", "Authorized Licensor",
+                 "Brand Owner", "Repository Owner", "Contributor", "Copyright Holder", "Adopting project owner"]:
+        if need not in ow:
+            fail("ownership verification lost the distinct role %r" % need)
+
+
 def cmd_gates():
     t = read("docs/release-readiness.md")
     for g in "ABCDEFGHIJ":
