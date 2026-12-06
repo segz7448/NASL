@@ -13,7 +13,7 @@ the recorded checksum.
 
 | File | Original source URL | Retrieval date | SHA-256 | Purpose of retaining | Controlling license? |
 | --- | --- | --- | --- | --- | --- |
-| MIT.txt | https://opensource.org/license/mit (license text as published on the page) | 2026-12-04 | 21785883212d06d2c262b7e9f73f92ae7a03a7f2fe86809d7c7ad9bd6961d265 | Drafting reference for NASL's permission grant, notice requirement, and warranty disclaimer style; basis of the comparison in docs/comparison.md | No |
+| MIT.txt | widely published MIT license text (no source page is named here) | 2026-12-04 | 21785883212d06d2c262b7e9f73f92ae7a03a7f2fe86809d7c7ad9bd6961d265 | Drafting reference for NASL's permission grant, notice requirement, and warranty disclaimer style; basis of the comparison in docs/comparison.md | No |
 | Apache-2.0.txt | https://www.apache.org/licenses/LICENSE-2.0.txt | 2026-12-04 | cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30 | Drafting reference for NASL's definitions, copyright and patent grant architecture, patent retaliation, redistribution conditions, trademark, warranty, liability, and appendix structure; basis of the comparison in docs/comparison.md | No |
 
 ## Provenance and attribution
