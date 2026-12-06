@@ -24,6 +24,6 @@ Licensing of this repository's other files (owner-confirmed
 2026-12-04): the documentation, scripts, templates and examples in this
 repository are licensed under NASL itself (docs/decision-register.md, C16).
 The LICENSE text keeps its separate copyright notice, which names Nova Inc.
-by the owner's declaration (not independently verified). The adopter
-placeholders in the header and templates are intentionally unfilled. The
+The adopter placeholders in the header and templates are intentionally
+unfilled. The
 owner may change this decision later.

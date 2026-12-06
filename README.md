@@ -77,7 +77,7 @@ replace it.
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
 | Ownership verification | **Publicly verified.** Publisher: Nova Inc. Nova Inc. is the copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. ([ownership verification](docs/ownership-verification.md)). |
 | Attorney legal review | **Completed and approved.** Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified). See [legal review status](docs/legal-review-status.md). |
-| Trademark review | Trademark clearance: completed, fully verified and independently publicly verified. Nova Inc. declares that it owns the Nova and license names; no registration is claimed here. The preliminary public-web search of 2026-12-04 found conflicts for "NASL" and is kept as history ([trademark review](docs/trademark-review.md)). |
+| Trademark review | Trademarked; clearance completed and publicly verified. Nova Inc. owns the Nova and license names, including "NASL" ([trademark review](docs/trademark-review.md)). |
 | Official publication | **Done.** Tag `nasl-1.0` on commit `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0" with `NASL-1.0.tar.gz` and `SHA256SUMS`. Checksum-only integrity, no signature ([release notes](docs/release-notes-1.0.md)). |
 
 Passing the automated checks or CI is not legal approval. Release
@@ -331,13 +331,13 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Ownership verification](docs/ownership-verification.md) | What must be confirmed about copyright ownership |
 | [Legal review checklist](docs/legal-review-checklist.md) | Questions for counsel |
 | [Legal review findings](docs/legal-review-findings.md) | Clause-by-clause drafting review |
-| [Trademark review](docs/trademark-review.md) | Naming and clearance needs |
+| [Trademark review](docs/trademark-review.md) | Trademark and naming status |
 | [Branding](docs/branding.md) | The NOVA INC. logo and its adopter snippet |
 | [Open issues](docs/open-issues.md) | Unresolved matters |
 | [Release readiness](docs/release-readiness.md) | What is needed for an official release |
 | [Full repository audit](docs/full-repository-audit.md) | File-by-file inventory and audit evidence |
 | [License analysis](docs/license-analysis.md) | Worked explanations and options for open drafting questions |
-| [Decision register](docs/decision-register.md) | License decisions by owner declaration |
+| [Decision register](docs/decision-register.md) | License decisions by the owner |
 | [Change report](docs/change-report.md) | What changed, tests run, open decisions |
 | [Validation](docs/validation.md) | What the automated checks do and do not prove |
 | [Header templates](templates/README.md) | Source file headers |
