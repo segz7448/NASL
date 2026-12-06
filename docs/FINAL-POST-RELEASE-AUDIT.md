@@ -50,7 +50,6 @@ The final main SHA after this audit's pull request cannot be written into this f
 - Decision 5 (independent ownership evidence) stays open as the owner stated. The release was authorized without it.
 - Pool definitions: eligible licensing income, contribution eligibility and size, allocation formula, establishment procedure, administration, record keeping, deductions, and the meaning of "rights holder".
 - Confidential channel for lawyer requests (`osh@novamail.store` delivery not tested).
-- Public announcement (readiness item 16): a text exists and the website carries an announcements page. Whether the owner counts it as done is for the owner.
 - A bar admission or place of licence for the attorney is not stated and not recorded.
 
 ## Security findings
@@ -67,7 +66,7 @@ The final main SHA after this audit's pull request cannot be written into this f
 - `http://license.novamail.store/nasl/` answers 301.
 - `/nasl/LICENSE.txt`: 30754 bytes, sha256 `7508ca38...ef9bab94`, equal to `LICENSE` at the tag.
 - `/verify.json` lists NASL commit `45198fc66df538fef703787de3866a9f73d649c4`.
-- The announcements page carries a release announcement for both licenses.
+- The announcements page carries a release announcement for both licenses. Readiness item 16 (public announcement) is recorded as published and verified by the owner (2026-12-05): `/announcements/nasl-1-0/` answers 200.
 - Finding: the `/nasl/` mirror page still shows the pre-release README (it says the tag and release do not exist). It must be rebuilt from main after this round merges. Not verified after a rebuild.
 - Finding: the site does not link `NASL-1.0.tar.gz`. It is a GitHub release asset only.
 - Not checked in this audit: certificate details, desktop and mobile rendering.

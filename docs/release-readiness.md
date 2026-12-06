@@ -21,7 +21,7 @@ marked "Done" are verified in this repository; everything else is open.
 | 13 | Release notes | Done | `docs/release-notes-1.0.md`. The release body carries the published notes. |
 | 14 | Archive integrity | Done | `SHA256SUMS` of `NASL-1.0.tar.gz` is a release asset (checksum-only, owner-accepted). |
 | 15 | Repository tagging | Done | Tag `nasl-1.0` on `45198fc66df538fef703787de3866a9f73d649c4`, created 2026-12-05. The tag ruleset was set back to active. |
-| 16 | Public announcement | Open | Not done. Authorized by the owner. The release is published and verified; a draft text is prepared for the owner. |
+| 16 | Public announcement | Passed (published and verified) | Published on the official website: `https://license.novamail.store/announcements/` carries the NASL 1.0 announcement and `https://license.novamail.store/announcements/nasl-1-0/` answers 200 (verified 2026-12-05). Recorded as published and verified by the owner. Other distribution channels are separate and stay un-done. |
 
 Do not create a tag, GitHub release, website, or announcement without
 explicit authorization from the project owner. The lifecycle is in
