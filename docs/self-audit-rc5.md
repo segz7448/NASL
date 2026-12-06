@@ -47,7 +47,7 @@ The attorney review is owner-stated. This audit did not verify it and the reposi
 
 ## Round 17 addendum (documentation synchronization and pool invariant checks)
 
-- The current verification record in `docs/change-report.md` was synchronized to live main `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13, CI run 47573706983, success), and the PR #12 record was kept as history. The adoption guide no longer calls the text an unreviewed draft.
+- The current verification record in `docs/change-report.md` was synchronized (historical record) to live main `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13, CI run 47573706983, success), and the PR #12 record was kept as history. The adoption guide no longer calls the text an unreviewed draft.
 - The website verification update was recorded in `docs/release-readiness.md`: plain HTTP answers 301 to HTTPS and the deployed `/nasl/LICENSE.txt` is byte-identical to `LICENSE`; `docs/open-issues.md` items 26 and 30 were updated to match.
 - New validator checks pin the owner-supplied pool invariants in `docs/contributor-pool.md` (ten percent absolute aggregate maximum, no scaling by contributor or contribution count, no separate individual monetary cap, exactly six months, voluntary participation, no automatic royalty or guaranteed payment, no amendment of `LICENSE`, Parts 2 and 3 not in effect) and a new check keeps noncommercial wording out of `LICENSE`. New negative regression fixtures mutate each invariant and require the matching check to fail.
 - `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). No tag and no release were created.

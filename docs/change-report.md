@@ -9,14 +9,14 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13, NASL: voluntary contributor pool as a separate document, squash merge). State verified 2026-12-05 (about 3:26 PM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (153 checks, 238 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `fe4827e58cb27b305f373f7839bef05c38ad2459` (PR #14, Round 17, squash merge). State verified 2026-12-05 (about 4:50 PM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (153 checks, 238 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `e26eeb55aa0b034ee243a431e84e361f4696683a` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47573706983> |
-| CI commit | `e26eeb55aa0b034ee243a431e84e361f4696683a` |
+| Main commit | `fe4827e58cb27b305f373f7839bef05c38ad2459` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47585122787> |
+| CI commit | `fe4827e58cb27b305f373f7839bef05c38ad2459` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |

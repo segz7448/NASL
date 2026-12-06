@@ -94,9 +94,9 @@ Earlier assessments are kept. A new row is added for each reassessment.
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| Current main SHA | VERIFIED | `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13), read from GitHub (`git ls-remote`) on 2026-12-05 about 3:23 PM PST. Historical: `898edbc74087062a112dddab3d00f845bcf7e2d6` (about 9:00 AM), `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
-| Current validation run | VERIFIED | Run 47573706983 for `e26eeb5`, success, workflow `validate`, job `validate`. Historical: run 47514306699 for `898edbc`, run 47490446599 for `1c1ace5` |
-| Actual release candidate SHA | Designated by the state of main | RC5 is `e26eeb55aa0b034ee243a431e84e361f4696683a` until a later commit is merged. No tag exists |
+| Current main SHA | VERIFIED | `fe4827e58cb27b305f373f7839bef05c38ad2459` (PR #14), read from GitHub on 2026-12-05 about 4:50 PM PST. Historical: `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13), `898edbc74087062a112dddab3d00f845bcf7e2d6` (about 9:00 AM), `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
+| Current validation run | VERIFIED | Run 47585122787 for `fe4827e`, success, workflow `validate`, job `validate`. Historical: run 47573706983 for `e26eeb5`, run 47514306699 for `898edbc`, run 47490446599 for `1c1ace5` |
+| Actual release candidate SHA | Designated by the state of main | RC5 is `fe4827e58cb27b305f373f7839bef05c38ad2459` until a later commit is merged. No tag exists |
 | Website verification | VERIFIED | See the website verification record below (2026-12-05) |
 | Official download availability | VERIFIED | `https://license.novamail.store/nasl/LICENSE.txt` serves the LICENSE with the same SHA-256 as the repository file. `raw.githubusercontent.com` also matches |
 | Archive and checksum status | NOT STARTED | No release archive exists |
