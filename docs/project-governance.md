@@ -28,11 +28,12 @@ open items are listed at the end.
 ## Legal review
 
 - The attorney review of NASL 1.0 is complete and passed, as stated by
-  the owner. It is recorded in `docs/legal-review-status.md`.
+  the owner. It is recorded in `docs/legal-review-status.md`. The owner names the
+  reviewing attorney as Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified).
 - The approved legal provisions are preserved. A change to the legal
   terms needs explicit owner approval and a version decision.
-- The reviewer's name, the date and the written outcome are recorded
-  only if the owner supplies them. They are not invented.
+- The reviewer's name is recorded as the owner supplied it. The date and the
+  written outcome are recorded only if the owner supplies them. They are not invented.
 
 ## Releases
 

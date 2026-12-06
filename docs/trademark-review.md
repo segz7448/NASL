@@ -1,9 +1,14 @@
 # Trademark and naming review
 
-Status: **not cleared. Conflicts found for "NASL" (other owner, other
-goods). Professional clearance required.** A preliminary public-web
-search was run on 2026-12-04 (record below). It is not a clearance, and
-no registration or exclusive right is claimed for any name here.
+Status: **completed (owner-stated, not independently verified).** The
+owner stated on 2026-12-05 that trademark clearance has been done. The
+repository holds no clearance opinion, professional search report,
+attorney or professional name, or date for it, and the project did not
+verify it. No registration or exclusive right is claimed for any name
+here. Historical status (2026-12-04): not cleared, conflicts found for
+"NASL" (other owner, other goods), professional clearance required. A
+preliminary public-web search was run on 2026-12-04 (record below). It
+is not a clearance, and it is kept as recorded history.
 
 ## Owner declaration
 
@@ -61,6 +66,10 @@ clearance required**. The full name and "Nova" are **inconclusive**. An
 official register search has **not been performed**.
 
 ## What is needed
+
+Historical list, written before the owner's 2026-12-05 statement above.
+The owner states clearance is done; the repository holds no evidence of
+any of these steps.
 
 1. A trademark clearance search by a qualified professional in the
    jurisdictions where the name will be used, covering software and

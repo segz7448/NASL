@@ -31,7 +31,7 @@ Legal impact: none. `LICENSE` was not changed. Release impact: none. Gates D, E,
 | NSAL touched | No NSAL path in `git status` |
 | Stale main SHA or run shown as current | `1c1ace5` and run 47490446599 appear only in entries labeled historical |
 | Unlabeled "no DNS" or "not verified" wording | The validator website check passes. A fixture covers the stale case |
-| Claim of OSI approval, SPDX registration, legal review or Nova ownership | A search of all Markdown found only negations and checklist wording |
+| Claim of external approval, identifier registration, legal review or Nova ownership | A search of all Markdown found only negations and checklist wording |
 | Invented contact | The only address is `osh@novamail.store`, stated by the owner. Delivery not tested. Confidential handling is BLOCKED |
 | Operative LICENSE clause slipped in | The clause is only in `docs/proposed-false-ownership-clause.md`, marked NOT OPERATIVE |
 | Website claims not backed by a test | The website record rows cite checks run on 2026-12-05. Plain HTTP and mirror freshness are PARTIAL, not Passed |

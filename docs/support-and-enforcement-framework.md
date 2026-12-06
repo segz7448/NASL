@@ -819,7 +819,7 @@ choice this document makes or can change; how it applies to any particular
 project or dispute still depends on the facts and the applicable law.
 
 The owner states that the attorney review of NASL is complete and passed
-(see [legal review status](legal-review-status.md)). No enforceability claim
+(reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified); see [legal review status](legal-review-status.md)). No enforceability claim
 is made for any particular dispute. This framework creates no new operative
 legal obligation. It describes the license text as written. It is not a representation
 that any court has construed it, and it is not legal advice.
