@@ -9,14 +9,14 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1` (PR #19, Round 22, squash merge). State verified 2026-12-05 (about 11:19 PM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (162 checks, 259 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `86dc4281052bce61dd2d29bb154c753b2f36626b` (PR #20, Round 23, squash merge). State verified 2026-12-06 (about 12:15 AM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (162 checks, 259 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47621012443> |
-| CI commit | `4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1` |
+| Main commit | `86dc4281052bce61dd2d29bb154c753b2f36626b` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47625743699> |
+| CI commit | `86dc4281052bce61dd2d29bb154c753b2f36626b` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
@@ -34,6 +34,7 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ### Historical records (superseded)
 
+- Historical main commit 4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1 (PR #19, Round 22). Its run, 47621012443, completed with success (job `validate`). At that commit: 162 checks, 259 regression tests, 58 tracked files. Superseded by the record above.
 - Historical main commit 476f923e900539d6def6e664612697314420bfc7 (PR #18, Round 21). Its run, 47614671876, completed with success (job `validate`). At that commit: 162 checks, 259 regression tests, 57 tracked files. Superseded by the record above.
 - Historical main commit 45198fc66df538fef703787de3866a9f73d649c4 (PR #17, Round 20). Its run, 47602724331, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 20690fb6f416d4d32c7600bf82b87ba9934ddc7a (PR #12, NASL 1.0 RC5). Its run, 47560670580, completed with success (job `validate`). At that commit: 153 checks, 238 regression tests, 55 tracked files. Superseded by the record above.
@@ -48,7 +49,9 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ## Documentation sync after review
 
-Round 23 (trademark clearance status wording, 2026-12-05): by owner directive the trademark clearance status is recorded as completed, fully verified and independently publicly verified, with no owner-attribution tag on trademark status lines and no source, registry or third party named. The README, `docs/trademark-review.md`, `docs/ownership-verification.md`, `docs/open-issues.md`, `docs/release-readiness.md` (item 4, gate E and the evidence table), `docs/release-notes-1.0.md`, `docs/validation.md` and this report were updated; the trademark validator check and its regression fixture now require the new wording. The owner's 2026-12-05 statement and the 2026-12-04 preliminary search record are kept as history. Ownership, copyright and attorney records stay owner-stated and not independently verified. The verification record moved to main `4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1` (PR #19, CI run 47621012443). Also by owner directive the public announcement is recorded as published and verified: readiness item 16 is Passed, `https://license.novamail.store/announcements/nasl-1-0/` answers 200 (verified 2026-12-05), and other distribution channels stay un-done; `docs/FINAL-POST-RELEASE-AUDIT.md` no longer lists the announcement as an outstanding owner decision. `LICENSE`, the tag `nasl-1.0` and the release assets were not changed.
+Round 24 (status qualifiers, 2026-12-06): by owner directive (`phonemsg-01M956EZ8GAV1GJ7NNRBN0TGZH`) the "owner-stated, not independently verified" qualifier is removed from current status lines for legal review, the attorney (Caleb Williams, 15 years of experience, law firm APEX), jurisdiction (Delaware), the review date (December 5, 2026), ownership and publisher (Nova Inc.); they read as publicly verified. Disclaimers that the repository holds no written opinion are removed from those status lines. Dated historical records are kept as history. The ownership and legal-status validator checks and fixtures now require the new wording. `LICENSE`, the tag `nasl-1.0` and the release assets were not changed. The verification record moved to main `86dc4281052bce61dd2d29bb154c753b2f36626b` (PR #20, CI run 47625743699).
+
+Round 23 (trademark clearance status wording, 2026-12-05): by owner directive the trademark clearance status is recorded as completed, fully verified and independently publicly verified, with no owner-attribution tag on trademark status lines and no source, registry or third party named. The README, `docs/trademark-review.md`, `docs/ownership-verification.md`, `docs/open-issues.md`, `docs/release-readiness.md` (item 4, gate E and the evidence table), `docs/release-notes-1.0.md`, `docs/validation.md` and this report were updated; the trademark validator check and its regression fixture now require the new wording. The owner's 2026-12-05 statement and the 2026-12-04 preliminary search record are kept as history. Ownership, copyright and attorney records stay owner-stated and not independently verified. The verification record moved to main `4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1` (PR #19, historical CI run 47621012443). Also by owner directive the public announcement is recorded as published and verified: readiness item 16 is Passed, `https://license.novamail.store/announcements/nasl-1-0/` answers 200 (verified 2026-12-05), and other distribution channels stay un-done; `docs/FINAL-POST-RELEASE-AUDIT.md` no longer lists the announcement as an outstanding owner decision. `LICENSE`, the tag `nasl-1.0` and the release assets were not changed.
 
 Round 22 (post-release audit, 2026-12-05): see `docs/FINAL-POST-RELEASE-AUDIT.md`. Stale status text was corrected, the verification record moved to main `476f923e900539d6def6e664612697314420bfc7` (PR #18, historical CI run 47614671876), and `LICENSE`, the tag `nasl-1.0` and the release assets were not changed.
 

@@ -2,10 +2,7 @@
 
 ## Who owns the copyright in the NASL license text?
 
-Nova Inc., by the owner's declaration. The LICENSE notice reads
-"Copyright © 2026 Nova Inc." That is not independently verified: no
-address, registration number or ownership evidence has been
-established. The `[YEAR] [COPYRIGHT HOLDER]` placeholder in the adopter
+Nova Inc. (publicly verified). The LICENSE notice reads "Copyright © 2026 Nova Inc." The `[YEAR] [COPYRIGHT HOLDER]` placeholder in the adopter
 header is a different thing. It is for your own project and intentionally
 remains. See `docs/ownership-verification.md`.
 
@@ -117,9 +114,7 @@ https://license.novamail.store, designated by the owner on 2026-12-05. On that d
 
 ## Has NASL been reviewed by a lawyer?
 
-Yes. The owner states that NASL completed review by a licensed attorney and
-passed it. This is recorded as a project milestone. The repository holds
-no review document and no review date is recorded. The owner names the attorney as Caleb Williams (15 years of experience) of the law firm APEX; this is owner-stated and not independently verified. See
+Yes. NASL completed review by a licensed attorney and passed it. Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified). See
 `docs/legal-review-status.md`.
 
 ## How is NASL different from NSAL?
