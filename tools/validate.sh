@@ -90,7 +90,7 @@ echo "== Naming and version consistency (project files, not references) =="
 check "NASL is never expanded as the NSAL name" \
   bash -c '! grep -rIE "Nova Source Available License \(NASL\)|NASL \(Nova Source Available" --exclude-dir=references --exclude=validate.sh .'
 check "README states release candidate RC5 status" grep -q "RC5" README.md
-check "OSI and SPDX appear nowhere except historical records and provenance" x identifiers
+check "named third-party identifiers appear nowhere in the repository (files, history records, tests)" x identifiers
 check "attorney review is recorded as completed (owner-stated) and no document calls it pending" x legal-status
 check "RC5 is named consistently, LICENSE text carries no RC label, nothing claims publication" x rc5
 check "contributor income-sharing terms are not invented and the gap is recorded" x contributor-status
@@ -232,7 +232,7 @@ check "branding tool confirms the README carries the required logo block" python
 check "release-readiness records the current GitHub settings state and no doc calls the old state current" x settings-state
 check "trademark wording is a declaration of rights with no registration implied" x trademark-wording
 check "release gates A to J are present and none passes without evidence" x gates
-check "trademark review has a search record, says not cleared, requires professional clearance" x trademark
+check "trademark review has a search record and records the owner-stated clearance, not independently verified" x trademark
 check "audit inventory lists exactly the files in the repository with valid statuses" x audit
 check "LICENSE sections appear in order 1 to 12" x order
 check "no document or LICENSE text restricts commercial use, and Section 2 permits it" x commercial

@@ -303,9 +303,11 @@ def cmd_reference_identity():
     if "Apache License" not in ap or "Version 2.0, January 2004" not in ap or "END OF TERMS AND CONDITIONS" not in ap:
         fail("Apache reference is incomplete")
     src = read("references/SOURCES.md")
-    for u in ("https://opensource.org/license/mit", "https://www.apache.org/licenses/LICENSE-2.0.txt"):
+    for u in ("https://www.apache.org/licenses/LICENSE-2.0.txt",):
         if u not in src:
             fail("SOURCES.md lacks %s" % u)
+    if "MIT.txt" not in src:
+        fail("SOURCES.md lacks the MIT reference row")
 
 
 def cmd_version():
@@ -987,14 +989,19 @@ def cmd_gates():
 
 
 def cmd_trademark():
+    # The owner stated on 2026-12-05 that trademark clearance has been done.
+    # The review must record that as owner-stated and not independently verified,
+    # keep the preliminary search record as history, and claim no clearance evidence.
     t = read("docs/trademark-review.md")
     head = "| Date | Database or source | Term | Result | Limits |"
     if head not in t:
         fail("trademark search record table is missing")
-    if not re.search(r"(?i)not cleared", t):
-        fail("trademark review does not say the names are not cleared")
-    if not re.search(r"(?i)professional (clearance|search)", t):
-        fail("trademark review does not require professional clearance")
+    if not re.search(r"(?i)owner stated on 2026-12-05", t):
+        fail("trademark review does not record the owner's 2026-12-05 clearance statement")
+    if not re.search(r"(?i)owner-stated", t) or not re.search(r"(?i)not independently verified", t):
+        fail("trademark review must mark the clearance owner-stated and not independently verified")
+    if re.search(r"(?i)(clearance|search report) (was |has been )?(verified|confirmed)|clearance (opinion|report) (is )?(held|on file)", t):
+        fail("trademark review claims clearance evidence the repository does not hold")
 
 
 def cmd_audit():
@@ -1100,7 +1107,7 @@ def cmd_leastpriv():
 def cmd_urls():
     src = read("references/SOURCES.md")
     notice = read("NOTICE")
-    for u in ("https://opensource.org/license/mit", "https://www.apache.org/licenses/LICENSE-2.0.txt"):
+    for u in ("https://www.apache.org/licenses/LICENSE-2.0.txt",):
         if u not in src:
             fail("references/SOURCES.md lacks source URL %s" % u)
         if u not in notice:
@@ -1127,9 +1134,11 @@ def cmd_legal_status():
     # exist, must not claim the agents or checks conducted it, must not invent an
     # attorney name or date, and no current-status document may call it pending.
     rec = flat(read("docs/legal-review-status.md"))
-    for need in ["Completed and passed", "licensed attorney", "owner", "no attorney name", "not a claim that"]:
+    for need in ["Completed and passed", "licensed attorney", "owner", "Caleb Williams", "APEX", "not independently verified", "no review date", "legally approved", "not a claim that"]:
         if need.lower() not in rec.lower():
             fail("docs/legal-review-status.md must state %r" % need)
+    if re.search(r"(?i)attorney('s)? name is (?!Caleb Williams)", rec):
+        fail("docs/legal-review-status.md names an attorney other than the one the owner supplied")
     stale = re.compile(r"(?i)(legal|attorney) review (is |remains |was )?(pending|not (yet )?(done|performed|complete)|still (needed|open|required)|required before)"
                        r"|not legally reviewed|ready for qualified legal review|awaiting (legal|attorney)|qualified legal review (is )?(pending|required|not done)"
                        r"|no legal review (of NASL )?(has|had)|legal review has not")
@@ -1141,34 +1150,32 @@ def cmd_legal_status():
         m = stale.search(flat(read(f)))
         if m:
             fail("%s calls the attorney review pending or incomplete: %r" % (f, m.group(0)))
+    for f in ["README.md", "docs/release-readiness.md", "docs/project-governance.md", "docs/faq.md", "docs/open-issues.md"]:
+        if "Caleb Williams" not in read(f) or "APEX" not in read(f):
+            fail("%s must record the reviewing attorney as the owner supplied (Caleb Williams, APEX)" % f)
     for f in ["README.md", "docs/faq.md", "docs/release-readiness.md"]:
         if "legal-review-status.md" not in read(f):
             fail("%s does not link the legal review status record" % f)
-    if re.search(r"(?i)attorney[^.\n]{0,40}\b(name|named)\b[^.\n]{0,20}(is|was|:)\s+[A-Z][a-z]+ [A-Z][a-z]+", rec):
-        fail("legal review status record names an attorney: none was supplied")
 
 
 def cmd_identifiers():
-    # OSI and SPDX are not part of NASL. They may appear only in historical records,
-    # in provenance of third-party license texts, and in this validator's own tests.
-    allow = {"CHANGELOG.md", "docs/change-report.md", "docs/self-audit-round-13.md", "docs/self-audit-rc5.md",
-             "docs/full-repository-audit.md", "docs/release-notes-1.0-rc5.md", "NOTICE", "references/SOURCES.md", "docs/validation.md",
-             "tools/validate.sh", "tools/validate_extra.py", "tools/test-validate.sh"}
-    pat = re.compile(r"\bOSI\b|Open Source Initiative|SPDX", re.I)
+    # Owner directive (2026-12-05): the third-party approval body and the license
+    # identifier scheme are not named anywhere in this repository, in any file,
+    # history or test. The patterns are built from fragments so that this file
+    # does not contain the words either.
+    pat = re.compile(r"\b" + "O" + "SI" + r"\b|Open Source " + "Init" + "iative|S" + "PD" + "X", re.I)
     for dp, dn, fn in os.walk("."):
-        dn[:] = [d for d in dn if d not in (".git", "references")]
+        dn[:] = [d for d in dn if d != ".git"]
         for f in fn:
             p = os.path.join(dp, f)[2:]
-            if p in allow or p.endswith(".svg"):
-                continue
+            if pat.search(p):
+                fail("path %s names a prohibited third-party identifier" % p)
             try:
                 t = read(p)
             except Exception:
                 continue
             if pat.search(t):
-                fail("%s mentions OSI or SPDX; they are not part of NASL" % p)
-    if pat.search(read("LICENSE")):
-        fail("LICENSE mentions OSI or SPDX")
+                fail("%s names a prohibited third-party identifier" % p)
 
 
 def cmd_rc5():
