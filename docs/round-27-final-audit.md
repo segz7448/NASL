@@ -6,7 +6,7 @@ This audit records what was run on the Round 27 working tree before the pull req
 
 | Item | Value |
 |---|---|
-| Base commit | `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 26, PR #23) |
+| Historical base commit (Round 27) | `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 26, PR #23) |
 | Tag `nasl-1.0` | `45198fc66df538fef703787de3866a9f73d649c4`, read from the remote, not moved |
 | Tracked files at base | 62 |
 | Files in this tree | 69 (see `docs/file-inventory.md`, every file has a row and a treatment) |
@@ -33,5 +33,5 @@ The shards split one numbered list of tests. Each shard runs the tests whose num
 - The Round 26 CI log was not re-read for its 165 and 276 counts.
 - GitHub rulesets and the tag ruleset were not re-read in this run.
 - The Worker deployment identifier is the deploying agent's report. Only the served bytes were checked publicly (`docs/release-readiness.md`).
-- The `nasl-1.0` release body was not edited. The proposed note is in `docs/release-body-post-release-note.md`.
+- The `nasl-1.0` release body was not edited by the Round 27 pull request. The note in `docs/release-body-post-release-note.md` was applied afterwards (Round 28, 2026-12-06 17:53 UTC).
 - Open owner decisions stay open: `docs/open-issues.md` items 20, 21, 22, 28 and 31.

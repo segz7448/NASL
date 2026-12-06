@@ -200,7 +200,7 @@ Release-time gates against current facts. "Historical" means the gate belongs to
 | --- | --- | --- |
 | Required approving review and a second reviewer (item 20) | Open. The `protect-main` ruleset has 0 required approvals and no code-owner review | Owner decision. Needs repository settings access. Not applied |
 | Version identity of `main` `LICENSE` versus the released text (item 31) | Open owner decision | See `docs/versioning.md` |
-| GitHub release body of `nasl-1.0` still carries release-time wording about the attorney review, ownership and trademark (described there as owner statements, with no review document or review date held) that was accurate at publication and is historical, not current | Open. The body is not edited by this round | Owner-authorized release edit with a dated post-release note. The proposed text is in `docs/release-body-post-release-note.md`. Not applied |
+| GitHub release body of `nasl-1.0` carries release-time wording about the attorney review, ownership and trademark (described there as owner statements, with no review document or review date held) that was accurate at publication and is historical, not current | Resolved 2026-12-06 17:53 UTC. The original body is kept as history and a dated post-release clarification is appended | Applied and read back through the GitHub API: original 2146 characters unchanged, clarification appended, tag and both assets unchanged. Text and verification: `docs/release-body-post-release-note.md` |
 | Website mirror refresh after any `LICENSE` or mirrored-document change | Recurring | Redeploy and re-verify; record each result |
 | Decisions 1 and 2, confidential handling (item 28) | Open owner decisions | `docs/open-issues.md` |
 
