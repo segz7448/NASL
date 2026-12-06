@@ -50,21 +50,27 @@ records its evidence, who verified it and when. Gates A, C, D, E, F, G, H, I and
 Earlier on 2026-12-04 a read-only check found no rulesets and no branch protection. That is historical. The owner then approved and applied a main branch ruleset. The current state was read again from the public GitHub rulesets API on 2026-12-05 (about 2:35 AM PST) with main at `1c1ace5`:
 
 - Two rulesets exist: `protect-main` and `protect-release-tags` (added 2026-12-05, see below). `protect-main`, enforcement active, target the default branch (`main`), no bypass actors.
-- It restricts deletions, blocks force pushes, requires a pull request before merging with 0 required approvals, no code-owner review, no dismissal of stale approvals, no last-push approval and no review-thread resolution, and requires the status check `validate` (GitHub Actions, not strict).
-- Because code-owner review is off, `.github/CODEOWNERS` is not enforced.
+- Historical (as read on 2026-12-05): it restricts deletions, blocks force pushes, requires a pull request before merging with 0 required approvals, no code-owner review, no dismissal of stale approvals, no last-push approval and no review-thread resolution, and requires the status check `validate` (GitHub Actions, not strict).
+- Historical (superseded 2026-12-06 11:19 AM PST, see the update below): because code-owner review was off, `.github/CODEOWNERS` was not enforced.
 - Historical (read 2026-12-05 about 9:02 AM PST): no tag ruleset existed. At about 9:15 AM PST the ruleset `protect-release-tags` (id 28823613) was created, active, targeting all tags with the rules restrict creations, restrict updates, restrict deletions and block force pushes, and an empty bypass list. The checkbox state was re-read from the saved ruleset page. This was done with the user's approval relayed by the coordinating agent. Because the bypass list is empty, nobody can create a tag until the ruleset is changed by the owner. There are no tags and no releases.
 - Commit signatures: GitHub reports the main commit signature as verified (reason valid, committer GitHub). Signature verification by GitHub is not a release signing key.
 - Historical: on 2026-12-04 and on 2026-12-05 about 2:35 AM PST `license.novamail.store` had no DNS record. That is superseded by the website verification record below (2026-12-05, about 9:00 AM PST).
 - The workflow itself creates no release and uses no secrets. It has read-only permissions (contents and actions) and sets `NASL_ONLINE=1` so the verification-record check reads live GitHub data (see `docs/validation.md`).
 
+### Update 2026-12-06 (about 11:19 AM PST): code-owner review enabled on `protect-main`
+
+By the owner's decision (relayed as `phonemsg-01M969ZTPN0TDCJWD561M7NR7V`), the `protect-main` ruleset (id 28772927, active, target `main`) was changed in the GitHub settings page and read back after a page reload: pull request required with **1 required approval**, **Require review from Code Owners** on, the required status check `validate` and block force pushes unchanged, and the bypass list now holds one actor, the **Repository admin** role, set to Always allow. No other setting was changed. GitHub asked for no extra authentication.
+
+Dependency, stated plainly: the only code owner in `.github/CODEOWNERS` is `@segz7448`, the account that authors the pull requests, and GitHub does not let an author approve their own pull request. No second reviewer or second code owner is configured and none was invented. So no independent approval can be given today. Without the bypass, every pull request to `main` would be blocked, including the owner's. The owner therefore merges through the repository-admin bypass, and independent review is not yet in effect for pull requests the owner authors. It becomes real when a second code owner or collaborator is added to `.github/CODEOWNERS`. The "approval of the most recent reviewable push" setting stays off.
+
 ### Is independent approval needed for this release?
 
-Yes, in the sense that a release should not rest on the same single account that wrote and merged the change. Today the ruleset requires a pull request but 0 approvals, so the author can merge. Whether to require approval is the owner's decision and nothing below has been applied, because changing repository settings needs the owner. Every item records its consequence.
+Yes, in the sense that a release should not rest on the same single account that wrote and merged the change. Until 2026-12-06 the ruleset required a pull request but 0 approvals, so the author could merge; it now requires 1 approval and code-owner review with a repository-admin bypass, see the update above. Whether to require approval is the owner's decision and nothing below has been applied, because changing repository settings needs the owner. Every item records its consequence.
 
 | Setting | Current | Recommendation | Consequence if applied |
 | --- | --- | --- | --- |
-| Required approving review | 0 | Require 1 for `LICENSE` and release changes | A repository with one maintainer cannot approve its own pull request, so a second reviewer must exist first, or the owner must accept being blocked |
-| Code owner review | Off | Turn on once a second reviewer exists | `.github/CODEOWNERS` would then be enforced |
+| Required approving review | 1 (since 2026-12-06, admin bypass for the owner) | Keep; add a second reviewer | A repository with one maintainer cannot approve its own pull request, so a second reviewer must exist first, or the owner must accept being blocked |
+| Code owner review | On (since 2026-12-06) | Keep; the only code owner is the PR author, so add a second code owner | `.github/CODEOWNERS` is enforced for others; the owner merges through the admin bypass |
 | Dismiss stale approvals on new commits | Off | Turn on with required review | An approval no longer covers later edits |
 | Required status check | `validate` required | Keep | None |
 | Tag creation controls | APPLIED: `protect-release-tags` restricts creation | Keep | A tag needs the owner to change or disable the ruleset first |
@@ -116,7 +122,7 @@ Read from the repository settings pages while signed in as the owner, and from t
 | --- | --- | --- |
 | Branch ruleset `protect-main` | Active, 4 rules, targets the default branch, no bypass actors | Rules: deletion, non-fast-forward, pull request (0 approvals), required status check `validate` |
 | Tag ruleset | `protect-release-tags`, active, id 28823613, all tags, restrict creations, updates and deletions, block force pushes, no bypass actors (created 2026-12-05 about 9:15 AM PST; earlier at 9:02 AM none existed) | A tag cannot be created, moved or deleted until the owner changes the ruleset. Creation is a separate rule and is included |
-| Required reviewers and CODEOWNERS | 0 required approvals, code-owner review off | `.github/CODEOWNERS` is not enforced. No second reviewer exists and none was invented |
+| Required reviewers and CODEOWNERS | 1 required approval and code-owner review on (since 2026-12-06), repository-admin bypass | The only code owner is the PR author, so independent approval is not possible yet. No second reviewer exists and none was invented |
 | Default workflow permissions | Read repository contents and packages | `validate.yml` sets `contents: read` and `actions: read` |
 | Actions allowed | All actions and reusable workflows. Pinning to a full commit SHA is not required by the setting | The workflow pins its checkout action by commit SHA itself |
 | Fork pull request workflows | Approval required for first-time contributors | |
@@ -198,7 +204,7 @@ Release-time gates against current facts. "Historical" means the gate belongs to
 
 | Item | State | Action |
 | --- | --- | --- |
-| Required approving review and a second reviewer (item 20) | Open. The `protect-main` ruleset has 0 required approvals and no code-owner review | Owner decision. Needs repository settings access. Not applied |
+| Required approving review and a second reviewer (item 20) | Partly done 2026-12-06: `protect-main` requires 1 approval and code-owner review, with a repository-admin bypass for the owner. No independent code owner exists | Add a second code owner or collaborator to `.github/CODEOWNERS` (owner decision); then the bypass can be reconsidered |
 | Version identity of `main` `LICENSE` versus the released text (item 31) | Decided 2026-12-06: preserve NASL 1.0; `main` restored byte for byte to the released text. Website refresh pending | Redeploy the site from the restored `LICENSE`, then re-read and record it here. See `docs/versioning.md` |
 | GitHub release body of `nasl-1.0` carries release-time wording about the attorney review, ownership and trademark (described there as owner statements, with no review document or review date held) that was accurate at publication and is historical, not current | Resolved 2026-12-06 17:53 UTC. The original body is kept as history and a dated post-release clarification is appended | Applied and read back through the GitHub API: original 2146 characters unchanged, clarification appended, tag and both assets unchanged. Text and verification: `docs/release-body-post-release-note.md` |
 | Website mirror refresh after any `LICENSE` or mirrored-document change | Recurring | Redeploy and re-verify; record each result |

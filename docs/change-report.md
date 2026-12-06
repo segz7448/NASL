@@ -7,6 +7,14 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 30 (2026-12-06): records for code-owner review, the release-body second note and the Round 29 main state
+
+Changes on top of main `fe3c6776ea6d8b0446c6f8fc138f79ba16f0585d` (Round 29, PR #26). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, byte-identical to the released text). No tag, release asset or release setting changed in this pull request.
+
+- External actions done before this pull request: the second dated clarification was appended to the `nasl-1.0` release body (2026-12-06, 19:16 UTC; `docs/release-body-post-release-note.md`), and the `protect-main` ruleset was changed to require 1 approval and Code Owners review with a repository-admin Always-allow bypass (`docs/release-readiness.md`, read back after a reload).
+- Dependency recorded: the only code owner is the PR author, so no independent approval is possible and the owner merges through the admin bypass. Item 20 stays open (partly applied).
+- The current verification record moves to main `fe3c677` and its successful push CI run.
+
 ## Round 29 (2026-12-06): LICENSE restored to the released text (owner decision)
 
 Changes on top of main `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` (Round 28, PR #25). The owner decided to preserve NASL 1.0 (`phonemsg-01M969ZTPN0TDCJWD561M7NR7V`). `LICENSE` changed: SHA-256 prefix before f3632814d0fc17d1, after 7508ca38db2c8a32. `LICENSE` on `main` is now byte-identical to the released text at tag `nasl-1.0` (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). The tag, the release assets and the release are untouched.
@@ -50,25 +58,25 @@ Changes on top of main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 25, PR 
 
 ## Current verification
 
-This record is the verified state of Round 28 main (the base of Round 29). Round 29 changes are listed in the first section and become part of main when the Round 29 pull request merges.
+This record is the verified state of Round 29 main (the base of Round 30). Round 30 changes are listed in the first section and become part of main when the Round 30 pull request merges.
 
-Verified main commit: `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` (PR #25, Round 28, squash merge). The successful CI run on that commit (run 47685501691, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 10:58 AM PST). The counts below were read from the run's own job log in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 296 VALIDATOR TESTS PASSED`, with no `command not found` and no failed fixture.
+Verified main commit: `fe3c6776ea6d8b0446c6f8fc138f79ba16f0585d` (PR #26, Round 29, squash merge). The successful CI run on that commit (run 47690216910, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 11:30 AM PST). The counts below were read from the run's own job log in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 298 VALIDATOR TESTS PASSED`, with no `command not found` and no failed fixture.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47685501691> |
-| CI commit | `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` |
+| Main commit | `fe3c6776ea6d8b0446c6f8fc138f79ba16f0585d` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47690216910> |
+| CI commit | `fe3c6776ea6d8b0446c6f8fc138f79ba16f0585d` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
 | Repository validation | `169/169` |
-| Regression tests | `296/296` |
+| Regression tests | `298/298` |
 | Tracked files | `69` |
 | Tags | `1` |
 | Releases | `1` |
-| Main ruleset | `protect-main` (active) |
+| Main ruleset | `protect-main` (active; 1 required approval, code-owner review, repository-admin bypass) |
 | Required status check | `validate` required on `main` |
 | Tag ruleset | `protect-release-tags` (active, ruleset 28823613, applied 2026-12-05 about 9:15 AM PST, all tags, restricts creation, update and deletion, blocks force pushes, no bypass actors) |
 | LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` |
