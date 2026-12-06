@@ -1,6 +1,6 @@
 # Proposed false-ownership and attribution clause (NOT OPERATIVE)
 
-Status: PROPOSAL FOR OWNER APPROVAL. This document is not part of the license. The operative `LICENSE` is unchanged and its SHA-256 is `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`. Nothing here takes effect until the owner approves the exact wording (Decision 1 and Decision 2 in [open issues](open-issues.md)). This is not legal advice and has had no legal review.
+Status: PROPOSAL FOR OWNER APPROVAL. This document is not part of the license. The operative `LICENSE` is not changed by this proposal. Nothing here takes effect until the owner approves the exact wording (Decision 1 and Decision 2 in [open issues](open-issues.md)). This is not legal advice and has had no legal review.
 
 ## 1. The owner's stated policy
 
