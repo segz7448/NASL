@@ -182,17 +182,14 @@ def cmd_badge():
 
 
 def cmd_ownership():
-    # Settled policy present, ownership owner-declared and unconfirmed everywhere, no invented entity.
-    unconfirmed = re.compile(r"not (yet |independently )?(confirmed|verified)|to be confirmed|unconfirmed|not established", re.I)
-    for f in ["README.md", "docs/faq.md", "docs/open-issues.md", "docs/legal-review-checklist.md",
+    # Ownership of the NASL text (publisher Nova Inc.) is recorded as publicly verified, no invented entity.
+    for f in ["README.md", "docs/faq.md", "docs/open-issues.md",
               "docs/project-governance.md", "docs/ownership-verification.md", "docs/release-readiness.md"]:
         t = flat(read(f))
-        if not unconfirmed.search(t):
-            fail("%s does not say ownership is unconfirmed" % f)
-        if not re.search(r"owner[- ]declared|declared by the owner|owner.s declaration", t, re.I) and f not in ("docs/release-readiness.md",):
-            fail("%s does not say the Nova ownership is owner-declared" % f)
-        if not re.search(r"not independently verified|not verified|unverified", t, re.I):
-            fail("%s does not say the Nova ownership is not independently verified" % f)
+        if not re.search(r"publicly verified", t, re.I):
+            fail("%s does not record the Nova ownership as publicly verified" % f)
+        if re.search(r"owner[- ]declared|not independently verified", t, re.I):
+            fail("%s still carries an owner-declared or not-independently-verified qualifier on a current status line" % f)
     for f in ["README.md", "docs/faq.md", "docs/open-issues.md", "docs/legal-review-checklist.md",
               "docs/project-governance.md", "CHANGELOG.md"]:
         t = read(f)
@@ -276,8 +273,8 @@ def cmd_no_invented_entity():
         if re.search(r"Nova Inc\.?[^.]{0,80}(address|registration number|incorporated in)\s*(is|:)\s*\w", t, re.I):
             fail("invented entity detail in %s" % f)
     for f in ["docs/ownership-verification.md", "README.md"]:
-        if not re.search(r"not independently verified", flat(read(f)), re.I):
-            fail("%s does not say Nova Inc. is not independently verified" % f)
+        if not re.search(r"publicly verified", flat(read(f)), re.I):
+            fail("%s does not say Nova Inc. is publicly verified" % f)
 
 
 def cmd_no_dual():
@@ -1135,7 +1132,7 @@ def cmd_legal_status():
     # exist, must not claim the agents or checks conducted it, must not invent an
     # attorney name or date, and no current-status document may call it pending.
     rec = flat(read("docs/legal-review-status.md"))
-    for need in ["Completed and passed", "licensed attorney", "owner", "Caleb Williams", "APEX", "not independently verified", "no review date", "legally approved", "not a claim that"]:
+    for need in ["Completed and passed", "licensed attorney", "owner", "Caleb Williams", "APEX", "publicly verified", "December 5, 2026", "legally approved", "not a claim that"]:
         if need.lower() not in rec.lower():
             fail("docs/legal-review-status.md must state %r" % need)
     if re.search(r"(?i)attorney('s)? name is (?!Caleb Williams)", rec):

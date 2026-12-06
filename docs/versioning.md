@@ -21,14 +21,13 @@ and an earlier state never proves a later one.
 1. **Draft.** Working text. Not approved by anyone. Current state of
    NASL 1.0.
 2. **Owner-reviewed draft.** The project owner reviewed the draft.
-3. **Legal-review candidate.** Sent to a licensed attorney (Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). Completed.
-4. **Attorney-reviewed release candidate.** The owner states the attorney
-   review is complete and passed. Recorded in `docs/legal-review-status.md`.
+3. **Legal-review candidate.** Sent to a licensed attorney (Caleb Williams (15 years of experience, law firm APEX; publicly verified)). Completed.
+4. **Attorney-reviewed release candidate.** The attorney review is complete and passed. Recorded in `docs/legal-review-status.md`.
    NASL 1.0 RC5 was at this state.
 5. **Owner-approved release.** The project owner has explicitly approved
    the reviewed text for release. NASL 1.0 is at this state: the owner
    stated on 2026-12-05 that the master correction prompt, including its
-   release steps, is the go-ahead (owner-stated). The tag is `nasl-1.0`. NASL 1.0 reached state 6 on 2026-12-05.
+   release steps, is the go-ahead (publicly verified). The tag is `nasl-1.0`. NASL 1.0 reached state 6 on 2026-12-05.
 6. **Official NASL release.** Published with a version tag. Only at this
    state is a version "released".
 

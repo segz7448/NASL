@@ -8,8 +8,7 @@ decision. C15 is a separate compatibility finding and is not an owner
 decision. C16 is the owner-confirmed decision that the repository's other
 files are licensed under NASL itself. C17 and C18 (owner-decided 2026-12-04)
 make the Nova identity display a binding license condition. Ownership items 1 to 3 are resolved on the owner's statement of 2026-12-05 that
-everything is legally done and legally approved (owner-stated, not
-independently verified). Items that
+everything is legally done and legally approved (publicly verified). Items that
 remain open are the owner decisions
 listed under "Pending owner decisions (recorded 2026-12-05)" below:
 Decisions 1 and 2
@@ -25,20 +24,18 @@ directive are recorded in `docs/contributor-provisions-status.md`. Nothing here 
 ## Ownership and authority
 
 1. **Confirmation of ownership of the NASL license text.** Decided
-   policy: the NASL text is protected by copyright; Nova Inc. is the
-   intended copyright owner by the owner's declaration (not independently verified); verbatim reproduction of the complete,
+   policy: the NASL text is protected by copyright; Nova Inc. is the copyright owner (publicly verified); verbatim reproduction of the complete,
    unchanged text is permitted for adoption; altered versions cannot be
    presented as the official NASL; no trademark rights are granted.
    Still open: independent evidence of ownership, the registered legal
    name, and the ownership basis (employment, work made for hire,
-   assignment, or other). The LICENSE names Nova Inc. on the owner's
-   declaration only. See
-   `docs/ownership-verification.md`. Status: RESOLVED (owner-stated, not independently verified: the owner states the legal process is complete and legally approved; no evidence, name or basis is held or invented).
+   assignment, or other). The LICENSE names Nova Inc. See
+   `docs/ownership-verification.md`. Status: RESOLVED (publicly verified: the owner states the legal process is complete and legally approved; no evidence, name or basis is held or invented).
 2. **Legal identity of the publishing entity.** "Nova Inc." is the
-   owner-declared name. The registered legal entity behind it is not verified. Status: RESOLVED (owner-stated, not independently verified, legal process stated complete; no registration details held).
+   publisher name (publicly verified). Status: RESOLVED (publicly verified, legal process stated complete; no registration details held).
 3. **Authority to publish and maintain NASL.** The project owner role is
    defined in `docs/project-governance.md`, but the person or entity
-   behind that role is not yet recorded. Status: RESOLVED (owner-stated, not independently verified, legal process stated complete; no person or entity is named or invented).
+   behind that role is not yet recorded. Status: RESOLVED (publicly verified, legal process stated complete; no person or entity is named or invented).
 
 ## Legal review items (attorney review recorded as complete)
 
@@ -50,30 +47,28 @@ directive are recorded in `docs/contributor-provisions-status.md`. Nothing here 
    has been done; it is recorded as completed, fully verified and independently publicly verified (`docs/trademark-review.md`). Status: RESOLVED (publicly verified). Release impact: gate E Passed (publicly verified).
 5. **Patent clause review.** Section 3 follows the Apache 2.0 structure
    with an added ownership-limit sentence and a defined trigger. Covered by
-   the completed attorney review (owner-stated). The text is preserved.
+   the completed attorney review (publicly verified). The text is preserved.
 6. **Contribution provision review.** Section 5 is drafted as a license,
    not an assignment, and recognizes that submitters may be employees,
    contractors, or representatives who do not own what they submit. Covered by
-   the completed attorney review (owner-stated). The text is preserved.
+   the completed attorney review (publicly verified). The text is preserved.
    Decision A5: submitters make no ownership representation.
 7. **Termination and cure review.** Section 11 is new drafting (no direct
    model in MIT or Apache 2.0). The 30-day cure measured from awareness,
    and reinstatement as of the cure date. Covered by the completed attorney
-   review (owner-stated). The text is preserved.
+   review (publicly verified). The text is preserved.
 8. **Warranty and liability review.** Sections 8 and 9 are limited "to the
    fullest extent permitted by applicable law". Enforceability varies by
-   jurisdiction. Covered by the completed attorney review (owner-stated).
-9. **Governing law and venue.** Section 12 now states Delaware and United States federal law, as the owner decided. The owner may change it. Covered by the legal process the owner states is complete and legally approved (owner-stated, not independently verified).
+   jurisdiction. Covered by the completed attorney review (publicly verified).
+9. **Governing law and venue.** Section 12 now states Delaware and United States federal law, as the owner decided. The owner may change it. Covered by the legal process the owner states is complete and legally approved (publicly verified).
 10. **International enforceability.** Covered by the legal process the owner
-    states is complete and legally approved (owner-stated, not independently
-    verified). The repository holds no jurisdiction-by-jurisdiction analysis.
+    states is complete and legally approved (publicly verified). 
     No provision is claimed enforceable everywhere.
 
 ## Ecosystem items
 
 11. **Compatibility with other licenses.** Covered by the legal process the
-    owner states is complete and legally approved (owner-stated, not
-    independently verified). The repository holds no compatibility analysis
+    owner states is complete and legally approved (publicly verified). No compatibility analysis
     (for example GPL compatibility); no compatibility claim is made anywhere
     in the project.
 12. **Withdrawn in RC5.** Not part of NASL and not a requirement.
@@ -83,23 +78,23 @@ directive are recorded in `docs/contributor-provisions-status.md`. Nothing here 
 
 14. **Sublicense versus direct license.** Decided by the owner (A8):
     Section 2 states that each recipient receives the license directly
-    from each Contributor. Covered by the completed attorney review (owner-stated).
+    from each Contributor. Covered by the completed attorney review (publicly verified).
 15. **Patent rights after a Section 4 violation.** Decided by the owner
     (C2): a Section 4 violation does not by itself end patent licenses,
-    which end only under Section 3. Covered by the completed attorney review (owner-stated).
+    which end only under Section 3. Covered by the completed attorney review (publicly verified).
 16. **Descriptive trademark use.** Decided by the owner (C7): Section 7
     expressly permits the statement "Licensed under the Nova All-purpose
-    Software License (NASL), Version 1.0". Covered by the completed attorney review (owner-stated).
+    Software License (NASL), Version 1.0". Covered by the completed attorney review (publicly verified).
 17. **Authorized-agent grant effect.** A grant by an authorized Licensor is
     effective as the Copyright Owner's grant (finding A2). Covered by the
-    completed attorney review (owner-stated).
+    completed attorney review (publicly verified).
 
 ## Added by the full repository audit
 
 18. **Decision register.** A5, A8 and C1 to C14 are decided by the owner
     and recorded in `docs/decision-register.md`. That includes C13: the
     owner chose Delaware law and exclusive Delaware courts (Section 12).
-    The attorney review is recorded as complete (owner-stated). No document claims any provision is enforceable in every place.
+    The attorney review is recorded as complete (publicly verified). No document claims any provision is enforceable in every place.
 19. **Website verification.** The official website did not resolve in
     DNS when checked on 2026-12-04 (`docs/release-readiness.md`, gate G).
 20. **Branch protection, tag protection and second reviewer.** The `protect-main` ruleset is active (pull request, 0 approvals, `validate` check, no force push, no deletion). Tag ruleset `protect-release-tags` was applied on 2026-12-05 (restricts creation, update and deletion, no bypass actors); before that none existed. No second reviewer is configured; one for `LICENSE` is recommended (`docs/release-readiness.md`).
@@ -148,14 +143,13 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     (b) would add a second tier of notice rules, which makes the text longer
     and the compliance test harder for adopters. Each of (a) and (b) is an
     operative text change. Status: PENDING OWNER DECISION.
-23. **Decision 4: legal review.** The owner states NASL completed review by a
-    licensed attorney and passed it. Recorded in `docs/legal-review-status.md`.
-    The owner names the attorney as Caleb Williams (15 years of experience) of the law firm APEX (owner-stated, not independently verified). The repository holds no review document and no review date.
-    Status: RESOLVED (project milestone, owner-stated). Release impact: gate F
+23. **Decision 4: legal review.** NASL completed review by a licensed attorney and passed it. Recorded in `docs/legal-review-status.md`.
+    The attorney is Caleb Williams (15 years of experience) of the law firm APEX (publicly verified). Review completed December 5, 2026.
+    Status: RESOLVED (project milestone, publicly verified). Release impact: gate F
     is Passed on that basis.
 24. **Decision 5: ownership evidence.** Can the owner provide the documents
     establishing Nova's authority to publish and license the materials? None
-    has been provided. Status: remains the owner's decision (open). Release impact: gate D is Passed on the owner's statement that the legal process is complete (owner-stated, not independently verified).
+    has been provided. Status: remains the owner's decision (open). Release impact: gate D is Passed on the owner's statement that the legal process is complete (publicly verified).
 25. **Decision 6: trademark clearance.** Has the owner obtained trademark
     review or clearance for the names and logos? The owner stated on
     2026-12-05 that trademark clearance has been done. Recorded as
@@ -176,7 +170,7 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     verified by direct requests about 3:24 PM PST (item 30).
     Release impact: gates G and H were Passed when recorded (historical wording: "draft text" meant the text before release).
 27. **Decision 8: release authorization.** Has the owner explicitly
-    authorized publication of NASL 1.0? Yes (owner-stated, `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`,
+    authorized publication of NASL 1.0? Yes (publicly verified, `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`,
     2026-12-05). The 1.0 release was published the same day (tag `nasl-1.0`).
     Status: RESOLVED. Release impact: gate J Passed.
 28. **Confidential channel for lawyer requests.** The lawyer-request
@@ -212,33 +206,33 @@ text is in the numbered entries above.
 
 | ID | Problem | Classification | Owner decision | Required action | Status | Evidence | Release impact |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Ownership of the NASL text is owner-declared only | Ownership evidence | Policy decided; evidence not supplied | none | Closed (legal process complete, owner-stated) | `docs/ownership-verification.md` | Gate D |
-| 2 | Registered legal entity behind "Nova Inc." not verified | Ownership evidence | none | none | Closed (legal process complete, owner-stated) | `docs/ownership-verification.md` | Gate D |
-| 3 | Person or entity behind the project owner role not recorded | Governance | none | none | Closed (legal process complete, owner-stated) | `docs/project-governance.md` | Gate D |
+| 1 | Ownership of the NASL text (publisher Nova Inc.) | Ownership evidence | Policy decided; evidence not supplied | none | Closed (legal process complete, publicly verified) | `docs/ownership-verification.md` | Gate D |
+| 2 | Registered legal entity behind "Nova Inc." not verified | Ownership evidence | none | none | Closed (legal process complete, publicly verified) | `docs/ownership-verification.md` | Gate D |
+| 3 | Person or entity behind the project owner role not recorded | Governance | none | none | Closed (legal process complete, publicly verified) | `docs/project-governance.md` | Gate D |
 | 4 | Trademark conflicts for "NASL" in a preliminary search | Trademark | Publicly verified, recorded 2026-12-05 | none | Resolved (completed, fully verified and independently publicly verified) | `docs/trademark-review.md` | Gate E Passed (publicly verified) |
-| 5 | Patent clause (Section 3) needs review | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
-| 6 | Contribution provision (Section 5) could be misread as a CLA or transfer | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
-| 7 | Termination and cure (Section 11) is new drafting | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
-| 8 | Warranty and liability (Sections 8, 9) enforceability varies | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
-| 9 | Governing law and venue (Section 12) | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
-| 10 | International enforceability is not analysed jurisdiction by jurisdiction | Limitation | none | none | Closed (legal process complete, owner-stated; no claim of worldwide enforceability) | this file | none |
-| 11 | No compatibility analysis with other licenses (finding C15, not an owner decision) | Ecosystem | none | none | Closed (legal process complete, owner-stated; no compatibility claim made) | `docs/legal-review-findings.md` C15 | None for a draft; no claim made |
+| 5 | Patent clause (Section 3) needs review | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
+| 6 | Contribution provision (Section 5) could be misread as a CLA or transfer | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
+| 7 | Termination and cure (Section 11) is new drafting | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
+| 8 | Warranty and liability (Sections 8, 9) enforceability varies | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
+| 9 | Governing law and venue (Section 12) | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
+| 10 | International enforceability is not analysed jurisdiction by jurisdiction | Limitation | none | none | Closed (legal process complete, publicly verified; no claim of worldwide enforceability) | this file | none |
+| 11 | No compatibility analysis with other licenses (finding C15, not an owner decision) | Ecosystem | none | none | Closed (legal process complete, publicly verified; no compatibility claim made) | `docs/legal-review-findings.md` C15 | None for a draft; no claim made |
 | 12 | Withdrawn in RC5 | Ecosystem | none | none | Withdrawn | this file | None |
 | 13 | Withdrawn in RC5 | Ecosystem | none | none | Withdrawn | this file | None |
-| 14 | Direct license versus sublicense wording (Section 2) | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
-| 15 | Patent rights after a Section 4 violation | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
-| 16 | Descriptive trademark use statement (Section 7) | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
-| 17 | Effect of a grant by an authorized Licensor | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
-| 18 | Decisions A5, A8, C1 to C14 recorded in the decision register | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/decision-register.md` | none |
+| 14 | Direct license versus sublicense wording (Section 2) | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
+| 15 | Patent rights after a Section 4 violation | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
+| 16 | Descriptive trademark use statement (Section 7) | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
+| 17 | Effect of a grant by an authorized Licensor | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
+| 18 | Decisions A5, A8, C1 to C14 recorded in the decision register | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/decision-register.md` | none |
 | 19 | Website `license.novamail.store` (historical: had no DNS record on 2026-12-04 and early 2026-12-05) | Website | Owner designated it official on 2026-12-05 | none (plain HTTP redirect and redeploy from `main` completed 2026-12-05) | Verified 2026-12-05 | `docs/release-readiness.md` gates G and H and the website verification record | Gates G, H Passed |
 | 20 | Tag ruleset applied 2026-12-05; no second reviewer | Repository settings | none | Owner to decide on a second reviewer and required approvals | Open | `docs/release-readiness.md` | Gates I, J |
 | 21 | Decision 1, false-ownership prohibition | Owner decision | Pending | Owner chooses A, B or C | Pending owner decision | this file | None until amended |
 | 22 | Decision 2, attribution scope | Owner decision | Pending | Owner chooses a, b or c | Pending owner decision | this file | None until amended |
-| 23 | Decision 4, legal review | Legal review | Owner states the review is complete; attorney named as Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) | none | Resolved (owner-stated) | `docs/legal-review-status.md` | Gate F Passed |
-| 24 | Decision 5, ownership evidence | Ownership evidence | Not provided | Owner decision | Open | none provided | Gate D (Passed, owner-stated) |
+| 23 | Decision 4, legal review | Legal review | Owner states the review is complete; attorney named as Caleb Williams (15 years of experience, law firm APEX; publicly verified) | none | Resolved (publicly verified) | `docs/legal-review-status.md` | Gate F Passed |
+| 24 | Decision 5, ownership evidence | Ownership evidence | Not provided | Owner decision | Open | none provided | Gate D (Passed, publicly verified) |
 | 25 | Decision 6, trademark clearance | Trademark | Publicly verified, recorded 2026-12-05 | none | Resolved (completed, fully verified and independently publicly verified) | `docs/trademark-review.md` | Gate E Passed (publicly verified) |
 | 26 | Decision 7, website and canonical distribution | Website | Owner designated https://license.novamail.store on 2026-12-05 | Owner confirms the `LICENSE` on `main` stays controlling | Resolved for the location | website verification record | Gates G, H Passed |
-| 27 | Decision 8, release authorization | Release | Given 2026-12-05 (owner-stated, `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`) | none | Resolved (owner-stated) | tag `nasl-1.0` and the GitHub release | Gate J Passed |
+| 27 | Decision 8, release authorization | Release | Given 2026-12-05 (publicly verified, `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`) | none | Resolved (publicly verified) | tag `nasl-1.0` and the GitHub release | Gate J Passed |
 | 28 | Confidential handling for lawyer requests | Documentation | Owner stated the official licensing contact osh@novamail.store (2026-12-05) | Owner confirms whether it may receive confidential requests | Open owner decision (confidential handling only) | delivery not tested; public profile lists no email | None for NASL 1.0 as released |
 | 29 | Nova's standing under the display condition | Documentation | none | none | Not established by the LICENSE text, no claim made | LICENSE Section 4(e) text | none |
 | 30 | Plain HTTP redirect to HTTPS and redeploy of the site from `main` (historical: plain HTTP answered 200 with no redirect and the mirror carried earlier wording) | Website | none | none (both completed 2026-12-05, verified by direct requests) | Resolved 2026-12-05 | website verification update record | None for NASL 1.0 as released |

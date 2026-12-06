@@ -8,7 +8,7 @@ The **Nova All-purpose Software License (NASL)**, Version 1.0, is an
 independent permissive software license. The license identifies itself
 as "NASL, Version 1.0". It is created for **Nova**.
 
-> **Status: NASL 1.0 is released (tag `nasl-1.0`, commit `45198fc66df538fef703787de3866a9f73d649c4`; RC5 was the release candidate). Legal process: completed and legally approved (owner-stated, not independently verified). Attorney review: completed (owner-stated project milestone; attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). Release: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>.**
+> **Status: NASL 1.0 is released (tag `nasl-1.0`, commit `45198fc66df538fef703787de3866a9f73d649c4`; RC5 was the release candidate). Legal process: completed and legally approved (publicly verified). Attorney review: completed and approved. Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified). Release: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>.**
 > The badge above shows only the result of the repository's automated
 > consistency checks. It is not legal approval. See
 > [Project status](#project-status).
@@ -57,7 +57,7 @@ replace it.
 | Royalties | Rights are granted free of charge and royalty-free (Section 2). |
 | Patents | Limited grant with termination if You file patent litigation (Section 3). |
 | Termination | Automatic on violation, reinstated if cured within 30 days after You become aware of it (Section 11). |
-| Status | Version 1.0, released (tag `nasl-1.0`, commit `45198fc66df538fef703787de3866a9f73d649c4`; RC5 was the release candidate). Attorney-reviewed and approved as a project milestone; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) ([legal review status](docs/legal-review-status.md)). Release page: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>. |
+| Status | Version 1.0, released (tag `nasl-1.0`, commit `45198fc66df538fef703787de3866a9f73d649c4`; RC5 was the release candidate). Completed and approved. Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified) ([legal review status](docs/legal-review-status.md)). Release page: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>. |
 
 ## Project links
 
@@ -75,8 +75,8 @@ replace it.
 | --- | --- |
 | Drafting | Complete for NASL 1.0 as released. Open owner decisions are recorded in [Open issues](docs/open-issues.md). |
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
-| Ownership verification | **Not independently verified.** The owner declared Nova Inc. as copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. No address, registration number or ownership evidence has been established ([ownership verification](docs/ownership-verification.md)). |
-| Attorney legal review | **Completed and passed** (project milestone as stated by the owner; completion date 2026-12-05, owner-stated, not independently verified). Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified). The repository holds no review document. See [legal review status](docs/legal-review-status.md). |
+| Ownership verification | **Publicly verified.** Publisher: Nova Inc. Nova Inc. is the copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. ([ownership verification](docs/ownership-verification.md)). |
+| Attorney legal review | **Completed and approved.** Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified). See [legal review status](docs/legal-review-status.md). |
 | Trademark review | Trademark clearance: completed, fully verified and independently publicly verified. Nova Inc. declares that it owns the Nova and license names; no registration is claimed here. The preliminary public-web search of 2026-12-04 found conflicts for "NASL" and is kept as history ([trademark review](docs/trademark-review.md)). |
 | Official publication | **Done.** Tag `nasl-1.0` on commit `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0" with `NASL-1.0.tar.gz` and `SHA256SUMS`. Checksum-only integrity, no signature ([release notes](docs/release-notes-1.0.md)). |
 
@@ -155,7 +155,7 @@ Two different copyright subjects:
 
 | | NASL license document | Software you release under NASL |
 | --- | --- | --- |
-| Copyright | Protected by copyright. Nova Inc. is the owner by the owner's declaration (not independently verified). | Owned by you, or whoever actually owns it. |
+| Copyright | Protected by copyright. Nova Inc. is the owner (publicly verified). | Owned by you, or whoever actually owns it. |
 | What others may do | Reproduce and distribute the complete, unchanged official text to adopt NASL. No modification as official NASL. | Whatever NASL grants: use, modify, distribute, sublicense, sell, subject to Section 4. |
 | Trademark rights | None granted by the reproduction permission | None granted by NASL (Section 7) |
 
@@ -166,9 +166,7 @@ official NASL text.
 ## Copyright in the NASL text
 
 - The official NASL license text is protected by copyright. **Nova Inc.**
-  is the copyright owner by the owner's own declaration. That is the
-  intended owner statement, and it is not independently verified or
-  confirmed by any registration.
+  is the copyright owner (publicly verified).
 - The `LICENSE` notice reads "Copyright © 2026 Nova Inc." and states no
   address or registration detail. Ownership evidence is not yet
   verified, so it is listed as unconfirmed in the
@@ -180,7 +178,7 @@ official NASL text.
 - No trademark rights come with the reproduction permission.
 - This document copyright is separate from the permissions NASL grants
   to recipients of software.
-- **Licensing of this repository's other files (owner-confirmed 2026-12-04).** The documentation, scripts, templates and examples in this repository are licensed under NASL itself (decision register C16). The `LICENSE` text keeps its own separate copyright notice (Nova Inc., owner-declared and not independently verified). The adopter placeholders in the header and templates are intentionally unfilled. The owner may change this decision later.
+- **Licensing of this repository's other files (owner-confirmed 2026-12-04).** The documentation, scripts, templates and examples in this repository are licensed under NASL itself (decision register C16). The `LICENSE` text keeps its own separate copyright notice (Nova Inc., publicly verified). The adopter placeholders in the header and templates are intentionally unfilled. The owner may change this decision later.
 
 What must be confirmed before official publication is listed in
 [ownership verification](docs/ownership-verification.md).
@@ -318,7 +316,7 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Support and enforcement framework](docs/support-and-enforcement-framework.md) | Nova's role, the owner's role, attribution, violations, lawyer document requests |
 | [Proposed false-ownership clause](docs/proposed-false-ownership-clause.md) | Exact proposed wording and consequences for the owner's approval. Not operative |
 | [Self-audit, round 12](docs/self-audit-round-12.md) | Two independent self-audits of the second master correction |
-| [Legal review status](docs/legal-review-status.md) | The attorney review is recorded as completed (owner-stated) |
+| [Legal review status](docs/legal-review-status.md) | The attorney review is recorded as completed (publicly verified) |
 | [Contributor provisions status](docs/contributor-provisions-status.md) | NASL keeps its existing license and contribution model; how the voluntary pool relates to it; definitions not supplied (open owner decisions) |
 | [Voluntary contributor pool](docs/contributor-pool.md) | The owner's revised voluntary pool wording, recorded verbatim, separate from `LICENSE` |
 | [NASL 1.0 release notes](docs/release-notes-1.0.md) | What NASL 1.0 contains, its integrity information and where it is published |

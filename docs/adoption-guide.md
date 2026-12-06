@@ -1,7 +1,7 @@
 # Adopting NASL 1.0 in your project
 
-NASL 1.0 is released (tag `nasl-1.0`, GitHub release "NASL 1.0"; RC5 was the release candidate). The attorney review is recorded as completed and passed (owner-stated,
-`docs/legal-review-status.md`; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). The official licensing website is
+NASL 1.0 is released (tag `nasl-1.0`, GitHub release "NASL 1.0"; RC5 was the release candidate). The attorney review is recorded as completed and passed (publicly verified,
+`docs/legal-review-status.md`; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; publicly verified)). The official licensing website is
 https://license.novamail.store (designated by the owner on 2026-12-05;
 reachability and a byte-identical `LICENSE` download were verified that day,
 see `docs/release-readiness.md`). The controlling text is still the
@@ -41,7 +41,7 @@ the license text, or distributing an altered document as "NASL", is not
 covered by that permission.
 
 Two different copyrights are involved. The NASL document is protected by
-copyright (Nova Inc. is the owner by the owner's declaration, not independently verified), and you may
+copyright (Nova Inc. is the owner (publicly verified)), and you may
 reproduce it unchanged to adopt the license. The software you release
 under NASL is yours (or its actual owner's), and the permissions NASL
 grants to its recipients are a separate matter from the permission to

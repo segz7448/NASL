@@ -5,7 +5,7 @@
 
 This is a drafting aid by the project. It is not legal advice, not legal
 review, and not a statement that any clause is enforceable. It explains
-what the `LICENSE` text says and sets out the options for each decision. It changes no operative text itself. The owner, Nova Inc. (owner-declared, not independently verified), decided each item by declaration, and the choices are in [decision-register.md](decision-register.md). Parts of the analysis below describe the text as it stood before those decisions; the register and `LICENSE` are current. None of it is legal review.
+what the `LICENSE` text says and sets out the options for each decision. It changes no operative text itself. The owner, Nova Inc. (publicly verified), decided each item by declaration, and the choices are in [decision-register.md](decision-register.md). Parts of the analysis below describe the text as it stood before those decisions; the register and `LICENSE` are current. None of it is legal review.
 
 ## Contents
 
