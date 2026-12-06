@@ -330,7 +330,7 @@ the files. Those stay where they are, as Section 4(c) requires.
 ## 5. Attribution and copyright notices
 
 The table below states NASL's attribution requirements exactly, beside the
-corresponding NSAL 1.0 RC4 terms (the separate source-available license in
+corresponding NSAL 1.0 RC4 terms as they stood when this table was written (a historical comparison; NSAL 1.0 is now released and its published text controls; the separate source-available license in
 the NSAL repository; NSAL is a different license and this column is
 reference only). Every NASL entry cites the LICENSE section that contains it;
 nothing here adds a requirement the LICENSE does not contain. Where the

@@ -47,7 +47,7 @@ Not every failure to mention a person is a license violation, copyright infringe
 2. Because Section 11 ties termination to every condition, a false-ownership statement would end the violator's license, and later use of the Work could then be unlicensed. A copyright owner could then rely on infringement claims in addition to the license. Whether and how a court would treat a given breach (condition or covenant) is a legal question this document does not answer.
 3. Condition (f) binds the person who makes the statement, not Nova. Nova does not enforce it for adopters (see the [support framework](support-and-enforcement-framework.md)).
 4. "Imply" is broad. Counsel should decide whether to keep it, because it makes the boundary less certain for adopters.
-5. NASL 1.0 is a draft that has not been released. The owner must choose how to record the change: amend the 1.0 draft and say so openly in the changelog, the decision register and the legal analysis, or number the new text 1.1. The text must not change silently while the record says it is unchanged.
+5. NASL 1.0 was a draft when this proposal was written and has since been released (tag `nasl-1.0`, 2026-12-05). The released `LICENSE` must not change. Adopting this clause would need a new version (for example 1.1) with an explicit owner decision, a new SHA-256 and a changelog entry. The text must not change silently while the record says it is unchanged.
 6. NSAL has its own text, which already treats a false ownership claim as a material breach (NSAL Sections 4.1 and 9.1). A NASL clause should express the same policy without copying NSAL's commercial terms. NSAL is in a separate repository and is not changed here.
 
 ## 6. If the owner approves
