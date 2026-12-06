@@ -193,10 +193,7 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     `main` (`/verify.json` names commit `e26eeb5`; `/nasl/LICENSE.txt`
     answers 200 and is byte-identical to `LICENSE`, SHA-256
     `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
-    Follow-up (2026-12-06): `LICENSE` on the main branch differs from the
-    released 1.0 text by one sentence (owner-directed removal). The site was
-    redeployed from main on 2026-12-06 (Worker version abbc6430) and serves
-    that main text, with the difference from the 1.0 release flagged on the site.
+    Follow-up (2026-12-06, historical): earlier that day `LICENSE` on the main branch differed from the released 1.0 text by one sentence (owner-directed removal), and the site was redeployed from main (Worker version abbc6430) with that difference flagged. `LICENSE` on main was restored to the released text in Round 29 and the site was redeployed again (Worker version 6bed62a2); see item 31.
     Historical: earlier on 2026-12-05 plain HTTP answered 200 with no
     redirect to HTTPS and the mirrored pages carried the website wording
     from before the designation. Status: RESOLVED. Release impact: none
@@ -213,16 +210,7 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     preserved, and the Round 25 change stays as a historical record and is not
     folded into 1.0. Any future change to operative LICENSE text needs a
     separately authorized versioning process and legal review. No version
-    number is invented. Remaining dependency: the website still serves the
-    former `main` text until it is redeployed from the restored `LICENSE`
-    (read 2026-12-06 about 10:33 AM PST: `verify.json` names SHA `f3632814...`
-    and commit `f0e052a`); the refresh is a separate owner-authorized action
-    and is recorded in `docs/release-readiness.md` once verified. The
-    restored notice sentence is an owner-declaration qualifier that conflicts
-    with the repository records, which show independent verification as
-    completed (VER-002); the released text is not edited here. Status: RESOLVED (owner
-    decision), website refresh pending. Release impact: none on the published
-    release.
+    number is invented. The website was redeployed from the restored `LICENSE` on 2026-12-06 (Worker version 6bed62a2, 12:09 PM PST); `/verify.json` read live at 12:18 PM PST names SHA `7508ca38...bab94` and commit `44ab80e`, equal to the released text. The explanation of how the released notice sentence relates to the later completed verification records (VER-002) is in `docs/ownership-verification.md`, section "The historical sentence in the published NASL 1.0 text". The released text is not edited here. Status: RESOLVED (owner decision, website refreshed). Release impact: none on the published release..
 
 ## Issue register
 
@@ -262,4 +250,4 @@ text is in the numbered entries above.
 | 28 | Confidential handling for lawyer requests | Documentation | Owner stated the official licensing contact osh@novamail.store (2026-12-05) | Owner confirms whether it may receive confidential requests | Open owner decision (confidential handling only) | delivery not tested; public profile lists no email | None for NASL 1.0 as released |
 | 29 | Nova's standing under the display condition | Documentation | none | none | Not established by the LICENSE text, no claim made | LICENSE Section 4(e) text | none |
 | 30 | Plain HTTP redirect to HTTPS and redeploy of the site from `main` (historical: plain HTTP answered 200 with no redirect and the mirror carried earlier wording) | Website | none | none (both completed 2026-12-05, verified by direct requests) | Resolved 2026-12-05 | website verification update record | None for NASL 1.0 as released |
-| 31 | Version identity of `LICENSE` on `main` versus the released 1.0 text (one sentence removed in Round 25) | Release integrity | Decided 2026-12-06: preserve NASL 1.0, restore `main` to the released text | Website redeploy from the restored `LICENSE` (separate authorization) | Resolved (owner decision); website refresh pending | `docs/versioning.md`, `docs/legal-review-status.md`, `LICENSE` | None on the published release |
+| 31 | Version identity of `LICENSE` on `main` versus the released 1.0 text (one sentence removed in Round 25) | Release integrity | Decided 2026-12-06: preserve NASL 1.0, restore `main` to the released text | Website redeploy from the restored `LICENSE` (separate authorization) | Resolved (owner decision); website refreshed 2026-12-06 (Worker version 6bed62a2) | `docs/versioning.md`, `docs/legal-review-status.md`, `LICENSE` | None on the published release |
