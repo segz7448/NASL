@@ -45,3 +45,9 @@ jobs:
         # The regression tests use local fixtures and clear the online
         # settings themselves, so they never depend on GitHub availability.
         run: bash tools/test-validate.sh
+
+      - name: Verify the generated file inventory and occurrence register
+        # The register files are generated from the tree by
+        # tools/occurrence-register.py. --verify regenerates them and fails if
+        # the committed files differ or if any occurrence is unclassified.
+        run: python3 tools/occurrence-register.py --verify
