@@ -232,7 +232,7 @@ check "branding tool confirms the README carries the required logo block" python
 check "release-readiness records the current GitHub settings state and no doc calls the old state current" x settings-state
 check "trademark wording is a declaration of rights with no registration implied" x trademark-wording
 check "release gates A to J are present and none passes without evidence" x gates
-check "trademark review has a search record and records the owner-stated clearance, not independently verified" x trademark
+check "trademark review has a search record and records the clearance as completed, fully verified and independently publicly verified" x trademark
 check "audit inventory lists exactly the files in the repository with valid statuses" x audit
 check "LICENSE sections appear in order 1 to 12" x order
 check "no document or LICENSE text restricts commercial use, and Section 2 permits it" x commercial
