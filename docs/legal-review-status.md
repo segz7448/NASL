@@ -8,7 +8,7 @@ Status: **Completed and passed.** Recorded as a project milestone.
 - Legal process (owner-stated, not independently verified): on 2026-12-05 the owner stated that everything is legally done through the legal process and procedures and is legally approved. The repository holds no document, date or opinion for this and did not verify it. It covers the legal-process items marked completed (owner-stated) in `docs/open-issues.md`. It does not cover ownership facts the owner has not supplied, the pending owner decisions, CLA activation, or tag and release authorization, which stay open.
 - Attorney (owner-stated, not independently verified): Caleb Williams, with 15 years of experience, of the law firm APEX. The owner supplied these details on 2026-12-05 (spelling of the first name confirmed by the owner as Caleb). The repository did not verify the identity, experience, firm or licensure.
 - The source of this record is the owner's statement of the project's legal history, given on 2026-12-05. It is an attorney-reviewed and approved project milestone.
-- The legal provisions the attorney approved are preserved. This release candidate does not reinterpret, weaken, expand or replace them. `LICENSE` is unchanged in RC5 (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
+- The legal provisions the attorney approved are preserved. This release does not reinterpret, weaken, expand or replace them. `LICENSE` is unchanged in RC5 (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
 
 ## What this record is not
 
