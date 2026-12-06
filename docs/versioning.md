@@ -26,7 +26,9 @@ and an earlier state never proves a later one.
    review is complete and passed. Recorded in `docs/legal-review-status.md`.
    NASL 1.0 RC5 is at this state.
 5. **Owner-approved release.** The project owner has explicitly approved
-   the reviewed text for release.
+   the reviewed text for release. NASL 1.0 is at this state: the owner
+   stated on 2026-12-05 that the master correction prompt, including its
+   release steps, is the go-ahead (owner-stated). The tag is `nasl-1.0`.
 6. **Official NASL release.** Published with a version tag. Only at this
    state is a version "released".
 
@@ -37,4 +39,6 @@ Changes of state are recorded in `CHANGELOG.md`.
 NASL 1.0 is at release candidate **RC5**. The license text itself is
 Version 1.0 and carries no RC label. RC5 names the repository and
 documentation release candidate. It has not been tagged, published, or
-officially released.
+officially released. The owner has approved the release; the tag `nasl-1.0` and the
+GitHub release "NASL 1.0" are created from the release commit only after
+the final checks, and this section is updated after publication.

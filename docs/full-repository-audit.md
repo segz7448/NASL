@@ -182,6 +182,7 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `docs/legal-review-status.md` | Attorney review recorded as completed (owner-stated) | Yes | VERIFIED | No | Yes | none | New in RC5. Says what is and is not recorded. | none |
 | `docs/contributor-provisions-status.md` | The owner's decision that NASL keeps its license, and the pool definitions still missing | Yes | VERIFIED | No | Yes | none | New in RC5, rewritten in round 15. Definitions: Blocked by missing source material. | none |
 | `docs/contributor-pool.md` | Owner-supplied voluntary pool text (current), with the not-applied contributor terms and the superseded pool text as history, verbatim | Yes | VERIFIED | No | Yes | none | New in round 15 (named contributor-terms.md then), renamed and restructured in round 16. Text recorded exactly as supplied; separate from `LICENSE`. | none |
+| `docs/release-notes-1.0.md` | NASL 1.0 release notes | Yes | VERIFIED | No | Yes | none | New in round 19. Prepared, not yet published. | none |
 | `docs/release-notes-1.0-rc5.md` | RC5 release notes | Yes | VERIFIED | No | Yes | none | New in RC5. Prepared but not published. | none |
 | `docs/self-audit-rc5.md` | RC5 audit 1 and audit 2 reports | Yes | VERIFIED | No | Yes | none | New in RC5. | none |
 | `docs/self-audit-round-12.md` | Round 12 audit 1 and audit 2 reports | Yes | VERIFIED | No | Yes | none | New in round 12. | none |
