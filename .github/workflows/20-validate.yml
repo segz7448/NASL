@@ -1,0 +1,53 @@
+name: validate
+
+# What this workflow proves: repository structure, license identity and
+# version consistency, reference checksums, ownership and status wording
+# consistency, template consistency, workflow integrity, and Markdown
+# link integrity. What it does NOT prove: legal correctness,
+# enforceability, or legal review. A green run is not legal approval.
+
+on:
+  push:
+  pull_request:
+
+# Minimum permissions: read the repository and read Actions run data, which the
+# online verification needs. No write permission is granted.
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        # actions/checkout v7.0.1 (Node 24). Pinned to the commit of the
+        # tag as verified on 2026-12-04.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history: the current-verification check confirms the
+          # recorded main commit exists and is an ancestor of HEAD.
+          fetch-depth: 0
+
+      - name: Run repository validation (online verification on)
+        # NASL_ONLINE=1 makes the main-record check verify the recorded commit
+        # and CI run against the live GitHub API. If the API cannot be reached
+        # the check fails; it does not fall back to offline mode. The token is
+        # the workflow's own read-only token and is never printed.
+        env:
+          NASL_ONLINE: "1"
+          NASL_VERIFY_TARGET: ci
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash tools/validate.sh
+
+      - name: Run validator regression tests (offline, deterministic fixtures)
+        # The regression tests use local fixtures and clear the online
+        # settings themselves, so they never depend on GitHub availability.
+        run: bash tools/test-validate.sh
+
+      - name: Verify the generated file inventory and occurrence register
+        # The register files are generated from the tree by
+        # tools/occurrence-register.py. --verify regenerates them and fails if
+        # the committed files differ or if any occurrence is unclassified.
+        run: python3 tools/occurrence-register.py --verify
