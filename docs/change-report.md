@@ -22,16 +22,16 @@ Changes on top of main `9469d0dd954db5fbed5734a19c4d71dc2605271b` (Round 25, PR 
 
 ## Current verification
 
-This record is the verified state of Round 25 main. Round 26 changes are listed in the section above and become part of main when PR for Round 26 merges.
+This record is the verified state of Round 25 main (the base of Round 26). Round 26 changes are listed in the section above and become part of main when PR for Round 26 merges.
 
-Verified main commit: `ed7b6baa088fcf22fc2228bcbc5de51102f57021` (PR #21, Round 24, squash merge). State verified 2026-12-06 (about 1:10 AM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (162 checks, 259 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `9469d0dd954db5fbed5734a19c4d71dc2605271b` (PR #22, Round 25, squash merge). The successful CI run on that commit (run 47635003982, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 2:35 AM PST). The counts below are those carried from the Round 24 record and the Round 25 fixtures; the Round 26 pull request re-runs both tools.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `ed7b6baa088fcf22fc2228bcbc5de51102f57021` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47630141419> |
-| CI commit | `ed7b6baa088fcf22fc2228bcbc5de51102f57021` |
+| Main commit | `9469d0dd954db5fbed5734a19c4d71dc2605271b` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47635003982> |
+| CI commit | `9469d0dd954db5fbed5734a19c4d71dc2605271b` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
@@ -49,6 +49,7 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ### Historical records (superseded)
 
+- Historical main commit ed7b6baa088fcf22fc2228bcbc5de51102f57021 (PR #21, Round 24). Its run, 47630141419, completed with success (job `validate`). At that commit: 162 checks, 259 regression tests, 58 tracked files. Superseded by the record above.
 - Historical main commit 86dc4281052bce61dd2d29bb154c753b2f36626b (PR #20, Round 23). Its run, 47625743699, completed with success (job `validate`). At that commit: 162 checks, 259 regression tests, 58 tracked files. Superseded by the record above.
 - Historical main commit 4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1 (PR #19, Round 22). Its run, 47621012443, completed with success (job `validate`). At that commit: 162 checks, 259 regression tests, 58 tracked files. Superseded by the record above.
 - Historical main commit 476f923e900539d6def6e664612697314420bfc7 (PR #18, Round 21). Its run, 47614671876, completed with success (job `validate`). At that commit: 162 checks, 259 regression tests, 57 tracked files. Superseded by the record above.
