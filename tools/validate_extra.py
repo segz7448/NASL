@@ -264,8 +264,15 @@ def cmd_no_invented_entity():
         fail("LICENSE document notice does not name exactly Nova Inc.")
     if "on the owner's own declaration" not in lic:
         fail("LICENSE does not record the owner declaration")
-    if "has not been independently verified" in lic or "not independently verified" in lic:
-        fail("LICENSE carries the not-independently-verified sentence removed by owner directive")
+    # Owner decision 2026-12-06 (preserve NASL 1.0): LICENSE on main is the
+    # released 1.0 text, byte for byte. The notice sentence the released text
+    # carries is therefore expected, and any other text is a change that needs
+    # a separately authorized versioning process.
+    import hashlib as _h
+    if _h.sha256(open("LICENSE", "rb").read()).hexdigest() != "7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94":
+        fail("LICENSE on main is not byte-identical to the released NASL 1.0 text (owner decision 2026-12-06: preserve NASL 1.0)")
+    if "That declaration has not been independently verified." not in lic:
+        fail("LICENSE does not carry the notice sentence of the released NASL 1.0 text")
     if re.search(r"Nova Inc\.?,? (is|are) (the )?(a )?(registered|incorporated|Delaware|Canadian|California)", lic, re.I):
         fail("LICENSE states invented entity details")
     for f in md_files():
@@ -1386,11 +1393,13 @@ def cmd_version_identity():
         if RELEASED_LICENSE_SHA not in t:
             fail("%s does not state the SHA-256 of the released 1.0 text" % f)
     for need in ["Post-release maintenance", "Future version development", "Current lifecycle state",
-                 "post-release change that is not part of the nasl-1.0 release", "No version number is invented"]:
+                 "byte-identical to the released 1.0 text", "No version number is invented"]:
         if need not in fv:
             fail("docs/versioning.md must state %r" % need)
     if re.search(r"(?i)current state of NASL 1\.0|NASL 1\.0 is at this state|NASL 1\.0 reached state 6", v):
         fail("docs/versioning.md puts NASL 1.0 in a draft, review or approval state as its current state")
+    if cur != RELEASED_LICENSE_SHA:
+        fail("LICENSE on main (%s) is not the released 1.0 text (%s)" % (cur, RELEASED_LICENSE_SHA))
     if RELEASE_COMMIT not in fv:
         fail("docs/versioning.md does not name the release commit")
     for f in ["README.md", "docs/legal-review-status.md"]:
