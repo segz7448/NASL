@@ -24,7 +24,7 @@ and an earlier state never proves a later one.
 3. **Legal-review candidate.** Sent to a licensed attorney (Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). Completed.
 4. **Attorney-reviewed release candidate.** The owner states the attorney
    review is complete and passed. Recorded in `docs/legal-review-status.md`.
-   NASL 1.0 RC5 is at this state.
+   NASL 1.0 RC5 was at this state.
 5. **Owner-approved release.** The project owner has explicitly approved
    the reviewed text for release. NASL 1.0 is at this state: the owner
    stated on 2026-12-05 that the master correction prompt, including its
@@ -36,9 +36,9 @@ Changes of state are recorded in `CHANGELOG.md`.
 
 ## Current status
 
-NASL 1.0 is at release candidate **RC5**. The license text itself is
-Version 1.0 and carries no RC label. RC5 names the repository and
-documentation release candidate. It has not been tagged, published, or
+NASL 1.0 is owner-approved for release. The license text itself is
+Version 1.0 and carries no RC label. RC5 was the repository and
+documentation release candidate. NASL 1.0 has not yet been tagged, published, or
 officially released. The owner has approved the release; the tag `nasl-1.0` and the
 GitHub release "NASL 1.0" are created from the release commit only after
 the final checks, and this section is updated after publication.

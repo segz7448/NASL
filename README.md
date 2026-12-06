@@ -8,7 +8,7 @@ The **Nova All-purpose Software License (NASL)**, Version 1.0, is an
 independent permissive software license. The license identifies itself
 as "NASL, Version 1.0". It is created for **Nova**.
 
-> **Status: NASL 1.0 RC5 (release candidate). Legal process: completed and legally approved (owner-stated, not independently verified). Attorney review: completed (owner-stated project milestone; attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). Not published.**
+> **Status: NASL 1.0, owner-approved for release (tag `nasl-1.0`; RC5 was the release candidate). Legal process: completed and legally approved (owner-stated, not independently verified). Attorney review: completed (owner-stated project milestone; attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). Not yet published: the tag and GitHub release do not exist until the release is made.**
 > The badge above shows only the result of the repository's automated
 > consistency checks. It is not legal approval. See
 > [Project status](#project-status).
@@ -57,7 +57,7 @@ replace it.
 | Royalties | Rights are granted free of charge and royalty-free (Section 2). |
 | Patents | Limited grant with termination if You file patent litigation (Section 3). |
 | Termination | Automatic on violation, reinstated if cured within 30 days after You become aware of it (Section 11). |
-| Status | Version 1.0, release candidate RC5. Attorney-reviewed and approved as a project milestone; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) ([legal review status](docs/legal-review-status.md)). Not published: no tag or release. |
+| Status | Version 1.0, owner-approved for release (RC5 was the release candidate). Attorney-reviewed and approved as a project milestone; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) ([legal review status](docs/legal-review-status.md)). Not yet published: no tag or release exists yet. |
 
 ## Project links
 
@@ -67,7 +67,7 @@ replace it.
 | Official licensing website | https://license.novamail.store | Designated by the owner on 2026-12-05. Verified on 2026-12-05: DNS, HTTPS with a valid certificate, and a `LICENSE` download byte-identical to this repository. See the website verification record in [release readiness](docs/release-readiness.md) |
 | Official licensing contact | osh@novamail.store | Stated by the owner on 2026-12-05. Delivery was not tested. It is not a legal service and promises no response |
 | GitHub repository | https://github.com/segz7448/NASL | Live |
-| License text | [LICENSE](LICENSE) | Version 1.0 (release candidate RC5, unpublished) |
+| License text | [LICENSE](LICENSE) | Version 1.0 (owner-approved for release; RC5 was the release candidate; not yet tagged) |
 
 ## Project status
 

@@ -1,6 +1,6 @@
 # Release readiness checklist
 
-NASL 1.0 is at release candidate RC5. This checklist says what must be true before an
+NASL 1.0 is owner-approved for release (RC5 was the release candidate). This checklist says what must be true before an
 official release. Engineering completion is not legal clearance. Items
 marked "Done" are verified in this repository; everything else is open.
 
@@ -11,8 +11,8 @@ marked "Done" are verified in this repository; everything else is open.
 | 3 | Ownership documentation | Passed (owner-stated, not independently verified: legal process stated complete) | Employment, work made for hire, assignment, or other basis, as the owner supplies. |
 | 4 | Trademark review | Passed (owner-stated, not independently verified) | The owner stated on 2026-12-05 that trademark clearance has been done (`docs/trademark-review.md`). No clearance document is held; the preliminary search record is kept as history. |
 | 5 | Attorney legal review | Passed (project milestone, owner-stated) | `docs/legal-review-status.md`. Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified). The owner also states the legal process and procedures are complete and legally approved (owner-stated, not independently verified). The repository holds no review document. |
-| 6 | Documentation completion | Done for RC5 | README, guides, policies, review documents are present and cross-checked by `tools/validate.sh`. Must be re-checked after any legal change. |
-| 7 | Automated validation | Done for RC5 | `tools/validate.sh`. Proves consistency only (`docs/validation.md`). |
+| 6 | Documentation completion | Done for 1.0 (RC5 was the candidate) | README, guides, policies, review documents are present and cross-checked by `tools/validate.sh`. Must be re-checked after any legal change. |
+| 7 | Automated validation | Done for 1.0 (RC5 was the candidate) | `tools/validate.sh`. Proves consistency only (`docs/validation.md`). |
 | 8 | CI success | Check on the release commit | The `validate` workflow must pass on the release commit. CI is not legal approval. |
 | 9 | Version and changelog consistency | Checked by validator | Must be re-checked at release. |
 | 10 | Official website publication | Passed for RC5 on 2026-12-05 (site shows main `e26eeb5`) | Verified: see the website verification record below. Must be refreshed after any change to `LICENSE` or to the mirrored documents. |
@@ -94,9 +94,9 @@ Earlier assessments are kept. A new row is added for each reassessment.
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| Current main SHA | VERIFIED | `21338c9124137e36f884b6732d59b49aa2ffadb1` (PR #15), read from GitHub on 2026-12-05 about 5:25 PM PST. Historical: `fe4827e58cb27b305f373f7839bef05c38ad2459` (PR #14), `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13), `898edbc74087062a112dddab3d00f845bcf7e2d6` (about 9:00 AM), `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
-| Current validation run | VERIFIED | Run 47592146195 for `21338c9`, success, workflow `validate`, job `validate`. Historical: run 47585122787 for `fe4827e`, run 47573706983 for `e26eeb5`, run 47514306699 for `898edbc`, run 47490446599 for `1c1ace5` |
-| Actual release candidate SHA | Designated by the state of main | The release commit is the main commit that carries this record. The tag `nasl-1.0` is created from it. Main at the last check was `21338c9124137e36f884b6732d59b49aa2ffadb1`. No tag exists |
+| Current main SHA | VERIFIED | `459eee8f1daa4dc70a5fa3895c5a917333004950` (PR #16), read from GitHub on 2026-12-05 about 7:00 PM PST. Historical: `21338c9124137e36f884b6732d59b49aa2ffadb1` (PR #15), `fe4827e58cb27b305f373f7839bef05c38ad2459` (PR #14), `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13), `898edbc74087062a112dddab3d00f845bcf7e2d6` (about 9:00 AM), `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
+| Current validation run | VERIFIED | Run 47594564477 for `459eee8`, success, workflow `validate`, job `validate`. Historical: run 47592146195 for `21338c9`, run 47585122787 for `fe4827e`, run 47573706983 for `e26eeb5`, run 47514306699 for `898edbc`, run 47490446599 for `1c1ace5` |
+| Actual release candidate SHA | Designated by the state of main | The release commit is the main commit that carries this record. The tag `nasl-1.0` is created from it. Main at the last check was `459eee8f1daa4dc70a5fa3895c5a917333004950`. No tag exists |
 | Website verification | VERIFIED | See the website verification record below (2026-12-05) |
 | Official download availability | VERIFIED | `https://license.novamail.store/nasl/LICENSE.txt` serves the LICENSE with the same SHA-256 as the repository file. `raw.githubusercontent.com` also matches |
 | Archive and checksum status | NOT STARTED | No release archive exists |
