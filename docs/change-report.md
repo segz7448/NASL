@@ -9,14 +9,14 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `fe4827e58cb27b305f373f7839bef05c38ad2459` (PR #14, Round 17, squash merge). State verified 2026-12-05 (about 4:50 PM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (153 checks, 238 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `21338c9124137e36f884b6732d59b49aa2ffadb1` (PR #15, Round 18, squash merge). State verified 2026-12-05 (about 5:25 PM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (153 checks, 238 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `fe4827e58cb27b305f373f7839bef05c38ad2459` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47585122787> |
-| CI commit | `fe4827e58cb27b305f373f7839bef05c38ad2459` |
+| Main commit | `21338c9124137e36f884b6732d59b49aa2ffadb1` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47592146195> |
+| CI commit | `21338c9124137e36f884b6732d59b49aa2ffadb1` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
@@ -45,6 +45,8 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 - Historical: 126 checks and 93 tests at the PR #2 commit. Current counts are in the table above and in the Tests run section.
 
 ## Documentation sync after review
+
+Round 19 (release preparation, 2026-12-05): recorded the owner's go-ahead (voice message `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`, owner-stated) as gate J Passed, and the owner's acceptance of checksum-only integrity with no signature (`phonemsg-01M94C6MHWA78XZWJC9FQRGTK5`). Ownership evidence and release authorization rows of the evidence table updated. Added `docs/release-notes-1.0.md`. Tag `nasl-1.0`, release title "NASL 1.0". `LICENSE` is unchanged and already carries no RC label. Gate I stays open until the archive and `SHA256SUMS` are built from the release commit and published. No tag or release exists yet.
 
 Round 18 (owner statements on trademark clearance and the attorney, and the identifier directive, 2026-12-05): the external approval body and identifier scheme are no longer named anywhere in the repository, including history records, tests and the validator. the reviewing attorney is recorded as Caleb Williams (15 years of experience) of the law firm APEX, owner-stated and not independently verified (`docs/legal-review-status.md`); no review date, address or opinion is held or invented. the owner stated that trademark clearance has been done. It is recorded as completed (owner-stated, not independently verified) in `docs/trademark-review.md`, `docs/release-readiness.md` (gate E and item 4), `docs/open-issues.md` and `docs/validation.md`, and removed from the open items and blockers. No clearance evidence is held or claimed; the 2026-12-04 preliminary search record is kept as history. The trademark validator check and its fixtures were updated. The owner also stated that everything is legally done through the legal process and procedures and legally approved. It is recorded as owner-stated, not independently verified, in `docs/legal-review-status.md` and applied to open items 9 to 11 and readiness item 1; ownership facts, pending owner decisions, CLA activation and tag or release authorization stay open and unchanged. Ownership items 1 to 3 and gate D are recorded as passed on that same owner statement (owner-stated, not independently verified; no registered name, basis, person or evidence is held or invented). The MIT source-site link was replaced by a neutral note and the validator URL checks now cover the Apache source only. `LICENSE` is unchanged.
 
