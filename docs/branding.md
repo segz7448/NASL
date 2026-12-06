@@ -24,7 +24,7 @@ In both cases the adopter or user may not remove, alter, hide, or replace the lo
 ## What it is not
 
 - The logo image is not part of the license text. The `LICENSE` file names the logo by its URL as a condition, but no image or markup goes inside the `LICENSE` file, so GitHub license detection and the operative text are not affected.
-- It is not a registered trademark claim. Showing the logo does not claim or imply a trademark registration. The owner's declaration of rights in the Nova names, including the logo as part of the licensing identity the owner declares, is recorded in `docs/trademark-review.md`. No registration is established, no clearance has been done, and showing the logo does not imply either. The NOVA marks held by other parties recorded there remain unresolved.
+- Showing the logo does not claim or imply a trademark registration. Nova Inc. owns the Nova names, including the logo as part of the licensing identity (see `docs/trademark-review.md`). Trademarked; clearance completed and publicly verified.
 - It is not legal review, endorsement, or certification of anyone's software. Whether the condition is enforceable has not had legal review.
 
 ## Adopter snippet

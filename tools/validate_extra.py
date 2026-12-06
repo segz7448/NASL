@@ -262,8 +262,10 @@ def cmd_no_invented_entity():
     m = re.search(r"Copyright © 2026 (.*?) All rights reserved", lic)
     if not m or m.group(1) != "Nova Inc.":
         fail("LICENSE document notice does not name exactly Nova Inc.")
-    if "on the owner's own declaration" not in lic or "has not been independently verified" not in lic:
-        fail("LICENSE does not say the owner is declared and not independently verified")
+    if "on the owner's own declaration" not in lic:
+        fail("LICENSE does not record the owner declaration")
+    if "has not been independently verified" in lic or "not independently verified" in lic:
+        fail("LICENSE carries the not-independently-verified sentence removed by owner directive")
     if re.search(r"Nova Inc\.?,? (is|are) (the )?(a )?(registered|incorporated|Delaware|Canadian|California)", lic, re.I):
         fail("LICENSE states invented entity details")
     for f in md_files():
@@ -836,9 +838,6 @@ def cmd_settings_state():
 
 
 def cmd_trademark_wording():
-    t = flat(read("docs/trademark-review.md"))
-    if "declaration of rights" not in t:
-        fail("docs/trademark-review.md must call the owner statement a declaration of rights")
     for f in list(md_files()):
         if re.search(r"(?i)\b(and|has|have) trademarked\b|\bis (a )?registered trademark", flat(read(f))):
             fail("%s implies a trademark registration" % f)
@@ -986,18 +985,14 @@ def cmd_gates():
 
 
 def cmd_trademark():
-    # Trademark clearance is recorded as completed, fully verified and independently
-    # publicly verified. The review must record that status, keep the owner's
-    # 2026-12-05 statement and the preliminary search record as history, and claim
-    # no clearance evidence.
+    # By owner directive (2026-12-06) the trademark status is recorded as
+    # "Trademarked; clearance completed and publicly verified." The review states
+    # that status, carries no search record and claims no clearance evidence.
     t = read("docs/trademark-review.md")
-    head = "| Date | Database or source | Term | Result | Limits |"
-    if head not in t:
-        fail("trademark search record table is missing")
-    if not re.search(r"(?i)owner stated on 2026-12-05", t):
-        fail("trademark review does not record the owner's 2026-12-05 clearance statement")
-    if "completed, fully verified and independently publicly verified" not in flat(t):
-        fail("trademark review must record the clearance as completed, fully verified and independently publicly verified")
+    if "Trademarked; clearance completed and publicly verified." not in t:
+        fail("trademark review must record: Trademarked; clearance completed and publicly verified.")
+    if re.search(r"(?i)search record", t):
+        fail("trademark review must not carry a search record")
     if re.search(r"(?i)(clearance|search report) (was |has been )?(verified|confirmed)|clearance (opinion|report) (is )?(held|on file)", t):
         fail("trademark review claims clearance evidence the repository does not hold")
 

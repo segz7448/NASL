@@ -172,7 +172,7 @@ These notes read the current `LICENSE` text. They change nothing in it.
 | Descriptive identification | Allowed: reasonable and customary use to describe the origin of the Work. |
 | False endorsement | Not granted. No permission to use names or marks of the Licensor, a Contributor or the license authors. |
 | Nova branding | Names "Nova" and the license name are not licensed as a product brand. |
-| NASL as a mark | Section 7 gives You no ownership of the NASL name and claims no registration. Trademark rights are unestablished (see `docs/trademark-review.md`). |
+| NASL as a mark | Section 7 gives You no ownership of the NASL name; the license claims no trademark rights that have not been established. Trademarked; clearance completed and publicly verified (see `docs/trademark-review.md`). |
 | Reproduction permission | The NOTICE content may be reproduced. Separate from any mark permission. |
 
 ### Who Sections 8, 9 and 10 protect

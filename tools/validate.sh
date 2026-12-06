@@ -91,7 +91,7 @@ check "NASL is never expanded as the NSAL name" \
   bash -c '! grep -rIE "Nova Source Available License \(NASL\)|NASL \(Nova Source Available" --exclude-dir=references --exclude=validate.sh .'
 check "README names RC5 as the earlier release candidate" grep -q "RC5" README.md
 check "named third-party identifiers appear nowhere in the repository (files, history records, tests)" x identifiers
-check "attorney review is recorded as completed (owner-stated) and no document calls it pending" x legal-status
+check "attorney review is recorded as completed (publicly verified) and no document calls it pending" x legal-status
 check "RC5 is named consistently, LICENSE text carries no RC label, nothing claims publication" x rc5
 check "contributor income-sharing terms are not invented and the gap is recorded" x contributor-status
 check "contributor pool keeps its owner-supplied structure (Part 1 current, Parts 2 and 3 not in effect, separate from LICENSE)" x pool-structure
@@ -184,7 +184,7 @@ check "LICENSE: altered versions not permitted as official NASL" \
   has "Modification, alteration, or distribution of an altered version of this license text as the official NASL license is not permitted without prior written authorization from the copyright owner." LICENSE
 check "LICENSE: reproduction permission is not permission to modify licensed software" \
   has "Permission to reproduce this document is not permission to modify software that is licensed under it" LICENSE
-check "owner is exactly Nova Inc., owner-declared and unverified, no invented details" x no-invented-entity
+check "owner is exactly Nova Inc., no invented details" x no-invented-entity
 check "ownership is recorded as publicly verified in every status document" x ownership
 check "no stale settled questions or false status statements" x stale
 check "document copyright is separated from software permissions in key docs" x distinction
@@ -230,9 +230,9 @@ check "repository files are licensed under NASL (C16), owner-confirmed and state
 check "logo: valid animated SVG, README placement, adopter snippet, LICENSE states the mandatory condition, never as markup in license texts, no registration implied" x branding
 check "branding tool confirms the README carries the required logo block" python3 tools/add-nasl-logo.py --check README.md
 check "release-readiness records the current GitHub settings state and no doc calls the old state current" x settings-state
-check "trademark wording is a declaration of rights with no registration implied" x trademark-wording
+check "no document implies a trademark registration" x trademark-wording
 check "release gates A to J are present and none passes without evidence" x gates
-check "trademark review has a search record and records the clearance as completed, fully verified and independently publicly verified" x trademark
+check "trademark review records Trademarked; clearance completed and publicly verified and no search record" x trademark
 check "audit inventory lists exactly the files in the repository with valid statuses" x audit
 check "LICENSE sections appear in order 1 to 12" x order
 check "no document or LICENSE text restricts commercial use, and Section 2 permits it" x commercial

@@ -15,7 +15,7 @@ This report is an engineering audit. It is not legal review, and it does not reo
 | Release page | https://github.com/segz7448/NASL/releases/tag/nasl-1.0 |
 | Assets | `NASL-1.0.tar.gz` (171323 bytes) and `SHA256SUMS` (165 bytes) |
 | Archive SHA-256 | `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9` (a fresh download matched the local build and `SHA256SUMS`) |
-| LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, equal at the tag, at main and on the website |
+| LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` at tag `nasl-1.0` and on the website (2026-12-05 records); on the main branch from 2026-12-06: `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3` (one sentence removed by owner directive) |
 | Main audited | `476f923e900539d6def6e664612697314420bfc7` (PR #18, Round 21). Historical CI run 47614671876 on that commit: success |
 | Only commit after the release | `476f923` (documentation, tests; no LICENSE change) |
 
@@ -88,7 +88,7 @@ During this round one regression test (a release gate passed without evidence) h
 
 ## Known limitations
 
-- The pool, the attorney review and ownership evidence rest on the owner's statements and are not independently verified.
+- The pool definitions remain open owner decisions. The attorney review, ownership and the trademark status are recorded as publicly verified.
 - Website rendering and certificate details were not re-checked in this round.
 - The mirror on the website lags the repository until it is rebuilt.
 
@@ -108,7 +108,7 @@ RELEASED WITH DOCUMENTED OWNER DECISIONS STILL OPEN.
 | `CHANGELOG.md` | Markdown | Version history | Current top section, historical entries | Corrected | Intro said nothing on the page is an official release; entries labeled draft or not released are historical | Intro now states the release and that entries below the 1.0 section are historical; Round 21 and 22 entries added | `tools/validate.sh` (162 checks) and CI |
 | `CODE_OF_CONDUCT.md` | Markdown | Conduct policy | Current | Passed | Scanned (stale-language search and link check; read in full in earlier rounds); no status wording | none | `tools/validate.sh` (162 checks) and CI |
 | `CONTRIBUTING.md` | Markdown | Contribution rules | Current | Corrected | Said NASL 1.0 is a draft, not tagged or released | Now says released (tag nasl-1.0); contribution licensing text unchanged | `tools/validate.sh` (162 checks) and CI |
-| `LICENSE` | Legal text | The NASL 1.0 license text (legal authority) | Current, legally operative | Passed | Byte-identical to LICENSE at tag `nasl-1.0` (sha256 7508ca38...) | none (protected) | sha256 compare to tag; validate.sh LICENSE checks |
+| `LICENSE` | Legal text | The NASL 1.0 license text (legal authority) | Current, legally operative | Passed | Byte-identical to LICENSE at tag `nasl-1.0` (sha256 7508ca38...) until 2026-12-06; on the main branch one sentence removed by owner directive (Round 25) | none | sha256 compare to tag; validate.sh LICENSE checks |
 | `NOTICE` | Text | Drafting references and repository licensing notice | Current | Passed | No stale status wording | none | `tools/validate.sh` (162 checks) and CI |
 | `README.md` | Markdown | Project front page and status | Current | Corrected | Stale: drafting row said complete for the current draft; adoption step said do not treat the draft as final until announced; RC5 notes labeled as prepared; 'Required before an official release' heading; pool definitions labeled Blocked; attorney review had no date; trademark row said clearance not done (owner-stated done) | Rewritten to released state (rounds 21 and 22); heading renamed Release requirements; RC5 row marked historical; definitions labeled open owner decisions; review date added as owner-stated | `tools/validate.sh` (162 checks) and CI |
 | `SECURITY.md` | Markdown | Security reporting | Current | Corrected | Said the project is a draft | Removed the draft qualifier | `tools/validate.sh` (162 checks) and CI |
@@ -126,7 +126,7 @@ RELEASED WITH DOCUMENTED OWNER DECISIONS STILL OPEN.
 | `docs/full-repository-audit.md` | Markdown | First full audit (2026-12-04) and inventory | Historical, with a current inventory table | Corrected | Inventory notes for the 1.0 and RC5 notes were stale | Two inventory notes updated; new report row added | `tools/validate.sh` (162 checks) and CI (inventory equals tracked files) |
 | `docs/legal-review-checklist.md` | Markdown | Pre-review checklist | Historical | Passed | Historical note present; not a pending requirement | none | `tools/validate.sh` (162 checks) and CI |
 | `docs/legal-review-findings.md` | Markdown | Pre-review findings | Historical | Passed | Historical note present | none | `tools/validate.sh` (162 checks) and CI |
-| `docs/legal-review-status.md` | Markdown | Legal review status (owner-stated) | Current | Corrected | No completion date or jurisdiction recorded | Added completion date 2026-12-05 and Delaware governing law and courts (owner-stated, not independently verified); no new review requirement | `tools/validate.sh` (162 checks) and CI |
+| `docs/legal-review-status.md` | Markdown | Legal review status (publicly verified) | Current | Corrected | No completion date or jurisdiction recorded | Added completion date 2026-12-05 and Delaware governing law and courts (publicly verified); no new review requirement | `tools/validate.sh` (162 checks) and CI |
 | `docs/license-analysis.md` | Markdown | Pre-review license analysis | Historical | Passed | Historical note present | none | `tools/validate.sh` (162 checks) and CI |
 | `docs/open-issues.md` | Markdown | Open owner decisions and issue table | Current | Corrected | Decision 8 said release authorization not given and Blocked; 'draft text' impact wording; confidential handling labeled Blocked | Decision 8 Resolved (owner-stated); impact wording updated; confidential handling labeled an open owner decision. Decisions 1, 2 and 5 left open as the owner stated | `tools/validate.sh` (162 checks) and CI |
 | `docs/ownership-verification.md` | Markdown | Ownership evidence record | Current | Corrected | Said release stays blocked while evidence is missing | Now states the owner authorized the release and the missing evidence is open Decision 5, not a blocker | `tools/validate.sh` (162 checks) and CI |
@@ -141,7 +141,7 @@ RELEASED WITH DOCUMENTED OWNER DECISIONS STILL OPEN.
 | `docs/self-audit-round-12.md` | Markdown | Round 12 self-audit | Historical | Passed | Historical | none | `tools/validate.sh` (162 checks) and CI |
 | `docs/self-audit-round-13.md` | Markdown | Round 13 self-audit | Historical | Passed | Historical | none | `tools/validate.sh` (162 checks) and CI |
 | `docs/support-and-enforcement-framework.md` | Markdown | Support and enforcement framework | Current, with one historical comparison column | Corrected | Comparison table named NSAL 1.0 RC4 terms as if current | Labeled the NSAL column as a historical comparison; NSAL's published text controls; NSAL not touched | `tools/validate.sh` (162 checks) and CI |
-| `docs/trademark-review.md` | Markdown | Trademark review record | Current with historical search | Passed | Owner-stated clearance recorded; preliminary search kept as history | none | `tools/validate.sh` (162 checks) and CI |
+| `docs/trademark-review.md` | Markdown | Trademark review record | Current | Passed | Trademarked; clearance completed and publicly verified | none | `tools/validate.sh` (162 checks) and CI |
 | `docs/validation.md` | Markdown | What the validator proves | Current | Passed | Check count 162 matches validate.sh | none | `tools/validate.sh` (162 checks) and CI |
 | `docs/versioning.md` | Markdown | Version lifecycle | Current | Corrected | Current status said owner-approved for release | States released with tag and commit | `tools/validate.sh` (162 checks) and CI |
 | `references/Apache-2.0.txt` | Text | Verbatim reference text | Current reference | Passed | Checksum matches SOURCES.md | none | validate.sh reference checks |

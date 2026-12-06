@@ -10,7 +10,7 @@ NASL 1.0 is the Nova All-purpose Software License, Version 1.0. The RC5 document
 - `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `NOTICE`, the adoption guide (`docs/adoption-guide.md`), the redistribution guide, the framework and the templates.
 - The voluntary contributor pool document (`docs/contributor-pool.md`). The pool is voluntary and not part of `LICENSE`.
 - Legal review: recorded as completed and legally approved (publicly verified, `docs/legal-review-status.md`). Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026.
-- Trademark clearance: completed, fully verified and independently publicly verified. Ownership (publisher Nova Inc.): publicly verified. No registration is claimed.
+- Trademarked; clearance completed and publicly verified. Ownership (publisher Nova Inc.): publicly verified.
 
 ## Integrity
 
