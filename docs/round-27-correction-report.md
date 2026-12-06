@@ -1,6 +1,6 @@
 # Round 27 correction report (NASL)
 
-Date: 2026-12-06. Scope: NASL only. NSAL was not touched. Base: main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (PR #23, CI run 47643500306, success, read from the GitHub API). Tag `nasl-1.0` read from the remote: `45198fc66df538fef703787de3866a9f73d649c4`, unchanged.
+Date: 2026-12-06. Scope: NASL only. NSAL was not touched. Historical base of Round 27: main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (PR #23, CI run 47643500306, success, read from the GitHub API). Tag `nasl-1.0` read from the remote: `45198fc66df538fef703787de3866a9f73d649c4`, unchanged.
 
 Source: the owner's master correction directive (`phonemsg-01M9617MEQ75QVTCZZCAYV5GDW`).
 
@@ -22,7 +22,7 @@ Source: the owner's master correction directive (`phonemsg-01M9617MEQ75QVTCZZCAY
 | ID | Result | Where |
 | --- | --- | --- |
 | NASL-01 | Corrected in the repository. Version identity is stated, checksums are recomputed by the validator. The choice between restoring the released text, giving `main` a new version through review and release, or keeping an unversioned working copy is an OPEN OWNER DECISION (item 31). The legal review is not extended to the removed sentence. | `docs/versioning.md`, `docs/open-issues.md`, `README.md`, `docs/release-readiness.md` |
-| NASL-02 | Not applied. The release body needs the owner's authorization step. Exact text prepared. The body is historical for release time and is not rewritten. | `docs/release-body-post-release-note.md` |
+| NASL-02 | The pull request did not edit the release body. The dated note was applied afterwards, 2026-12-06 17:53 UTC (Round 28); the original body is kept as history. | `docs/release-body-post-release-note.md` |
 | NASL-03 | Corrected and verified live (2026-12-06 16:03 UTC, all endpoints 200, `LICENSE.txt` equals `main`, plain HTTP 301). The deployment identifier (Worker 412c4182) is the deploying task's report, not independently readable. | `docs/release-readiness.md` |
 | NASL-04 | Corrected. NASL 1.0 is state 6. The draft and approval wording for 1.0 is gone. | `docs/versioning.md` |
 | NASL-05 | Corrected. Every file is in the inventory and every occurrence of the 29 terms is in a machine-readable register with a class. The Round 26 scan excluded four files; this one excludes none from the register. | `docs/file-inventory.md`, `docs/occurrence-register.md`, `docs/occurrence-register.json` |
@@ -33,8 +33,8 @@ Source: the owner's master correction directive (`phonemsg-01M9617MEQ75QVTCZZCAY
 
 ## Genuine open matters (kept open)
 
-Decisions 1 and 2 (items 21, 22), item 20 (second reviewer and required approvals), item 28 (confidential handling), item 31 (version identity), the release-body edit, and the administrative references held by the owner (registration details, bar admission, trademark registration, verification dates and verifier names). None is invented.
+Decisions 1 and 2 (items 21, 22), item 20 (second reviewer and required approvals), item 28 (confidential handling), item 31 (version identity), and the administrative references held by the owner (registration details, bar admission, trademark registration, verification dates and verifier names). None is invented.
 
 ## What this round did not do
 
-No tag, release, release asset, release body, ruleset or website change. No legal review was performed or implied.
+The Round 27 pull request made no tag, release, release asset, release body, ruleset or website change (the release-body note was applied afterwards, Round 28). No legal review was performed or implied.
