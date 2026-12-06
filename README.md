@@ -85,10 +85,16 @@ requirements are in the [release readiness checklist](docs/release-readiness.md)
 
 ## Canonical license text
 
-The only controlling text is [LICENSE](LICENSE) in this repository, on
-`main`. No website copy is verified (see [release readiness](docs/release-readiness.md),
-gates G and H). A copy elsewhere is not canonical unless it matches this
-file byte for byte.
+The released text of NASL 1.0 is [LICENSE](LICENSE) at the tag `nasl-1.0`
+(SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
+[LICENSE](LICENSE) on `main` differs from it by one removed sentence and has
+its own SHA-256 (`f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`);
+which of the two is controlling going forward is an open owner decision (see
+[versioning](docs/versioning.md) and [open issues](docs/open-issues.md), item 31).
+The official website serves the `main` text. It was read on 2026-12-06 and
+matched the `main` file byte for byte (see the website record in
+[release readiness](docs/release-readiness.md)). A copy elsewhere is not
+canonical unless it matches one of these files byte for byte and says which.
 
 ## What NASL is
 
@@ -187,10 +193,10 @@ What must be confirmed before official publication is listed in
 
 1. **Get the text.** From [LICENSE](LICENSE) in this repository, or from
    the official licensing website (https://license.novamail.store/nasl/LICENSE.txt).
-   On 2026-12-05 the website file was byte-identical to `LICENSE` (same
-   SHA-256, see [release readiness](docs/release-readiness.md)). The
-   controlling text is the `LICENSE` file on `main`. The
-   released text is the `LICENSE` at the tag `nasl-1.0`.
+   On 2026-12-06 the website file was byte-identical to `LICENSE` on `main`
+   (same SHA-256, see [release readiness](docs/release-readiness.md)). The
+   released text of NASL 1.0 is the `LICENSE` at the tag `nasl-1.0`, which
+   differs from `main` by one sentence (see [versioning](docs/versioning.md)).
 2. **Include it unchanged.** Put the complete `LICENSE` text in your
    project root. Do not edit operative provisions.
 3. **Fill in your own copyright line.** Replace `[YEAR]` and
@@ -332,7 +338,7 @@ version change under the [versioning policy](docs/versioning.md); see
 | [Verification evidence register](docs/verification-evidence-register.md) | What was verified, on what reference, and which administrative references the owner holds |
 | [Repository rectification report](docs/repository-rectification-report.md) | Every finding of the Round 26 rectification and its resolution |
 | [Rectification audit one](docs/rectification-audit-one.md) | Implementation verification record |
-| [Rectification audit two](docs/rectification-audit-two.md) | Independent regression review record |
+| [Rectification audit two](docs/rectification-audit-two.md) | Second regression review record (an engineering review, not the independent ownership verification) |
 | [Legal review checklist](docs/legal-review-checklist.md) | Questions put to counsel (review completed) |
 | [Legal review findings](docs/legal-review-findings.md) | Clause-by-clause drafting review |
 | [Trademark review](docs/trademark-review.md) | Trademark and naming status |

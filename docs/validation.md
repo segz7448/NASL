@@ -6,7 +6,7 @@ approval, and the legal review status is recorded in `docs/legal-review-status.m
 
 ## 1. What runs
 
-- `tools/validate.sh` runs 165 checks. It calls `tools/validate_extra.py`
+- `tools/validate.sh` runs 169 checks. It calls `tools/validate_extra.py`
   for the wording checks that need more than a one-line `grep`.
 - `tools/test-validate.sh` runs regression tests for the validator. For
   each deliberate defect (a negative fixture) it copies the repository to
@@ -28,7 +28,7 @@ approval, and the legal review status is recorded in `docs/legal-review-status.m
 | License identity | Official name, Version 1.0, 12 numbered sections with expected titles, the adoption appendix. |
 | Licensor, owner, contributions | Section 1 defines "Copyright Owner" and keeps Licensor and Contributor roles separate from ownership. Sections 2, 5, and 6 contain the specific limiting statements (rights owned or authorized, no assumption that every submitter owns, no assignment unless a signed writing says so, authorized Licensor acquires no ownership). The older defective sentences are absent. |
 | Document copyright | The notice naming Nova Inc., "All rights reserved", the protection statement, the verbatim reproduction permission, the no-alteration statement, and the statement that reproduction permission is not permission to modify licensed software. |
-| Ownership handling | The owner is exactly Nova Inc. and is described as publicly verified in every status document; no invented address, registration number or entity detail; no document claims independent verification. |
+| Ownership handling | The owner is exactly Nova Inc. and is described as publicly verified in every status document; no invented address, registration number or entity detail. The validator checks that the documents agree with each other. It performs no ownership, legal or independent verification itself, and it neither proves nor disproves that an independent verification took place: that verification is recorded as completed in `docs/verification-evidence-register.md` (VER-002) and `docs/ownership-verification.md`. |
 | One license | No dual-license wording, no competing root license, no NASL wording inside the reference files. |
 | References | SHA-256 checksums match `references/SOURCES.md`; reference files have the canonical identity and source URLs. The texts were also compared by hand with their published sources (see section 4). |
 | Versions and status | NASL version is 1.0 everywhere; the changelog names it; no unsupported claim of enforceability, trademark clearance, universal compatibility, official release, or a live website. |
@@ -85,3 +85,20 @@ Matters that need manual review are tracked in
 ## 5. Legal review
 
 Not part of the automated checks. The owner states the attorney review is complete and passed (`docs/legal-review-status.md`). The checks only confirm that the record exists and that no document contradicts it.
+
+## Automated validation versus independent verification (Round 27)
+
+These are different things and the repository keeps them apart.
+
+| Question | Answer | Where recorded |
+| --- | --- | --- |
+| Was ownership independently verified? | Yes, recorded as completed (VER-002). The verifier's identity and the verification steps are confidential and held by the owner. | `docs/verification-evidence-register.md`, `docs/ownership-verification.md` |
+| Is there public verification information? | The statuses are published in the repository as publicly verified. The underlying public source references are held by the owner and are not stated in the repository. | `docs/verification-evidence-register.md` |
+| Did `tools/validate.sh` or CI do that verification? | No. They check wording, structure, checksums and agreement between documents. | this file |
+| Does a green run prove ownership, legal approval or trademark status? | No. A green run proves only that the documents are consistent with each other and with the checks listed above. | this file |
+| Does the validator deny that an independent verification occurred? | No. It has no way to observe one. A document must not say that "no independent verification exists" because of what the validator can or cannot do. | this file |
+
+Limits of the automated checks: they cannot see confidential evidence, cannot
+confirm an external fact (an attorney's review, a trademark filing, a deployed
+site) unless a check reads the live source and says so, and cannot decide any
+matter that needs a human legal judgment.

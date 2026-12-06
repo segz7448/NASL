@@ -2,7 +2,7 @@
 
 This document describes how the NASL project is maintained. It does not
 invent a legal entity, address, governing law, or representative; the
-open items are listed at the end.
+the organizational information, with what the owner holds, is recorded at the end.
 
 ## Roles
 

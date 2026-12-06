@@ -1366,6 +1366,71 @@ def cmd_pool_has(*phrases):
             fail("contributor pool Part 1 must state %r" % ph)
 
 
+RELEASED_LICENSE_SHA = "7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94"
+RELEASE_COMMIT = "45198fc66df538fef703787de3866a9f73d649c4"
+
+
+def cmd_version_identity():
+    # Round 27 (NASL-01, NASL-04): one unambiguous version identity. The
+    # released 1.0 text is identified by its recorded checksum; the checksum of
+    # LICENSE on main is recomputed here, so a stale hash cannot pass. The
+    # lifecycle must not call NASL 1.0 a draft and an official release at once.
+    import hashlib
+    cur = hashlib.sha256(open("LICENSE", "rb").read()).hexdigest()
+    v = read("docs/versioning.md")
+    fv = flat(v)
+    for f in ["docs/versioning.md", "README.md", "docs/release-readiness.md", "docs/open-issues.md"]:
+        t = read(f)
+        if cur != RELEASED_LICENSE_SHA and cur not in t:
+            fail("%s does not state the SHA-256 of LICENSE on main (%s)" % (f, cur))
+        if RELEASED_LICENSE_SHA not in t:
+            fail("%s does not state the SHA-256 of the released 1.0 text" % f)
+    for need in ["Post-release maintenance", "Future version development", "Current lifecycle state",
+                 "post-release change that is not part of the nasl-1.0 release", "No version number is invented"]:
+        if need not in fv:
+            fail("docs/versioning.md must state %r" % need)
+    if re.search(r"(?i)current state of NASL 1\.0|NASL 1\.0 is at this state|NASL 1\.0 reached state 6", v):
+        fail("docs/versioning.md puts NASL 1.0 in a draft, review or approval state as its current state")
+    if RELEASE_COMMIT not in fv:
+        fail("docs/versioning.md does not name the release commit")
+    for f in ["README.md", "docs/legal-review-status.md"]:
+        if RELEASED_LICENSE_SHA not in read(f):
+            fail("%s does not distinguish the released text by its checksum" % f)
+    if "does not cover the 2026-12-06 removal" not in flat(read("docs/release-readiness.md")) and "does not extend the review" not in fv:
+        fail("the legal review scope must not be extended to the post-release change")
+
+
+def cmd_validation_scope():
+    # Round 27 (NASL-06): the validator is not an independent verification and
+    # must not be described as proof that none occurred.
+    t = flat(read("docs/validation.md"))
+    if re.search(r"(?i)no document claims independent verification", t):
+        fail("docs/validation.md says no document claims independent verification")
+    for need in ["Automated validation versus independent verification", "performs no ownership, legal or independent verification itself",
+                 "VER-002"]:
+        if need not in t:
+            fail("docs/validation.md must state %r" % need)
+
+
+def cmd_gate_ledger():
+    # Round 27 (NASL-08): every gate has a ledger row with a state and a
+    # historical or actionable classification; post-release maintenance exists.
+    t = read("docs/release-readiness.md")
+    if "## Post-release maintenance" not in t or "## Gate ledger" not in t:
+        fail("docs/release-readiness.md lacks the gate ledger or the post-release maintenance section")
+    for g in "ABCDEFGHIJ":
+        rows = [l for l in t.splitlines() if l.startswith("| Gate %s |" % g)]
+        if len(rows) != 1:
+            fail("gate ledger needs exactly one row for gate %s" % g)
+        cells = [c.strip() for c in rows[0].strip("|").split("|")]
+        if len(cells) != 8 or any(not c for c in cells):
+            fail("gate ledger row for gate %s is incomplete" % g)
+        if not re.search(r"Historical|Actionable", cells[-1]):
+            fail("gate ledger row for gate %s does not say historical or actionable" % g)
+    if re.search(r"(?m)^[0-9]\. Tag ruleset: applied.*To publish an approved release the owner must first", t):
+        fail("release-readiness still lists the applied tag ruleset as an owner task")
+
+
 CMDS = {k[4:]: v for k, v in globals().items() if k.startswith("cmd_")}
 
 if __name__ == "__main__":
