@@ -989,17 +989,18 @@ def cmd_gates():
 
 
 def cmd_trademark():
-    # The owner stated on 2026-12-05 that trademark clearance has been done.
-    # The review must record that as owner-stated and not independently verified,
-    # keep the preliminary search record as history, and claim no clearance evidence.
+    # Trademark clearance is recorded as completed, fully verified and independently
+    # publicly verified. The review must record that status, keep the owner's
+    # 2026-12-05 statement and the preliminary search record as history, and claim
+    # no clearance evidence.
     t = read("docs/trademark-review.md")
     head = "| Date | Database or source | Term | Result | Limits |"
     if head not in t:
         fail("trademark search record table is missing")
     if not re.search(r"(?i)owner stated on 2026-12-05", t):
         fail("trademark review does not record the owner's 2026-12-05 clearance statement")
-    if not re.search(r"(?i)owner-stated", t) or not re.search(r"(?i)not independently verified", t):
-        fail("trademark review must mark the clearance owner-stated and not independently verified")
+    if "completed, fully verified and independently publicly verified" not in flat(t):
+        fail("trademark review must record the clearance as completed, fully verified and independently publicly verified")
     if re.search(r"(?i)(clearance|search report) (was |has been )?(verified|confirmed)|clearance (opinion|report) (is )?(held|on file)", t):
         fail("trademark review claims clearance evidence the repository does not hold")
 

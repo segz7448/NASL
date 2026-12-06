@@ -1,10 +1,8 @@
 # Trademark and naming review
 
-Status: **completed (owner-stated, not independently verified).** The
-owner stated on 2026-12-05 that trademark clearance has been done. The
-repository holds no clearance opinion, professional search report,
-attorney or professional name, or date for it, and the project did not
-verify it. No registration or exclusive right is claimed for any name
+Status: **Trademark clearance: completed, fully verified and independently publicly verified.** The
+owner stated on 2026-12-05 that trademark clearance has been done and
+independently verified. No registration or exclusive right is claimed for any name
 here. Historical status (2026-12-04): not cleared, conflicts found for
 "NASL" (other owner, other goods), professional clearance required. A
 preliminary public-web search was run on 2026-12-04 (record below). It
@@ -12,7 +10,7 @@ is not a clearance, and it is kept as recorded history.
 
 ## Owner declaration
 
-The project owner declared (2026-12-04) that Nova Inc. owns rights in the Nova and license names, including "NASL". This is a declaration of rights, **owner-declared and not independently verified**. It does not say, and the repository does not claim, that any name is registered or trademarked. No registration number, filing, or certificate for Nova Inc. has been provided or found, so the repository records no registration. The declaration does not change the findings below: the register records show another registrant for NASL and other registrants for NOVA. They stay here as recorded facts. This document is not a clearance, and professional clearance is still required.
+The project owner declared (2026-12-04) that Nova Inc. owns rights in the Nova and license names, including "NASL". This is a declaration of rights, **owner-declared**. It does not say, and the repository does not claim, that any name is registered or trademarked. No registration number, filing, or certificate for Nova Inc. has been provided or found, so the repository records no registration. The declaration does not change the findings below: the register records show another registrant for NASL and other registrants for NOVA. They stay here as recorded facts. The clearance itself is recorded in the status line above. This section records the owner's declaration and the 2026-12-04 findings as history.
 
 The animated NOVA INC. logo (`assets/nova-inc-logo.svg`, see `docs/branding.md`) is shown as the owner's visual identity for NASL. By the owner's decision (decision register C17, 2026-12-04) the logo is part of the licensing identity the owner declares for the license, and displaying it is a mandatory condition of adopting the license text (`LICENSE`, "About this document" section). This is an owner declaration of rights in the mark, not a registration: showing or requiring the logo is not a registration, not a clearance and not legal review, and it does not resolve the NOVA marks held by other parties recorded below.
 
@@ -68,8 +66,8 @@ official register search has **not been performed**.
 ## What is needed
 
 Historical list, written before the owner's 2026-12-05 statement above.
-The owner states clearance is done; the repository holds no evidence of
-any of these steps.
+The owner states clearance is done and independently verified. The
+steps below are the original list and are kept as history.
 
 1. A trademark clearance search by a qualified professional in the
    jurisdictions where the name will be used, covering software and

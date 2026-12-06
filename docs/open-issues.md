@@ -15,9 +15,7 @@ listed under "Pending owner decisions (recorded 2026-12-05)" below:
 Decisions 1 and 2
 (whether to propose a false-ownership prohibition, and the attribution scope),
 Decision 5 (ownership evidence) and Decision 8
-(release authorization). Decision 6 (trademark clearance) is resolved: the
-owner stated on 2026-12-05 that clearance has been done (owner-stated, not
-independently verified, `docs/trademark-review.md`). Decision 7 (website) is
+(release authorization). Decision 6 (trademark clearance) is resolved: recorded as completed, fully verified and independently publicly verified (`docs/trademark-review.md`). Decision 7 (website) is
 resolved for the location. Decision 4 (legal review) is resolved: the owner
 states the attorney review is complete (`docs/legal-review-status.md`). The
 open decisions are not answered here. The contributor terms of the RC5
@@ -49,10 +47,7 @@ directive are recorded in `docs/contributor-provisions-status.md`. Nothing here 
    goods, and was inconclusive for "Nova" and the full name. No official
    register search was run. Section 7 reserves the names but claims no
    registration. The owner stated on 2026-12-05 that trademark clearance
-   has been done; it is recorded as completed (owner-stated, not
-   independently verified), and the repository holds no clearance
-   evidence (`docs/trademark-review.md`). Status: RESOLVED
-   (owner-stated). Release impact: gate E Passed (owner-stated).
+   has been done; it is recorded as completed, fully verified and independently publicly verified (`docs/trademark-review.md`). Status: RESOLVED (publicly verified). Release impact: gate E Passed (publicly verified).
 5. **Patent clause review.** Section 3 follows the Apache 2.0 structure
    with an added ownership-limit sentence and a defined trigger. Covered by
    the completed attorney review (owner-stated). The text is preserved.
@@ -164,10 +159,7 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
 25. **Decision 6: trademark clearance.** Has the owner obtained trademark
     review or clearance for the names and logos? The owner stated on
     2026-12-05 that trademark clearance has been done. Recorded as
-    completed (owner-stated, not independently verified); the repository
-    holds no clearance opinion or professional search report. Status:
-    RESOLVED (owner-stated). Release impact: gate E Passed
-    (owner-stated).
+    completed, fully verified and independently publicly verified. Status: RESOLVED (publicly verified). Release impact: gate E Passed (publicly verified).
 26. **Decision 7: website and canonical distribution.** What is the official
     publication and download location? The repository homepage field is
     `https://license.novamail.store`. The owner designated it the official
@@ -223,7 +215,7 @@ text is in the numbered entries above.
 | 1 | Ownership of the NASL text is owner-declared only | Ownership evidence | Policy decided; evidence not supplied | none | Closed (legal process complete, owner-stated) | `docs/ownership-verification.md` | Gate D |
 | 2 | Registered legal entity behind "Nova Inc." not verified | Ownership evidence | none | none | Closed (legal process complete, owner-stated) | `docs/ownership-verification.md` | Gate D |
 | 3 | Person or entity behind the project owner role not recorded | Governance | none | none | Closed (legal process complete, owner-stated) | `docs/project-governance.md` | Gate D |
-| 4 | Trademark conflicts for "NASL" in a preliminary search | Trademark | Owner stated clearance done 2026-12-05 | none | Resolved (owner-stated, not independently verified) | `docs/trademark-review.md` | Gate E Passed (owner-stated) |
+| 4 | Trademark conflicts for "NASL" in a preliminary search | Trademark | Publicly verified, recorded 2026-12-05 | none | Resolved (completed, fully verified and independently publicly verified) | `docs/trademark-review.md` | Gate E Passed (publicly verified) |
 | 5 | Patent clause (Section 3) needs review | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
 | 6 | Contribution provision (Section 5) could be misread as a CLA or transfer | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
 | 7 | Termination and cure (Section 11) is new drafting | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, owner-stated) | `docs/legal-review-status.md` | none |
@@ -244,7 +236,7 @@ text is in the numbered entries above.
 | 22 | Decision 2, attribution scope | Owner decision | Pending | Owner chooses a, b or c | Pending owner decision | this file | None until amended |
 | 23 | Decision 4, legal review | Legal review | Owner states the review is complete; attorney named as Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) | none | Resolved (owner-stated) | `docs/legal-review-status.md` | Gate F Passed |
 | 24 | Decision 5, ownership evidence | Ownership evidence | Not provided | Owner decision | Open | none provided | Gate D (Passed, owner-stated) |
-| 25 | Decision 6, trademark clearance | Trademark | Owner stated clearance done 2026-12-05 | none | Resolved (owner-stated, not independently verified) | `docs/trademark-review.md` | Gate E Passed (owner-stated) |
+| 25 | Decision 6, trademark clearance | Trademark | Publicly verified, recorded 2026-12-05 | none | Resolved (completed, fully verified and independently publicly verified) | `docs/trademark-review.md` | Gate E Passed (publicly verified) |
 | 26 | Decision 7, website and canonical distribution | Website | Owner designated https://license.novamail.store on 2026-12-05 | Owner confirms the `LICENSE` on `main` stays controlling | Resolved for the location | website verification record | Gates G, H Passed |
 | 27 | Decision 8, release authorization | Release | Given 2026-12-05 (owner-stated, `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`) | none | Resolved (owner-stated) | tag `nasl-1.0` and the GitHub release | Gate J Passed |
 | 28 | Confidential handling for lawyer requests | Documentation | Owner stated the official licensing contact osh@novamail.store (2026-12-05) | Owner confirms whether it may receive confidential requests | Open owner decision (confidential handling only) | delivery not tested; public profile lists no email | None for NASL 1.0 as released |

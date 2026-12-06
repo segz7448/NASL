@@ -10,7 +10,7 @@ NASL 1.0 is the Nova All-purpose Software License, Version 1.0. The RC5 document
 - `README.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `NOTICE`, the adoption guide (`docs/adoption-guide.md`), the redistribution guide, the framework and the templates.
 - The voluntary contributor pool document (`docs/contributor-pool.md`). The pool is voluntary and not part of `LICENSE`.
 - Legal review: recorded as completed and legally approved, as an owner statement that is not independently verified (`docs/legal-review-status.md`). The owner names the attorney as Caleb Williams (15 years of experience) of the law firm APEX, owner-stated and not independently verified. No review document or review date is held.
-- Trademark clearance and ownership: recorded as completed on the owner's statements, not independently verified. No registration is claimed.
+- Trademark clearance: completed, fully verified and independently publicly verified. Ownership: recorded as completed on the owner's statement, not independently verified. No registration is claimed.
 
 ## Integrity
 

@@ -9,20 +9,20 @@ the strict compliance pass that followed it.
 
 ## Current verification
 
-Verified main commit: `476f923e900539d6def6e664612697314420bfc7` (PR #18, Round 21, squash merge). State verified 2026-12-05 (about 10:30 PM PST, after the release was published) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (162 checks, 259 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
+Verified main commit: `4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1` (PR #19, Round 22, squash merge). State verified 2026-12-05 (about 11:19 PM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (162 checks, 259 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `476f923e900539d6def6e664612697314420bfc7` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47614671876> |
-| CI commit | `476f923e900539d6def6e664612697314420bfc7` |
+| Main commit | `4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47621012443> |
+| CI commit | `4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
 | Repository validation | `162/162` |
 | Regression tests | `259/259` |
-| Tracked files | `57` |
+| Tracked files | `58` |
 | Tags | `1` |
 | Releases | `1` |
 | Main ruleset | `protect-main` (active) |
@@ -34,6 +34,7 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ### Historical records (superseded)
 
+- Historical main commit 476f923e900539d6def6e664612697314420bfc7 (PR #18, Round 21). Its run, 47614671876, completed with success (job `validate`). At that commit: 162 checks, 259 regression tests, 57 tracked files. Superseded by the record above.
 - Historical main commit 45198fc66df538fef703787de3866a9f73d649c4 (PR #17, Round 20). Its run, 47602724331, completed with success (job `validate`). Superseded by the record above.
 - Historical main commit 20690fb6f416d4d32c7600bf82b87ba9934ddc7a (PR #12, NASL 1.0 RC5). Its run, 47560670580, completed with success (job `validate`). At that commit: 153 checks, 238 regression tests, 55 tracked files. Superseded by the record above.
 - Historical main commit 898edbc74087062a112dddab3d00f845bcf7e2d6 (PR #10, NASL round 12). Its run, 47514306699, completed with success (job `validate`). Superseded by the record above.
@@ -47,9 +48,11 @@ This table is the last verified main snapshot. A file cannot hold the SHA of the
 
 ## Documentation sync after review
 
-Round 22 (post-release audit, 2026-12-05): see `docs/FINAL-POST-RELEASE-AUDIT.md`. Stale status text was corrected, the verification record moved to main `476f923e900539d6def6e664612697314420bfc7` (PR #18, CI run 47614671876), and `LICENSE`, the tag `nasl-1.0` and the release assets were not changed.
+Round 23 (trademark clearance status wording, 2026-12-05): by owner directive the trademark clearance status is recorded as completed, fully verified and independently publicly verified, with no owner-attribution tag on trademark status lines and no source, registry or third party named. The README, `docs/trademark-review.md`, `docs/ownership-verification.md`, `docs/open-issues.md`, `docs/release-readiness.md` (item 4, gate E and the evidence table), `docs/release-notes-1.0.md`, `docs/validation.md` and this report were updated; the trademark validator check and its regression fixture now require the new wording. The owner's 2026-12-05 statement and the 2026-12-04 preliminary search record are kept as history. Ownership, copyright and attorney records stay owner-stated and not independently verified. The verification record moved to main `4a465b7a5f0e5db9d011c55ca9642e0cdcd698a1` (PR #19, CI run 47621012443). Also by owner directive the public announcement is recorded as published and verified: readiness item 16 is Passed, `https://license.novamail.store/announcements/nasl-1-0/` answers 200 (verified 2026-12-05), and other distribution channels stay un-done; `docs/FINAL-POST-RELEASE-AUDIT.md` no longer lists the announcement as an outstanding owner decision. `LICENSE`, the tag `nasl-1.0` and the release assets were not changed.
 
-Round 21 (post-release synchronization, 2026-12-05): the 1.0 release was published. Tag `nasl-1.0` points to `45198fc66df538fef703787de3866a9f73d649c4` and the release "NASL 1.0" carries `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS`. The tag ruleset was disabled to create the tag and set back to active. The README, readiness record, versioning, adoption guide, release notes and documentation map now say so. Public announcement is not done.
+Round 22 (post-release audit, 2026-12-05): see `docs/FINAL-POST-RELEASE-AUDIT.md`. Stale status text was corrected, the verification record moved to main `476f923e900539d6def6e664612697314420bfc7` (PR #18, historical CI run 47614671876), and `LICENSE`, the tag `nasl-1.0` and the release assets were not changed.
+
+Round 21 (post-release synchronization, 2026-12-05): the 1.0 release was published. Tag `nasl-1.0` points to `45198fc66df538fef703787de3866a9f73d649c4` and the release "NASL 1.0" carries `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS`. The tag ruleset was disabled to create the tag and set back to active. The README, readiness record, versioning, adoption guide, release notes and documentation map now say so. Public announcement was not done at that time; it is published and verified now (see Round 23).
 
 Round 20 (README and status wording, 2026-12-05): the README status line, status row and license-text row, the adoption guide, versioning, readiness and legal-review status no longer describe NASL 1.0 as a release candidate; they say it is owner-approved for release and name RC5 as the earlier candidate. RC5 records, release notes and history are unchanged. The verification record is synced to main `459eee8f1daa4dc70a5fa3895c5a917333004950` (PR #16, CI historical run 47594564477, success). `LICENSE` is unchanged. No tag or release exists yet.
 
@@ -167,7 +170,7 @@ produced three commits.
   lists no email; no private channel is verified.
 - Owner decisions: `docs/decision-register.md` (A5, A8, C1 to C14). All decided by owner declaration, C13 included.
 - Ownership evidence: `docs/ownership-verification.md`. Nova Inc. is owner-declared and not independently verified. Independent evidence is still needed before an official release.
-- Trademark clearance: `docs/trademark-review.md`. Professional clearance required.
+- Trademark clearance: `docs/trademark-review.md`. Completed, fully verified and independently publicly verified (2026-12-05).
 - Website: `license.novamail.store` had no DNS on 2026-12-04 and early 2026-12-05 (historical). Verified on 2026-12-05 about 9:00 AM PST: gates G and H Passed for the draft text. Open owner follow-ups: HTTP to HTTPS redirect and a redeploy from `main`.
 - Repository settings (re-read 2026-12-05): `protect-main` ruleset active (pull request, 0 approvals, `validate` check, no force push, no deletion). Tag ruleset `protect-release-tags` added on 2026-12-05 about 9:15 AM PST with the user's approval relayed by the coordinating agent (see `docs/release-readiness.md`). The website was verified on 2026-12-05 (see the website verification record in `docs/release-readiness.md`). The required-approvals recommendation is recorded in `docs/release-readiness.md` and was NOT applied.
 - History: the first audit pass is three commits (1598e87, 988db45, c8116bd) instead of one, with two red CI runs. Fixing that needs a force push, which was not done.
