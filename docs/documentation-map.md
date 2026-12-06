@@ -30,7 +30,7 @@ never a license condition.
 | Legal review status | [Legal review status](legal-review-status.md), the attorney review recorded as completed (owner-stated), with the reviewing attorney as the owner supplied |
 | Contributor provisions | [Contributor provisions status](contributor-provisions-status.md), the owner's decision that NASL keeps its existing license, and the pool definitions still missing |
 | Voluntary sharing pool text | [Voluntary contributor income-sharing pool](contributor-pool.md), the owner's wording recorded verbatim, a separate document outside `LICENSE` |
-| NASL 1.0 release notes | [NASL 1.0 release notes](release-notes-1.0.md), contents and integrity information, prepared and not yet published |
+| NASL 1.0 release notes | [NASL 1.0 release notes](release-notes-1.0.md), contents, integrity information and where it is published |
 | RC5 release notes | [RC5 release notes](release-notes-1.0-rc5.md), contents and artifacts, prepared but not published |
 | RC5 self-audit | [RC5 self-audit](self-audit-rc5.md), two audits of the RC5 work |
 | Round 13 self-audit | [Round 13 self-audit](self-audit-round-13.md), two audits of the final master directive work |

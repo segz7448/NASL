@@ -28,7 +28,7 @@ and an earlier state never proves a later one.
 5. **Owner-approved release.** The project owner has explicitly approved
    the reviewed text for release. NASL 1.0 is at this state: the owner
    stated on 2026-12-05 that the master correction prompt, including its
-   release steps, is the go-ahead (owner-stated). The tag is `nasl-1.0`.
+   release steps, is the go-ahead (owner-stated). The tag is `nasl-1.0`. NASL 1.0 reached state 6 on 2026-12-05.
 6. **Official NASL release.** Published with a version tag. Only at this
    state is a version "released".
 
@@ -38,7 +38,4 @@ Changes of state are recorded in `CHANGELOG.md`.
 
 NASL 1.0 is owner-approved for release. The license text itself is
 Version 1.0 and carries no RC label. RC5 was the repository and
-documentation release candidate. NASL 1.0 has not yet been tagged, published, or
-officially released. The owner has approved the release; the tag `nasl-1.0` and the
-GitHub release "NASL 1.0" are created from the release commit only after
-the final checks, and this section is updated after publication.
+documentation release candidate. NASL 1.0 is released: tag `nasl-1.0` on commit `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0" (2026-12-05).
