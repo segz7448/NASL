@@ -58,7 +58,7 @@ The final main SHA after this audit's pull request cannot be written into this f
 - Validators read repository files only and take no external input in shell commands. No injection path found in the files read this round.
 - Scripts are mode 100644 and are run as `bash tools/...` by the workflow and the docs. This is documented and works. Not changed.
 - Branch protection (read earlier today): `protect-main` active with the `validate` check and no force push or deletion; `protect-release-tags` active (all tags, no bypass). The tag ruleset was briefly set to Disabled by the owner-authorized release step and set back to Active the same night.
-- Known limit: 0 required approvals and code-owner review off. A single maintainer cannot approve their own pull request. This is a recorded limitation, not changed.
+- Known limit (historical, as of the audit; superseded 2026-12-06): 0 required approvals and code-owner review off. Since 2026-12-06 `protect-main` requires 1 approval and code-owner review with a repository-admin bypass; a single maintainer still cannot approve their own pull request, so no independent approval exists yet (`docs/release-readiness.md`).
 
 ## Website verification (read-only, about 10:32 PM PST)
 
@@ -100,7 +100,7 @@ RELEASED WITH DOCUMENTED OWNER DECISIONS STILL OPEN.
 
 | File path | File type | Purpose | Status | Audit result | Findings | Correction | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `.github/CODEOWNERS` | Configuration | Review ownership | Current | Passed | Read; owner account only. Not enforced (0 required approvals, recorded in release-readiness) | none | `tools/validate.sh` (162 checks) and CI |
+| `.github/CODEOWNERS` | Configuration | Review ownership | Current | Passed | Read; owner account only. Historical: not enforced at the audit (0 required approvals). Enforced since 2026-12-06 with an admin bypass, and the sole owner is the PR author (release-readiness) | none | `tools/validate.sh` (162 checks) and CI |
 | `.github/ISSUE_TEMPLATE/documentation.md` | Markdown | Issue template | Current | Passed | Read | none | read |
 | `.github/ISSUE_TEMPLATE/license-text.md` | Markdown | Issue template | Current | Passed | Read | none | read |
 | `.github/PULL_REQUEST_TEMPLATE.md` | Markdown | PR checklist | Current | Passed | Scanned; no stale status | none | read |

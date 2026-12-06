@@ -94,7 +94,7 @@ directive are recorded in `docs/contributor-provisions-status.md`. Nothing here 
     The attorney review is recorded as complete (publicly verified). No document claims any provision is enforceable in every place.
 19. **Website verification.** The official website did not resolve in
     DNS when checked on 2026-12-04 (`docs/release-readiness.md`, gate G).
-20. **Branch protection, tag protection and second reviewer.** The `protect-main` ruleset is active (pull request, 0 approvals, `validate` check, no force push, no deletion). Tag ruleset `protect-release-tags` was applied on 2026-12-05 (restricts creation, update and deletion, no bypass actors); before that none existed. No second reviewer is configured; one for `LICENSE` is recommended (`docs/release-readiness.md`).
+20. **Branch protection, tag protection and second reviewer.** The `protect-main` ruleset is active (pull request, 1 required approval and code-owner review since 2026-12-06 with a repository-admin Always-allow bypass, `validate` check, no force push, no deletion). Tag ruleset `protect-release-tags` was applied on 2026-12-05 (restricts creation, update and deletion, no bypass actors); before that none existed. No second reviewer or second code owner is configured, so the only code owner (`@segz7448`) is the PR author and no independent approval is possible; the owner merges through the admin bypass. Adding a second code owner is an owner decision (`docs/release-readiness.md`).
 
 ## Pending owner decisions (recorded 2026-12-05)
 
@@ -251,7 +251,7 @@ text is in the numbered entries above.
 | 17 | Effect of a grant by an authorized Licensor | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/legal-review-status.md` | none |
 | 18 | Decisions A5, A8, C1 to C14 recorded in the decision register | Legal review | Decided by the owner | none | Closed (attorney review recorded as complete, publicly verified) | `docs/decision-register.md` | none |
 | 19 | Website `license.novamail.store` (historical: had no DNS record on 2026-12-04 and early 2026-12-05) | Website | Owner designated it official on 2026-12-05 | none (plain HTTP redirect and redeploy from `main` completed 2026-12-05) | Verified 2026-12-05 | `docs/release-readiness.md` gates G and H and the website verification record | Gates G, H Passed |
-| 20 | Tag ruleset applied 2026-12-05; no second reviewer | Repository settings | none | Owner to decide on a second reviewer and required approvals | Open | `docs/release-readiness.md` | Gates I, J |
+| 20 | Tag ruleset applied 2026-12-05; code-owner review required since 2026-12-06 (admin bypass); no second code owner | Repository settings | none | Owner to name a second code owner or reviewer | Open (partly applied) | `docs/release-readiness.md` | Gates I, J |
 | 21 | Decision 1, false-ownership prohibition | Owner decision | Pending | Owner chooses A, B or C | Pending owner decision | this file | None until amended |
 | 22 | Decision 2, attribution scope | Owner decision | Pending | Owner chooses a, b or c | Pending owner decision | this file | None until amended |
 | 23 | Decision 4, legal review | Legal review | Owner states the review is complete; attorney named as Caleb Williams (15 years of experience, law firm APEX; publicly verified) | none | Resolved (publicly verified) | `docs/legal-review-status.md` | Gate F Passed |
