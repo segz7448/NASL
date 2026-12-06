@@ -1198,7 +1198,7 @@ def cmd_contributor_status():
     # approved. The repository has none, so the status record must say so and no other
     # document may state such terms as if they existed.
     s = flat(read("docs/contributor-provisions-status.md"))
-    for need in ["Blocked by missing source material", "voluntary", "10%", "Section 5"]:
+    for need in ["Open owner decisions", "voluntary", "10%", "Section 5"]:
         if need not in s:
             fail("docs/contributor-provisions-status.md must mention %r" % need)
     allow = {"docs/contributor-provisions-status.md", "CHANGELOG.md", "docs/change-report.md", "docs/self-audit-rc5.md",
