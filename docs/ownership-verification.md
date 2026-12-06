@@ -159,3 +159,33 @@ verification, independent verification, public verification and legal
 approval are completed. The evidence behind them is held by the owner as
 confidential records. The repository carries no contradicting statement.
 Ownership of software that adopts NASL stays with each adopter.
+
+## The historical sentence in the published NASL 1.0 text
+
+The published NASL 1.0 `LICENSE` (tag `nasl-1.0`, commit
+`45198fc66df538fef703787de3866a9f73d649c4`, SHA-256
+`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) contains
+the document copyright notice sentence "That declaration has not been
+independently verified." The `LICENSE` on `main` is byte-for-byte identical to
+that published text. The owner decided on 2026-12-06 to preserve NASL 1.0
+exactly as released, so the sentence stays in the published text.
+
+The two kinds of record are kept separate. First, the published text records
+the state of the declaration at the time of NASL 1.0 publication. It is a
+statement in the license notice, not a verification result, and it does not say
+verification was attempted and failed.
+
+Second, the verification records in this repository (this file and
+`docs/verification-evidence-register.md`) record that ownership verification
+and independent verification were completed afterward, per the owner's
+confirmation. Those records are later than the released text.
+
+Third, the released text does not contain any later verification statement.
+Nothing in this repository presents the sentence as evidence that verification
+failed or is outstanding.
+
+The sentence was removed from `main` in Round 25 (PR #22) and restored in
+Round 29 (PR #26). The Round 25 change is kept as history. Changing operative
+or notice text in a released version needs a separately authorized versioning
+process. No new version or release is created here.
+
