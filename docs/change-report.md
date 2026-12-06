@@ -7,6 +7,14 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 31 (2026-12-06): explanation of the historical NASL 1.0 sentence, open-issues website state, current verification record
+
+Changes on top of main `44ab80e524bf0ca287273cefe86bf17ffdb157ab` (Round 30, PR #27). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, byte-identical to the released text). No tag, release asset or release setting changed in this pull request.
+
+- `docs/ownership-verification.md` gains the section "The historical sentence in the published NASL 1.0 text". It states that the published text keeps its sentence, that the later verification records are separate and later, and that the released text contains no later verification statement.
+- `docs/open-issues.md` items 30 and 31 and register row 31 record that the website was redeployed from the restored `LICENSE` (Worker version 6bed62a2) and that the earlier "main differs from 1.0" state is historical.
+- The current verification record moves to main `44ab80e` and its successful push CI run 47695225002.
+
 ## Round 30 (2026-12-06): records for code-owner review, the release-body second note and the Round 29 main state
 
 Changes on top of main `fe3c6776ea6d8b0446c6f8fc138f79ba16f0585d` (Round 29, PR #26). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, byte-identical to the released text). No tag, release asset or release setting changed in this pull request.
@@ -58,16 +66,16 @@ Changes on top of main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 25, PR 
 
 ## Current verification
 
-This record is the verified state of Round 29 main (the base of Round 30). Round 30 changes are listed in the first section and become part of main when the Round 30 pull request merges.
+This record is the verified state of Round 30 main (the base of Round 31). Round 31 changes are listed in the first section and become part of main when the Round 31 pull request merges.
 
-Verified main commit: `fe3c6776ea6d8b0446c6f8fc138f79ba16f0585d` (PR #26, Round 29, squash merge). The successful CI run on that commit (run 47690216910, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 11:30 AM PST). The counts below were read from the run's own job log in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 298 VALIDATOR TESTS PASSED`, with no `command not found` and no failed fixture.
+Verified main commit: `44ab80e524bf0ca287273cefe86bf17ffdb157ab` (PR #27, Round 30, squash merge). The successful CI run on that commit (run 47695225002, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 12:30 PM PST). The counts below were read from the run's own job log in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 298 VALIDATOR TESTS PASSED`, with no `command not found` and no failed fixture.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `fe3c6776ea6d8b0446c6f8fc138f79ba16f0585d` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47690216910> |
-| CI commit | `fe3c6776ea6d8b0446c6f8fc138f79ba16f0585d` |
+| Main commit | `44ab80e524bf0ca287273cefe86bf17ffdb157ab` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47695225002> |
+| CI commit | `44ab80e524bf0ca287273cefe86bf17ffdb157ab` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |

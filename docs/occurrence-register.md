@@ -12,13 +12,13 @@ Total occurrences: 1388. Files with at least one occurrence: 44.
 | B | Completed but confidential | 0 |
 | C | Completed, not publicly disclosed (evidence held by the owner) | 9 |
 | D | Historical | 43 |
-| E | Genuine outstanding owner decision | 60 |
+| E | Genuine outstanding owner decision | 59 |
 | F | Genuine outstanding third-party action | 0 |
 | G | Technical limitation | 2 |
 | H | Unsupported assertion | 0 |
 | I | Contradiction | 0 |
-| J | Test fixture or quotation | 1157 |
-| K | Not a status claim (ordinary language, table value, legal provision) | 117 |
+| J | Test fixture or quotation | 1159 |
+| K | Not a status claim (ordinary language, table value, legal provision) | 116 |
 | R | Needs review (no rule matched) | 0 |
 
 Class A to C and K need no action. D is kept as labelled history. E are genuine open owner decisions and stay open. No occurrence is class H, I or R in the committed register; a new one fails `--verify`.
@@ -50,20 +50,19 @@ Class A to C and K need no action. D is kept as labelled history. E are genuine 
 | `docs/open-issues.md` | 127 | Status: PENDING OWNER DECISION. The exact proposed wording and its |
 | `docs/open-issues.md` | 142 | operative text change. Status: PENDING OWNER DECISION. |
 | `docs/open-issues.md` | 182 | Confidential handling stays an open owner decision until the owner confirms in writing |
-| `docs/open-issues.md` | 245 | / 11 / No compatibility analysis with other licenses (finding C15, not an owner decision) / Ecosystem / none / none / Closed (legal process complete,  |
-| `docs/open-issues.md` | 245 | / 11 / No compatibility analysis with other licenses (finding C15, not an owner decision) / Ecosystem / none / none / Closed (legal process complete,  |
-| `docs/open-issues.md` | 245 | / 11 / No compatibility analysis with other licenses (finding C15, not an owner decision) / Ecosystem / none / none / Closed (legal process complete,  |
-| `docs/open-issues.md` | 255 | / 21 / Decision 1, false-ownership prohibition / Owner decision / Pending / Owner chooses A, B or C / Pending owner decision / this file / None until  |
-| `docs/open-issues.md` | 255 | / 21 / Decision 1, false-ownership prohibition / Owner decision / Pending / Owner chooses A, B or C / Pending owner decision / this file / None until  |
-| `docs/open-issues.md` | 255 | / 21 / Decision 1, false-ownership prohibition / Owner decision / Pending / Owner chooses A, B or C / Pending owner decision / this file / None until  |
-| `docs/open-issues.md` | 256 | / 22 / Decision 2, attribution scope / Owner decision / Pending / Owner chooses a, b or c / Pending owner decision / this file / None until amended / |
-| `docs/open-issues.md` | 256 | / 22 / Decision 2, attribution scope / Owner decision / Pending / Owner chooses a, b or c / Pending owner decision / this file / None until amended / |
-| `docs/open-issues.md` | 256 | / 22 / Decision 2, attribution scope / Owner decision / Pending / Owner chooses a, b or c / Pending owner decision / this file / None until amended / |
-| `docs/open-issues.md` | 262 | / 28 / Confidential handling for lawyer requests / Documentation / Owner stated the official licensing contact osh@novamail.store (2026-12-05) / Owner |
-| `docs/open-issues.md` | 262 | / 28 / Confidential handling for lawyer requests / Documentation / Owner stated the official licensing contact osh@novamail.store (2026-12-05) / Owner |
-| `docs/open-issues.md` | 262 | / 28 / Confidential handling for lawyer requests / Documentation / Owner stated the official licensing contact osh@novamail.store (2026-12-05) / Owner |
-| `docs/open-issues.md` | 265 | / 31 / Version identity of `LICENSE` on `main` versus the released 1.0 text (one sentence removed in Round 25) / Release integrity / Decided 2026-12-0 |
-| `docs/open-issues.md` | 265 | / 31 / Version identity of `LICENSE` on `main` versus the released 1.0 text (one sentence removed in Round 25) / Release integrity / Decided 2026-12-0 |
+| `docs/open-issues.md` | 233 | / 11 / No compatibility analysis with other licenses (finding C15, not an owner decision) / Ecosystem / none / none / Closed (legal process complete,  |
+| `docs/open-issues.md` | 233 | / 11 / No compatibility analysis with other licenses (finding C15, not an owner decision) / Ecosystem / none / none / Closed (legal process complete,  |
+| `docs/open-issues.md` | 233 | / 11 / No compatibility analysis with other licenses (finding C15, not an owner decision) / Ecosystem / none / none / Closed (legal process complete,  |
+| `docs/open-issues.md` | 243 | / 21 / Decision 1, false-ownership prohibition / Owner decision / Pending / Owner chooses A, B or C / Pending owner decision / this file / None until  |
+| `docs/open-issues.md` | 243 | / 21 / Decision 1, false-ownership prohibition / Owner decision / Pending / Owner chooses A, B or C / Pending owner decision / this file / None until  |
+| `docs/open-issues.md` | 243 | / 21 / Decision 1, false-ownership prohibition / Owner decision / Pending / Owner chooses A, B or C / Pending owner decision / this file / None until  |
+| `docs/open-issues.md` | 244 | / 22 / Decision 2, attribution scope / Owner decision / Pending / Owner chooses a, b or c / Pending owner decision / this file / None until amended / |
+| `docs/open-issues.md` | 244 | / 22 / Decision 2, attribution scope / Owner decision / Pending / Owner chooses a, b or c / Pending owner decision / this file / None until amended / |
+| `docs/open-issues.md` | 244 | / 22 / Decision 2, attribution scope / Owner decision / Pending / Owner chooses a, b or c / Pending owner decision / this file / None until amended / |
+| `docs/open-issues.md` | 250 | / 28 / Confidential handling for lawyer requests / Documentation / Owner stated the official licensing contact osh@novamail.store (2026-12-05) / Owner |
+| `docs/open-issues.md` | 250 | / 28 / Confidential handling for lawyer requests / Documentation / Owner stated the official licensing contact osh@novamail.store (2026-12-05) / Owner |
+| `docs/open-issues.md` | 250 | / 28 / Confidential handling for lawyer requests / Documentation / Owner stated the official licensing contact osh@novamail.store (2026-12-05) / Owner |
+| `docs/open-issues.md` | 253 | / 31 / Version identity of `LICENSE` on `main` versus the released 1.0 text (one sentence removed in Round 25) / Release integrity / Decided 2026-12-0 |
 | `docs/proposed-false-ownership-clause.md` | 3 | Status: PROPOSAL FOR OWNER APPROVAL. This document is not part of the license. The operative `LICENSE` is not changed by this proposal. Nothing here t |
 | `docs/proposed-false-ownership-clause.md` | 57 | Decision 1 and Decision 2 remain PENDING OWNER DECISION. Nothing in this proposal has been applied. |
 | `docs/release-readiness.md` | 64 | Dependency, stated plainly: the only code owner in `.github/CODEOWNERS` is `@segz7448`, the account that authors the pull requests, and GitHub does no |
