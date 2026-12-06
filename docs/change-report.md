@@ -7,6 +7,14 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 29 (2026-12-06): LICENSE restored to the released text (owner decision)
+
+Changes on top of main `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` (Round 28, PR #25). The owner decided to preserve NASL 1.0 (`phonemsg-01M969ZTPN0TDCJWD561M7NR7V`). `LICENSE` changed: SHA-256 prefix before f3632814d0fc17d1, after 7508ca38db2c8a32. `LICENSE` on `main` is now byte-identical to the released text at tag `nasl-1.0` (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). The tag, the release assets and the release are untouched.
+
+- The Round 25 sentence removal is kept as a historical record (`docs/versioning.md`, `docs/open-issues.md` item 31, this report). It is not folded into NASL 1.0. No version number is invented.
+- Validator: the check that rejected the notice sentence now requires `LICENSE` to be byte-identical to the released text and to carry that sentence; the version-identity check requires the same. Fixtures that pinned the Round 25 hash move to the restored hash; two new fixtures reject the Round 25 text and a changed `LICENSE`.
+- Open: the website still serves the former `main` text until it is redeployed from the restored file (`docs/release-readiness.md`). The restored sentence conflicts with the records that show independent verification as completed; it is not edited here.
+
 ## Round 28 (2026-12-06): release body synchronized
 
 Changes on top of main `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` (Round 27, PR #24). `LICENSE` is unchanged (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`). The released text at `nasl-1.0` (`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) is unchanged.
@@ -63,9 +71,9 @@ Verified main commit: `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` (PR #24, Round 
 | Main ruleset | `protect-main` (active) |
 | Required status check | `validate` required on `main` |
 | Tag ruleset | `protect-release-tags` (active, ruleset 28823613, applied 2026-12-05 about 9:15 AM PST, all tags, restricts creation, update and deletion, blocks force pushes, no bypass actors) |
-| LICENSE SHA-256 | `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3` |
+| LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` |
 
-This table is the last verified main snapshot. A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is not recorded here; it is read from GitHub after the run. The online validator (`NASL_ONLINE=1`) checks this record against live GitHub data: see `docs/validation.md`.
+This table is the last verified main snapshot, with one exception: the `LICENSE SHA-256` row states the text of `LICENSE` in the tree that carries this report (the released 1.0 text, restored in Round 29). The Round 25 text that main carried before is historical (see Round 29 above).  A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is not recorded here; it is read from GitHub after the run. The online validator (`NASL_ONLINE=1`) checks this record against live GitHub data: see `docs/validation.md`.
 
 ### Historical records (superseded)
 

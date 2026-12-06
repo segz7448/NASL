@@ -49,32 +49,39 @@ Changes of state are recorded in `CHANGELOG.md`.
 | NASL 1.0 | State 6, **official release**, published 2026-12-05. Tag `nasl-1.0` on commit `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0". It is not a draft. States 1 to 5 are completed history for 1.0. |
 | NASL 1.0 as released | The `LICENSE` at tag `nasl-1.0`, SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`. Immutable. |
 | NASL 1.0 RC5 | Historical release candidate (state 4). Its "draft" and "not published" wording was accurate when written. |
-| `LICENSE` on `main` | SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`. It differs from the released 1.0 text by one removed sentence (see below). It is a **post-release change that is not part of the nasl-1.0 release**. It has not been through states 1 to 6 as a new version, and it has no version identifier of its own. |
+| `LICENSE` on `main` | SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`. Byte-identical to the released 1.0 text. Restored on 2026-12-06 (Round 29) by the owner's decision to preserve NASL 1.0. It has no version identifier of its own and none is invented. |
 | Repository documents on `main` | State 7, post-release maintenance. |
 
-### The one difference between `main` and the released 1.0 text
+### History of `LICENSE` on `main` and the owner's decision
 
-A byte comparison of `LICENSE` at the tag and on `main` shows exactly one
-difference, in the document copyright notice (the lines near line 479):
-the sentence "That declaration has not been independently verified." is
-present at the tag and absent on `main`. The owner directed the removal on
-2026-12-06 (Round 25, PR #22). Nothing else differs.
+- Round 25 (PR #22, 2026-12-06) removed the sentence "That declaration has
+  not been independently verified." from the document copyright notice,
+  by owner directive. `main` then carried SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`, which differed from
+  the released text in that one sentence.
+- On 2026-12-06 the owner decided to preserve NASL 1.0: the published
+  `nasl-1.0` text is the authoritative NASL 1.0 text
+  (`phonemsg-01M969ZTPN0TDCJWD561M7NR7V`). Round 29 restored `LICENSE` on
+  `main` to be byte-identical to the released text (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). The tag
+  and the release assets were not touched.
+- The Round 25 removal is kept here as history. It is not part of NASL 1.0
+  and it is not folded into it.
 
-What the records support, and what they do not:
+What the records support:
 
 - The attorney review is recorded as completed on 2026-12-05
-  (`docs/legal-review-status.md`). It covers NASL 1.0 as released that day.
-  The repository holds no record that the attorney reviewed the 2026-12-06
-  removal. This document does not extend the review to it.
-- The released 1.0 text and the `main` text are not the same file, and no
-  document may say they always were.
-- The text on `main` is not labelled as a new version. Giving it a version
-  identifier, treating it as a corrective revision, or restoring the
-  released text on `main` is an owner decision. No version number is
-  invented here. See `docs/open-issues.md` (item 31).
+  (`docs/legal-review-status.md`). It covers NASL 1.0 as released that day,
+  which is the text now on `main`. The repository holds no record that the
+  attorney reviewed the Round 25 removal. This document does not extend the
+  review to it.
+- The restored notice sentence qualifies the owner's declaration of ownership
+  as not verified by an independent party, while the repository records
+  (`docs/ownership-verification.md`, `docs/verification-evidence-register.md`)
+  record independent verification as completed. The text of the released
+  license is not changed here to remove that difference. Changing operative
+  or notice text of NASL 1.0 needs a separately authorized versioning process
+  with legal review (state 8). No version number is invented here.
 
-Until the owner decides, the released NASL 1.0 is the controlling version,
-identified by the tag and by the `7508ca38...` checksum. The text on `main`
-is the maintained working copy and must be described as differing from it.
+The released NASL 1.0 is identified by the tag and by the `7508ca38...` checksum.
+`LICENSE` on `main` is byte-identical to the released 1.0 text.
 
 Any future change follows state 8.
