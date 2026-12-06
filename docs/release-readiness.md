@@ -1,8 +1,7 @@
 # Release readiness checklist
 
-NASL 1.0 is owner-approved for release (RC5 was the release candidate). This checklist says what must be true before an
-official release. Engineering completion is not legal clearance. Items
-marked "Done" are verified in this repository; everything else is open.
+NASL 1.0 is **published** (tag `nasl-1.0` on `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0", 2026-12-05). RC5 was the release candidate. This document keeps the release-time checklist and gates as the record of what had to be true at publication, then records the post-release state and the maintenance that remains (see "Post-release maintenance" and the gate ledger below). Engineering completion is not legal clearance. Items
+marked "Done" are verified in this repository. The statuses in the two release-time tables below are the statuses recorded at and after publication; a release-time gate is never re-opened or re-passed by a later round.
 
 | # | Requirement | Status | Evidence or what is needed |
 | --- | --- | --- | --- |
@@ -15,8 +14,8 @@ marked "Done" are verified in this repository; everything else is open.
 | 7 | Automated validation | Done for 1.0 (RC5 was the candidate) | `tools/validate.sh`. Proves consistency only (`docs/validation.md`). |
 | 8 | CI success | Check on the release commit | The `validate` workflow must pass on the release commit. CI is not legal approval. |
 | 9 | Version and changelog consistency | Checked by validator | Must be re-checked at release. |
-| 10 | Official website publication | Passed for RC5 on 2026-12-05 (site shows main `e26eeb5`) | Verified: see the website verification record below. Must be refreshed after any change to `LICENSE` or to the mirrored documents. |
-| 11 | Downloadable canonical LICENSE file | Passed for RC5 on 2026-12-05 | `https://license.novamail.store/nasl/LICENSE.txt` is byte-identical to `LICENSE` (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). |
+| 10 | Official website publication | Passed (re-read 2026-12-06: site serves `main` `ea0967f`, Worker version 412c4182 as reported by the deploying task) | Verified: see the website verification record (2026-12-06, 16:03 UTC) below. Must be refreshed after any change to `LICENSE` or to the mirrored documents. |
+| 11 | Downloadable canonical LICENSE file | Passed (2026-12-06: serves the `main` text, which differs from the released 1.0 text; see item 31 in `docs/open-issues.md`) | `https://license.novamail.store/nasl/LICENSE.txt` was byte-identical to `LICENSE` on 2026-12-05 (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, the released text). On 2026-12-06 it is byte-identical to `LICENSE` on `main` (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`). |
 | 12 | Stable version identifier | Done | "NASL, Version 1.0" is used. Tag `nasl-1.0`, release title "NASL 1.0". |
 | 13 | Release notes | Done | `docs/release-notes-1.0.md`. The release body carries the published notes. |
 | 14 | Archive integrity | Done | `SHA256SUMS` of `NASL-1.0.tar.gz` is a release asset (checksum-only, owner-accepted). |
@@ -25,13 +24,13 @@ marked "Done" are verified in this repository; everything else is open.
 
 Do not create a tag, GitHub release, website, or announcement without
 explicit authorization from the project owner. The lifecycle is in
-`docs/versioning.md`.
+`docs/versioning.md`. The release-time rows above are complete. Remaining actionable items are in "Post-release maintenance" below.
 
 ## Release gates
 
 An official release needs every gate below to pass with named
 evidence. No gate passes because tests or CI are green. Each gate
-records its evidence, who verified it and when. Gates A, C, D, E, F, G, H, I and J have passed. Gate B is open.
+records its evidence, who verified it and when. Gates A, C, D, E, F, G, H, I and J have passed. Gate B (documentation consistency) was not recorded as passed at release and is Open as a release-time record; it is classified in the gate ledger below and was not retroactively passed.
 
 | Gate | Requirement | Status | Evidence needed | Evidence today |
 | --- | --- | --- | --- | --- |
@@ -74,11 +73,11 @@ Yes, in the sense that a release should not rest on the same single account that
 
 Only the tag rows were applied (2026-12-05). The review rules above were not applied. Applying them is an owner action in the repository settings.
 
-### Remaining steps for the owner (not applied)
+### Remaining steps for the owner (status read 2026-12-06)
 
-1. Tag ruleset: applied (`protect-release-tags`). To publish an approved release the owner must first edit or disable it, then restore it.
-2. Decide whether to require an approving review and add a second reviewer.
-3. Website: done and verified on 2026-12-05 (gates G and H). Remaining owner action: make plain HTTP redirect to HTTPS (the site answered HTTP 200 without a redirect), and refresh the mirrored pages from `main` after this documentation change.
+1. Tag ruleset: **done** (`protect-release-tags` applied 2026-12-05). This is now a standing control, not a task. To publish a future approved version the owner must first edit or disable it, then restore it (this is how `nasl-1.0` was created: Round 21 in `CHANGELOG.md`).
+2. Decide whether to require an approving review and add a second reviewer. **Still open** (`docs/open-issues.md` item 20). Not applied.
+3. Website: **done**. Gates G and H passed on 2026-12-05. Plain HTTP now answers 301 to HTTPS (read 2026-12-06 16:03 UTC). The mirrored pages were refreshed from `main` on 2026-12-06 (see the record dated 2026-12-06 below).
 
 ## Gate assessment history
 
@@ -177,3 +176,44 @@ Verified by the engineering agent on 2026-12-05 from about 9:00 AM to 9:03 AM PS
 | Mirror freshness | PARTIAL | The site mirrors repository documents from `898edbc`. Until it is rebuilt from `main`, the mirrored `README`, release readiness, audit and validation pages still carry the website wording from before the owner designated the site |
 
 The site is a Cloudflare Worker deployed by the owner's agent, not connected to Git, so each update is a manual redeploy. Owner of the follow-up: the owner.
+
+## Gate ledger (Round 27, read 2026-12-06)
+
+Release-time gates against current facts. "Historical" means the gate belongs to the release that was published on 2026-12-05 and is not an action item. Only the rows marked "Actionable" are open work.
+
+| Gate | Original requirement | Current factual state | Evidence | Date | Authority | Status | Historical or actionable |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gate A | `tools/validate.sh` and `tools/test-validate.sh` pass on the release commit | Passed | CI run 47602724331 on `45198fc` (success) | 2026-12-05 | CI, read from GitHub | Passed | Historical |
+| Gate B | README, guides, findings and register agree with the final text | Not recorded as passed at release. The documents were reconciled after release (Rounds 22 to 27, including a manual cross-read in Round 27). That does not retroactively pass the release-time gate | `docs/repository-rectification-report.md`, `docs/rectification-audit-two.md` | 2026-12-06 | Repository engineering, not the owner | Open as a release-time record | Historical. Ongoing consistency is post-release maintenance and is checked by the validator |
+| Gate C | Owner decision for each register entry | Passed. Decisions 1 and 2 (false-ownership prohibition, attribution scope) are separate, pending, and not register entries | `docs/decision-register.md`, `docs/open-issues.md` items 21 and 22 | 2026-12-04 | Owner | Passed | Items 21 and 22: Actionable (owner decisions) |
+| Gate D | Ownership evidence | Completed; evidence held by the owner, not in the repository | `docs/ownership-verification.md`, `docs/verification-evidence-register.md` VER-001 to VER-003 | 2026-12-05 | Owner statement | Passed | Historical |
+| Gate E | Trademark clearance | Completed; no registration number is stated or claimed | `docs/trademark-review.md`, VER-005 to VER-007 | 2026-12-05 | Owner statement | Passed | Historical |
+| Gate F | Attorney legal review | Completed 2026-12-05 for NASL 1.0 as released. Does not cover the 2026-12-06 removal of one sentence from `main` `LICENSE` | `docs/legal-review-status.md`, VER-004 | 2026-12-05 | Caleb Williams, APEX, as recorded | Passed | Historical. Review of any later text change: Actionable only if the owner chooses option (b) in item 31 |
+| Gate G | Website: DNS, HTTPS, canonical text, content matching this repository | Passed and re-read 2026-12-06 16:03 UTC | Website verification record (2026-12-06) below | 2026-12-06 | Engineering read of public endpoints | Passed | Historical for release; refresh after any LICENSE or mirrored-document change is post-release maintenance |
+| Gate H | Canonical download whose checksum equals the repository file | Passed. Today it equals `main`, not the released text | Website verification record (2026-12-06) below | 2026-12-06 | Engineering read | Passed | Actionable only through item 31 |
+| Gate I | Checksums for the release archive | Passed, checksum-only, no signature | Release assets `NASL-1.0.tar.gz` (`48d63c0c...51d5d9`) and `SHA256SUMS` (`874995a4...d382b`), read from the GitHub API 2026-12-06 | 2026-12-05 | Owner accepted checksum-only (`phonemsg-01M94C6MHWA78XZWJC9FQRGTK5`) | Passed | Historical |
+| Gate J | Owner authorization | Given | `phonemsg-01M94BX0CMBJYA99ZSQX75831Y` | 2026-12-05 | Owner | Passed | Historical |
+
+## Post-release maintenance
+
+| Item | State | Action |
+| --- | --- | --- |
+| Required approving review and a second reviewer (item 20) | Open. The `protect-main` ruleset has 0 required approvals and no code-owner review | Owner decision. Needs repository settings access. Not applied |
+| Version identity of `main` `LICENSE` versus the released text (item 31) | Open owner decision | See `docs/versioning.md` |
+| GitHub release body of `nasl-1.0` still carries release-time wording about the attorney review, ownership and trademark (described there as owner statements, with no review document or review date held) that was accurate at publication and is historical, not current | Open. The body is not edited by this round | Owner-authorized release edit with a dated post-release note. The proposed text is in `docs/release-body-post-release-note.md`. Not applied |
+| Website mirror refresh after any `LICENSE` or mirrored-document change | Recurring | Redeploy and re-verify; record each result |
+| Decisions 1 and 2, confidential handling (item 28) | Open owner decisions | `docs/open-issues.md` |
+
+## Website verification record (2026-12-06, 16:03 UTC)
+
+Read by direct requests (curl, `Cache-Control: no-cache`) from the engineering workspace. This is an engineering check, not legal review. Expected source: `LICENSE` on `main` `ea0967f86cc3fb856b041d126477e68fe2ae375b`. Deployment identifier: Worker version `412c4182`, as reported by the deploying task. It cannot be read from the public endpoints and this repository holds no deployment checksum, so the identifier is a report, not an independent verification. The site is a Cloudflare Worker (`server: cloudflare`).
+
+| Endpoint | Status | Retrieved (UTC) | Served SHA-256 | Compared with |
+| --- | --- | --- | --- | --- |
+| `https://license.novamail.store/` | 200 | 2026-12-06T16:03:47Z | `03da40ba...e0a40` | n/a (page) |
+| `https://license.novamail.store/nasl/` | 200 | 2026-12-06T16:03:48Z | `4e319880...cf4d2` | n/a (page) |
+| `https://license.novamail.store/nasl/LICENSE.txt` | 200, `text/plain`, 30694 bytes | 2026-12-06T16:03:48Z | `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3` | `LICENSE` on `main` (equal). Not equal to the released text `7508ca38...` |
+| `https://license.novamail.store/verify.json` | 200 | 2026-12-06T16:03:48Z | `a3172f6d...c18` | Names NASL current main `ea0967f8...`, `published_release` tag `nasl-1.0` commit `45198fc6...`, `differs: true`. Generated 2026-12-06T11:32:43Z |
+| `http://license.novamail.store/nasl/` | 301 to `https://license.novamail.store/nasl/` | 2026-12-06T16:03:48Z | n/a | Redirect verified |
+
+Cache: responses carry `cache-control: public, max-age=3600`; the requests were sent with `Cache-Control: no-cache` and the served hash equals the repository hash, so no stale text was seen. The released 1.0 text is separately identifiable: it is the tag, the release asset and `published_release` in `verify.json`. Not re-checked in this record: certificate details, rendering, every sitemap URL.

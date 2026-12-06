@@ -245,6 +245,10 @@ check "docs/change-report.md has starting SHA, LICENSE statement, tests and open
 check "support and enforcement framework is complete and stays within Nova's role" x support-framework
 check "documentation map lists every required guide, procedure and example and the README links it" x docmap
 check "website verification record is dated, names the LICENSE hash and no document calls the old no-DNS state current" x website-record
+check "file inventory lists every file in the checkout and no file is unaccounted for" python3 tools/occurrence-register.py --inventory-check
+check "version identity: released 1.0 text and main LICENSE are distinguished by recomputed checksums, lifecycle is consistent" x version-identity
+check "validation documentation separates the automated validator from independent verification" x validation-scope
+check "release gates have a ledger with historical or actionable state and a post-release maintenance section" x gate-ledger
 
 echo "== Validation documentation matches this script =="
 check "docs/validation.md states the real number of checks ($((total + 1)))" \
