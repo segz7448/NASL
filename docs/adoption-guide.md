@@ -1,7 +1,6 @@
 # Adopting NASL 1.0 in your project
 
-NASL 1.0 is owner-approved for release (RC5 was the release candidate) and has
-not yet been tagged or officially released. The attorney review is recorded as completed and passed (owner-stated,
+NASL 1.0 is released (tag `nasl-1.0`, GitHub release "NASL 1.0"; RC5 was the release candidate). The attorney review is recorded as completed and passed (owner-stated,
 `docs/legal-review-status.md`; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). The official licensing website is
 https://license.novamail.store (designated by the owner on 2026-12-05;
 reachability and a byte-identical `LICENSE` download were verified that day,

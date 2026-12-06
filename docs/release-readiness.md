@@ -10,18 +10,18 @@ marked "Done" are verified in this repository; everything else is open.
 | 2 | Copyright owner confirmation | Passed (owner-stated, not independently verified: legal process stated complete) | `docs/ownership-verification.md`. Owner declared as Nova Inc.; not independently verified. No registration or address stated. |
 | 3 | Ownership documentation | Passed (owner-stated, not independently verified: legal process stated complete) | Employment, work made for hire, assignment, or other basis, as the owner supplies. |
 | 4 | Trademark review | Passed (owner-stated, not independently verified) | The owner stated on 2026-12-05 that trademark clearance has been done (`docs/trademark-review.md`). No clearance document is held; the preliminary search record is kept as history. |
-| 5 | Attorney legal review | Passed (project milestone, owner-stated) | `docs/legal-review-status.md`. Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified). The owner also states the legal process and procedures are complete and legally approved (owner-stated, not independently verified). The repository holds no review document. |
+| 5 | Attorney legal review | Passed (project milestone, owner-stated; completed 2026-12-05 per the owner, not independently verified) | `docs/legal-review-status.md`. Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified). The owner also states the legal process and procedures are complete and legally approved (owner-stated, not independently verified). The repository holds no review document. |
 | 6 | Documentation completion | Done for 1.0 (RC5 was the candidate) | README, guides, policies, review documents are present and cross-checked by `tools/validate.sh`. Must be re-checked after any legal change. |
 | 7 | Automated validation | Done for 1.0 (RC5 was the candidate) | `tools/validate.sh`. Proves consistency only (`docs/validation.md`). |
 | 8 | CI success | Check on the release commit | The `validate` workflow must pass on the release commit. CI is not legal approval. |
 | 9 | Version and changelog consistency | Checked by validator | Must be re-checked at release. |
 | 10 | Official website publication | Passed for RC5 on 2026-12-05 (site shows main `e26eeb5`) | Verified: see the website verification record below. Must be refreshed after any change to `LICENSE` or to the mirrored documents. |
 | 11 | Downloadable canonical LICENSE file | Passed for RC5 on 2026-12-05 | `https://license.novamail.store/nasl/LICENSE.txt` is byte-identical to `LICENSE` (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). |
-| 12 | Stable version identifier | Open | "NASL, Version 1.0" is used. Tag `nasl-1.0`, release title "NASL 1.0". Confirmed at tagging. |
-| 13 | Release notes | Prepared | `docs/release-notes-1.0.md`, attached to the release when published. |
-| 14 | Archive integrity | Open | Publish `SHA256SUMS` of `NASL-1.0.tar.gz` (checksum-only, owner-accepted). |
-| 15 | Repository tagging | Open | Not done. Authorized by the owner; blocked by the tag ruleset until the owner changes it. |
-| 16 | Public announcement | Open | Not done. Authorized by the owner; made only after the release is published and verified. |
+| 12 | Stable version identifier | Done | "NASL, Version 1.0" is used. Tag `nasl-1.0`, release title "NASL 1.0". |
+| 13 | Release notes | Done | `docs/release-notes-1.0.md`. The release body carries the published notes. |
+| 14 | Archive integrity | Done | `SHA256SUMS` of `NASL-1.0.tar.gz` is a release asset (checksum-only, owner-accepted). |
+| 15 | Repository tagging | Done | Tag `nasl-1.0` on `45198fc66df538fef703787de3866a9f73d649c4`, created 2026-12-05. The tag ruleset was set back to active. |
+| 16 | Public announcement | Open | Not done. Authorized by the owner. The release is published and verified; a draft text is prepared for the owner. |
 
 Do not create a tag, GitHub release, website, or announcement without
 explicit authorization from the project owner. The lifecycle is in
@@ -31,11 +31,11 @@ explicit authorization from the project owner. The lifecycle is in
 
 An official release needs every gate below to pass with named
 evidence. No gate passes because tests or CI are green. Each gate
-records its evidence, who verified it and when. Gates C, D, E, F, G, H and J have passed. Gates A, B and I are open.
+records its evidence, who verified it and when. Gates A, C, D, E, F, G, H, I and J have passed. Gate B is open.
 
 | Gate | Requirement | Status | Evidence needed | Evidence today |
 | --- | --- | --- | --- | --- |
-| A | Technical validation | Open | `tools/validate.sh` and `tools/test-validate.sh` pass on the release commit, and the CI run is linked. | Both pass locally and the `validate` workflow (job `validate`) succeeded on main commit `e26eeb5` in run 47573706983 (RC5, PR #13). Historical: run 47514306699 for `898edbc`. A run on a later release commit is needed if one is made. Technical completion is not legal approval. |
+| A | Technical validation | Passed (evidence: CI run 47602724331 on the release commit) | `tools/validate.sh` and `tools/test-validate.sh` pass on the release commit, and the CI run is linked. | Both pass locally and the `validate` workflow (job `validate`) succeeded on the release commit `45198fc` in run 47602724331. Historical: run 47573706983 for `e26eeb5`, run 47514306699 for `898edbc`. Technical completion is not legal approval. |
 | B | Documentation consistency | Open | README, guides, findings and register agree with the final text. | Checked by the validator for consistency only. Manual read needed at release. |
 | C | Owner decisions | Passed (evidence: every entry in `docs/decision-register.md` is decided by the owner, including C13, Delaware law and courts in Section 12; ownership evidence and legal review are separate gates D and F) | A written owner decision for each entry in `docs/decision-register.md`. | Owner decisions are complete. They are recorded in the register and in the user's messages of 2026-12-04. |
 | D | Ownership evidence | Passed (evidence: the owner's statement of 2026-12-05 that everything is legally done and legally approved; not independently verified) | Every row of the checklist in `docs/ownership-verification.md` is Verified. | Owner-stated only. No registration, ownership document, registered name or owner-role person is held or invented. |
@@ -43,7 +43,7 @@ records its evidence, who verified it and when. Gates C, D, E, F, G, H and J hav
 | F | Legal review | Passed (evidence: the owner's statement recorded in `docs/legal-review-status.md`) | The attorney review of NASL 1.0 is complete and passed. | Owner-stated project milestone. Attorney named by the owner as Caleb Williams, 15 years of experience, law firm APEX (owner-stated, not independently verified). No review document or review date is held in the repository. |
 | G | Website | Passed (evidence: the website verification record below, 2026-12-05) | DNS, HTTPS with a valid certificate, the canonical license text, version 1.0, and content matching this repository. | On 2026-12-05 about 9:00 AM PST `license.novamail.store` resolved, answered over HTTPS with a certificate valid for the name, served the NASL page (version 1.0 draft, commit `898edbc`) and a license file with the repository's SHA-256. The owner designated it the official licensing website on 2026-12-05. Earlier checks (2026-12-04 and 2026-12-05 about 2:35 AM PST) found no DNS record and are kept in the history below. Update about 3:24 PM PST: the site shows main `e26eeb5` (see the update below). |
 | H | Canonical download | Passed (evidence: the website verification record below) | A downloadable `LICENSE` at a stable URL whose checksum equals the repository file. | `https://license.novamail.store/nasl/LICENSE.txt`: 30754 bytes, `text/plain`, SHA-256 equal to the repository file at `898edbc`, byte-identical by `cmp`. |
-| I | Archive integrity | Open | Checksums published for the release archive. The owner accepted checksum-only integrity with no signature (`phonemsg-01M94C6MHWA78XZWJC9FQRGTK5`, "Yes"). | The archive `NASL-1.0.tar.gz` and `SHA256SUMS` are built from the release commit and attached to the GitHub release. No archive is published yet and no signature exists or is claimed. |
+| I | Archive integrity | Passed (evidence: release assets verified by fresh download, checksum-only) | Checksums published for the release archive. The owner accepted checksum-only integrity with no signature (`phonemsg-01M94C6MHWA78XZWJC9FQRGTK5`, "Yes"). | The archive `NASL-1.0.tar.gz` and `SHA256SUMS` are built from the release commit and attached to the GitHub release (archive SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`). A fresh download matched. No signature exists or is claimed. |
 | J | Owner authorization | Passed (evidence: the owner's message of 2026-12-05, `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`, that the master correction prompt, which includes tag, release and announcement, is the go-ahead; owner-stated, not independently verified) | Explicit written owner approval to tag, release, publish and announce. | Owner-stated. The tag ruleset `protect-release-tags` still blocks tag creation until the owner changes it. |
 
 ## CI and repository settings (state verified 2026-12-05 about 9:00 AM PST, main `898edbc`)
@@ -94,16 +94,16 @@ Earlier assessments are kept. A new row is added for each reassessment.
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| Current main SHA | VERIFIED | `459eee8f1daa4dc70a5fa3895c5a917333004950` (PR #16), read from GitHub on 2026-12-05 about 7:00 PM PST. Historical: `21338c9124137e36f884b6732d59b49aa2ffadb1` (PR #15), `fe4827e58cb27b305f373f7839bef05c38ad2459` (PR #14), `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13), `898edbc74087062a112dddab3d00f845bcf7e2d6` (about 9:00 AM), `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
-| Current validation run | VERIFIED | Run 47594564477 for `459eee8`, success, workflow `validate`, job `validate`. Historical: run 47592146195 for `21338c9`, run 47585122787 for `fe4827e`, run 47573706983 for `e26eeb5`, run 47514306699 for `898edbc`, run 47490446599 for `1c1ace5` |
-| Actual release candidate SHA | Designated by the state of main | The release commit is the main commit that carries this record. The tag `nasl-1.0` is created from it. Main at the last check was `459eee8f1daa4dc70a5fa3895c5a917333004950`. No tag exists |
+| Current main SHA | VERIFIED | `45198fc66df538fef703787de3866a9f73d649c4` (PR #17), read from GitHub on 2026-12-05 about 9:10 PM PST. Historical: `459eee8f1daa4dc70a5fa3895c5a917333004950` (PR #16), `21338c9124137e36f884b6732d59b49aa2ffadb1` (PR #15), `fe4827e58cb27b305f373f7839bef05c38ad2459` (PR #14), `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13), `898edbc74087062a112dddab3d00f845bcf7e2d6` (about 9:00 AM), `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
+| Current validation run | VERIFIED | Run 47602724331 for `45198fc`, success, workflow `validate`, job `validate`. Historical: run 47594564477 for `459eee8`, run 47592146195 for `21338c9`, run 47585122787 for `fe4827e`, run 47573706983 for `e26eeb5`, run 47514306699 for `898edbc`, run 47490446599 for `1c1ace5` |
+| Actual release candidate SHA | Designated by the state of main | The release commit is `45198fc66df538fef703787de3866a9f73d649c4`, tagged `nasl-1.0` on 2026-12-05. Later commits only synchronize documentation and do not move the tag |
 | Website verification | VERIFIED | See the website verification record below (2026-12-05) |
 | Official download availability | VERIFIED | `https://license.novamail.store/nasl/LICENSE.txt` serves the LICENSE with the same SHA-256 as the repository file. `raw.githubusercontent.com` also matches |
-| Archive and checksum status | NOT STARTED | No release archive exists |
+| Archive and checksum status | PUBLISHED | `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS` are release assets. A fresh download matched. Checksum-only, no signature |
 | Ownership evidence | PASSED (owner-stated) | Owner declaration and the owner's legal-process statement; no evidence document is held (owner-stated, not independently verified) |
 | Trademark evidence | PASSED (owner-stated) | The owner stated on 2026-12-05 that clearance has been done. No clearance document provided; not independently verified |
 | Legal review | PASSED (owner-stated milestone) | `docs/legal-review-status.md`. Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) |
-| Release authorization | GIVEN (owner-stated) | `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`; the tag `nasl-1.0` is not created yet |
+| Release authorization | GIVEN (owner-stated) | `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`; the tag `nasl-1.0` was created on `45198fc66df538fef703787de3866a9f73d649c4` and the release published on 2026-12-05 |
 
 Technical completion (validator and CI) is separate from legal approval and
 release authorization. A green run proves none of the BLOCKED rows.

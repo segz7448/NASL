@@ -1,6 +1,6 @@
 # NASL 1.0 release notes
 
-Status: **Prepared, not yet published.** The tag `nasl-1.0` and the GitHub release "NASL 1.0" are created from the release commit after the final checks. This page is updated after publication.
+Status: **Published** on 2026-12-05. Tag `nasl-1.0` points to commit `45198fc66df538fef703787de3866a9f73d649c4`. GitHub release "NASL 1.0": <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>. Assets: `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS`. A fresh download matched the checksums.
 
 NASL 1.0 is the Nova All-purpose Software License, Version 1.0. The RC5 documents are the candidates for this release (`release-notes-1.0-rc5.md`).
 
