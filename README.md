@@ -86,14 +86,16 @@ requirements are in the [release readiness checklist](docs/release-readiness.md)
 ## Canonical license text
 
 The released text of NASL 1.0 is [LICENSE](LICENSE) at the tag `nasl-1.0`
-(SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
-[LICENSE](LICENSE) on `main` differs from it by one removed sentence and has
-its own SHA-256 (`f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`);
-which of the two is controlling going forward is an open owner decision (see
-[versioning](docs/versioning.md) and [open issues](docs/open-issues.md), item 31).
-The official website serves the `main` text. It was read on 2026-12-06 and
-matched the `main` file byte for byte (see the website record in
-[release readiness](docs/release-readiness.md)). A copy elsewhere is not
+(SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). [LICENSE](LICENSE) on `main` is byte-identical to it: the
+owner decided on 2026-12-06 to preserve NASL 1.0, and the Round 25 change to
+one sentence of the notice was reverted on `main` (it stays in the history and
+in [versioning](docs/versioning.md); it is not part of NASL 1.0). The official
+website serves the text it was last deployed with. It was read on 2026-12-06
+and still served the former `main` text (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`) until it is
+redeployed from the restored file; see the website record in
+[release readiness](docs/release-readiness.md) and
+[open issues](docs/open-issues.md), item 31.
+A copy elsewhere is not
 canonical unless it matches one of these files byte for byte and says which.
 
 ## What NASL is

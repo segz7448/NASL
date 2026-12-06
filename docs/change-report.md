@@ -7,12 +7,20 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 29 (2026-12-06): LICENSE restored to the released text (owner decision)
+
+Changes on top of main `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` (Round 28, PR #25). The owner decided to preserve NASL 1.0 (`phonemsg-01M969ZTPN0TDCJWD561M7NR7V`). `LICENSE` changed: SHA-256 prefix before f3632814d0fc17d1, after 7508ca38db2c8a32. `LICENSE` on `main` is now byte-identical to the released text at tag `nasl-1.0` (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). The tag, the release assets and the release are untouched.
+
+- The Round 25 sentence removal is kept as a historical record (`docs/versioning.md`, `docs/open-issues.md` item 31, this report). It is not folded into NASL 1.0. No version number is invented.
+- Validator: the check that rejected the notice sentence now requires `LICENSE` to be byte-identical to the released text and to carry that sentence; the version-identity check requires the same. Fixtures that pinned the Round 25 hash move to the restored hash; two new fixtures reject the Round 25 text and a changed `LICENSE`.
+- Open: the website still serves the former `main` text until it is redeployed from the restored file (`docs/release-readiness.md`). The restored sentence conflicts with the records that show independent verification as completed; it is not edited here.
+
 ## Round 28 (2026-12-06): release body synchronized
 
 Changes on top of main `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` (Round 27, PR #24). `LICENSE` is unchanged (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`). The released text at `nasl-1.0` (`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) is unchanged.
 
 - NASL-02: the dated post-release clarification was appended to the body of the `nasl-1.0` GitHub release on 2026-12-06 at 17:53 UTC. The API read back the original 2146-character body unchanged followed by the clarification (3217 characters). The tag is still `45198fc66df538fef703787de3866a9f73d649c4`; `NASL-1.0.tar.gz` and `SHA256SUMS` are unchanged. This pull request updates the records that said the note was not applied: `docs/release-body-post-release-note.md`, `docs/release-readiness.md`, `docs/full-repository-audit.md`, the Round 27 records and this report.
-- Validator: the test fixtures that pin the current verification record move to main `f0e052a` and CI run 47677708929.
+- Validator: the test fixtures that pin the current verification record move to main `f0e052a` and historical CI run 47677708929.
 
 ## Round 27 (2026-12-06): master correction directive, NASL half
 
@@ -42,16 +50,16 @@ Changes on top of main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 25, PR 
 
 ## Current verification
 
-This record is the verified state of Round 27 main (the base of Round 28). Round 28 changes are listed in the first section and become part of main when the Round 28 pull request merges.
+This record is the verified state of Round 28 main (the base of Round 29). Round 29 changes are listed in the first section and become part of main when the Round 29 pull request merges.
 
-Verified main commit: `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` (PR #24, Round 27, squash merge). The successful CI run on that commit (run 47677708929, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 9:30 AM PST). The counts below were read from the run's own job log in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 296 VALIDATOR TESTS PASSED`, with no `command not found` and no failed fixture.
+Verified main commit: `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` (PR #25, Round 28, squash merge). The successful CI run on that commit (run 47685501691, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 10:58 AM PST). The counts below were read from the run's own job log in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 296 VALIDATOR TESTS PASSED`, with no `command not found` and no failed fixture.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47677708929> |
-| CI commit | `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` |
+| Main commit | `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47685501691> |
+| CI commit | `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
@@ -63,9 +71,9 @@ Verified main commit: `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` (PR #24, Round 
 | Main ruleset | `protect-main` (active) |
 | Required status check | `validate` required on `main` |
 | Tag ruleset | `protect-release-tags` (active, ruleset 28823613, applied 2026-12-05 about 9:15 AM PST, all tags, restricts creation, update and deletion, blocks force pushes, no bypass actors) |
-| LICENSE SHA-256 | `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3` |
+| LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` |
 
-This table is the last verified main snapshot. A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is not recorded here; it is read from GitHub after the run. The online validator (`NASL_ONLINE=1`) checks this record against live GitHub data: see `docs/validation.md`.
+This table is the last verified main snapshot, with one exception: the `LICENSE SHA-256` row states the text of `LICENSE` in the tree that carries this report (the released 1.0 text, restored in Round 29). The Round 25 text that main carried before is historical (see Round 29 above).  A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is not recorded here; it is read from GitHub after the run. The online validator (`NASL_ONLINE=1`) checks this record against live GitHub data: see `docs/validation.md`.
 
 ### Historical records (superseded)
 

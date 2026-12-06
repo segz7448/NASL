@@ -203,23 +203,26 @@ Decisions 1, 2 and 4 to 8; it does not define a Decision 3.
     at the time recorded (the text then was a draft). Gates G and H were re-checked after release (`docs/release-readiness.md`).
 
 31. **Version identity of `LICENSE` on `main` versus the released 1.0 text.**
-    `LICENSE` on `main` (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`)
-    differs from the released text at tag `nasl-1.0` (SHA-256
-    `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) by one
-    removed sentence ("That declaration has not been independently
-    verified."), removed on 2026-12-06 by owner directive (PR #22). Both
-    files say "Version 1.0". The repository holds no record that the attorney
-    review of 2026-12-05 covered the removal, and this file does not extend it.
-    The owner decides one of: (a) restore the released text on `main`;
-    (b) keep the `main` text and authorize a new version identifier and its own
-    review and release process (`docs/versioning.md`, state 8); (c) keep
-    the `main` text as an unversioned working copy and say so. No choice is
-    made here and no version number is invented. Until decided, the released
-    1.0 text (tag and `7508ca38...`) is the controlling 1.0, and every
-    document describes `main` as differing from it. The website currently
-    serves the `main` text at `/nasl/LICENSE.txt` (read 2026-12-06 16:03 UTC)
-    and says it differs from the 1.0 release. Status: OPEN OWNER DECISION.
-    Release impact: none on the published release.
+    `LICENSE` on `main` had SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3` after the owner-directed removal of
+    one sentence ("That declaration has not been independently verified.",
+    PR #22, Round 25), and differed from the released text at tag `nasl-1.0`
+    (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) in that sentence only. The owner decided on 2026-12-06
+    to preserve NASL 1.0 (`phonemsg-01M969ZTPN0TDCJWD561M7NR7V`): the
+    published `nasl-1.0` text is the authoritative NASL 1.0 text, `main`
+    `LICENSE` is restored byte for byte to it (Round 29), the tag is
+    preserved, and the Round 25 change stays as a historical record and is not
+    folded into 1.0. Any future change to operative LICENSE text needs a
+    separately authorized versioning process and legal review. No version
+    number is invented. Remaining dependency: the website still serves the
+    former `main` text until it is redeployed from the restored `LICENSE`
+    (read 2026-12-06 about 10:33 AM PST: `verify.json` names SHA `f3632814...`
+    and commit `f0e052a`); the refresh is a separate owner-authorized action
+    and is recorded in `docs/release-readiness.md` once verified. The
+    restored notice sentence is an owner-declaration qualifier that conflicts
+    with the repository records, which show independent verification as
+    completed (VER-002); the released text is not edited here. Status: RESOLVED (owner
+    decision), website refresh pending. Release impact: none on the published
+    release.
 
 ## Issue register
 
@@ -259,4 +262,4 @@ text is in the numbered entries above.
 | 28 | Confidential handling for lawyer requests | Documentation | Owner stated the official licensing contact osh@novamail.store (2026-12-05) | Owner confirms whether it may receive confidential requests | Open owner decision (confidential handling only) | delivery not tested; public profile lists no email | None for NASL 1.0 as released |
 | 29 | Nova's standing under the display condition | Documentation | none | none | Not established by the LICENSE text, no claim made | LICENSE Section 4(e) text | none |
 | 30 | Plain HTTP redirect to HTTPS and redeploy of the site from `main` (historical: plain HTTP answered 200 with no redirect and the mirror carried earlier wording) | Website | none | none (both completed 2026-12-05, verified by direct requests) | Resolved 2026-12-05 | website verification update record | None for NASL 1.0 as released |
-| 31 | Version identity of `LICENSE` on `main` versus the released 1.0 text (one removed sentence, owner directive 2026-12-06) | Release integrity | Pending | Owner chooses (a), (b) or (c) in item 31 | Open owner decision | `docs/versioning.md`, `docs/legal-review-status.md` | None on the published release |
+| 31 | Version identity of `LICENSE` on `main` versus the released 1.0 text (one sentence removed in Round 25) | Release integrity | Decided 2026-12-06: preserve NASL 1.0, restore `main` to the released text | Website redeploy from the restored `LICENSE` (separate authorization) | Resolved (owner decision); website refresh pending | `docs/versioning.md`, `docs/legal-review-status.md`, `LICENSE` | None on the published release |

@@ -9,7 +9,7 @@ Status: **Completed and passed.** Recorded as a project milestone.
 - Legal process (publicly verified): everything is legally done through the legal process and procedures and is legally approved (recorded 2026-12-05). It covers the legal-process items marked completed in `docs/open-issues.md`. It does not cover the pending owner decisions, CLA activation, or tag and release authorization, which are recorded separately.
 - Attorney (publicly verified): Caleb Williams, with 15 years of experience, of the law firm APEX.
 - Jurisdiction (publicly verified): Delaware, the governing law and courts of NASL (`LICENSE` Section 12, decided 2026-12-04).
-- The legal provisions the attorney approved are preserved. This release does not reinterpret, weaken, expand or replace them. `LICENSE` on the main branch differs from the released 1.0 text by one sentence removed by owner directive on 2026-12-06 (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`); the released text at tag `nasl-1.0` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
+- The legal provisions the attorney approved are preserved. This release does not reinterpret, weaken, expand or replace them. `LICENSE` on the main branch is byte-identical to the released 1.0 text (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`), restored on 2026-12-06 by the owner's decision to preserve NASL 1.0. A one-sentence removal made by owner directive earlier that day (Round 25, SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`) is a historical record; the attorney review is not extended to it.
 
 ## What this record is not
 
