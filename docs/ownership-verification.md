@@ -10,7 +10,7 @@ evidence. The items below stay open until evidence is added.
 
 ## Owner declaration on the names
 
-The project owner declared (2026-12-04) that Nova Inc. is the only owner, that Nova Inc. owns the copyright in the NASL text, and that Nova Inc. owns the Nova and license names, including "NASL". This is **owner-declared and not independently verified**. The repository holds no registration, certificate, agreement or other evidence for it. It is not a trademark clearance and not a statement that any mark is registered. The recorded register findings about other registrants stay in [trademark-review.md](trademark-review.md) as facts.
+The project owner declared (2026-12-04) that Nova Inc. is the only owner, that Nova Inc. owns the copyright in the NASL text, and that Nova Inc. owns the Nova and license names, including "NASL". This is **owner-declared and not independently verified**. On 2026-12-05 the owner also stated that everything is legally done through the legal process and procedures and is legally approved. That covers the ownership items as completed (owner-stated, not independently verified); no registered name, ownership basis, person for the owner role or ownership document was supplied, and none is invented or stored here. The repository holds no registration, certificate, agreement or other evidence for it. It is not a trademark clearance and not a statement that any mark is registered. The recorded register findings about other registrants stay in [trademark-review.md](trademark-review.md) as facts.
 
 ## Terms kept distinct
 

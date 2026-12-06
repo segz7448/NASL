@@ -2,7 +2,7 @@
 
 NASL 1.0 is at release candidate RC5 and has not been tagged or officially
 released. The attorney review is recorded as completed and passed (owner-stated,
-`docs/legal-review-status.md`). The official licensing website is
+`docs/legal-review-status.md`; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). The official licensing website is
 https://license.novamail.store (designated by the owner on 2026-12-05;
 reachability and a byte-identical `LICENSE` download were verified that day,
 see `docs/release-readiness.md`). The controlling text is still the
