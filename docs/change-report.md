@@ -20,7 +20,7 @@ Changes on top of main `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` (Round 28, PR 
 Changes on top of main `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` (Round 27, PR #24). `LICENSE` is unchanged (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`). The released text at `nasl-1.0` (`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) is unchanged.
 
 - NASL-02: the dated post-release clarification was appended to the body of the `nasl-1.0` GitHub release on 2026-12-06 at 17:53 UTC. The API read back the original 2146-character body unchanged followed by the clarification (3217 characters). The tag is still `45198fc66df538fef703787de3866a9f73d649c4`; `NASL-1.0.tar.gz` and `SHA256SUMS` are unchanged. This pull request updates the records that said the note was not applied: `docs/release-body-post-release-note.md`, `docs/release-readiness.md`, `docs/full-repository-audit.md`, the Round 27 records and this report.
-- Validator: the test fixtures that pin the current verification record move to main `f0e052a` and CI run 47677708929.
+- Validator: the test fixtures that pin the current verification record move to main `f0e052a` and historical CI run 47677708929.
 
 ## Round 27 (2026-12-06): master correction directive, NASL half
 
@@ -50,16 +50,16 @@ Changes on top of main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 25, PR 
 
 ## Current verification
 
-This record is the verified state of Round 27 main (the base of Round 28). Round 28 changes are listed in the first section and become part of main when the Round 28 pull request merges.
+This record is the verified state of Round 28 main (the base of Round 29). Round 29 changes are listed in the first section and become part of main when the Round 29 pull request merges.
 
-Verified main commit: `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` (PR #24, Round 27, squash merge). The successful CI run on that commit (run 47677708929, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 9:30 AM PST). The counts below were read from the run's own job log in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 296 VALIDATOR TESTS PASSED`, with no `command not found` and no failed fixture.
+Verified main commit: `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` (PR #25, Round 28, squash merge). The successful CI run on that commit (run 47685501691, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 10:58 AM PST). The counts below were read from the run's own job log in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 296 VALIDATOR TESTS PASSED`, with no `command not found` and no failed fixture.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47677708929> |
-| CI commit | `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` |
+| Main commit | `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47685501691> |
+| CI commit | `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
