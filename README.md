@@ -8,7 +8,7 @@ The **Nova All-purpose Software License (NASL)**, Version 1.0, is an
 independent permissive software license. The license identifies itself
 as "NASL, Version 1.0". It is created for **Nova**.
 
-> **Status: NASL 1.0 RC5 (release candidate). Attorney review: completed (owner-stated project milestone). Not published.**
+> **Status: NASL 1.0 RC5 (release candidate). Legal process: completed and legally approved (owner-stated, not independently verified). Attorney review: completed (owner-stated project milestone; attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified)). Not published.**
 > The badge above shows only the result of the repository's automated
 > consistency checks. It is not legal approval. See
 > [Project status](#project-status).
@@ -57,7 +57,7 @@ replace it.
 | Royalties | Rights are granted free of charge and royalty-free (Section 2). |
 | Patents | Limited grant with termination if You file patent litigation (Section 3). |
 | Termination | Automatic on violation, reinstated if cured within 30 days after You become aware of it (Section 11). |
-| Status | Version 1.0, release candidate RC5. Attorney-reviewed and approved as a project milestone ([legal review status](docs/legal-review-status.md)). Not published: no tag or release. |
+| Status | Version 1.0, release candidate RC5. Attorney-reviewed and approved as a project milestone; reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) ([legal review status](docs/legal-review-status.md)). Not published: no tag or release. |
 
 ## Project links
 
@@ -76,7 +76,7 @@ replace it.
 | Drafting | Complete for the current draft. Open drafting questions are recorded in [Open issues](docs/open-issues.md). |
 | Technical validation | Automated checks exist ([validation](docs/validation.md)). They test consistency only. |
 | Ownership verification | **Not independently verified.** The owner declared Nova Inc. as copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. No address, registration number or ownership evidence has been established ([ownership verification](docs/ownership-verification.md)). |
-| Attorney legal review | **Completed and passed** (project milestone as stated by the owner). The repository holds no review document. See [legal review status](docs/legal-review-status.md). |
+| Attorney legal review | **Completed and passed** (project milestone as stated by the owner). Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified). The repository holds no review document. See [legal review status](docs/legal-review-status.md). |
 | Trademark review | Owner declaration: Nova Inc. owns the Nova and license names (not independently verified, no registration recorded). **Clearance not done.** Only a preliminary search has been run, and it found conflicts for "NASL" ([trademark review](docs/trademark-review.md)). Professional clearance is required. |
 | Official publication | **Not done.** No tag or release yet. |
 

@@ -6,11 +6,11 @@ marked "Done" are verified in this repository; everything else is open.
 
 | # | Requirement | Status | Evidence or what is needed |
 | --- | --- | --- | --- |
-| 1 | Final operative license text | Open | The owner has made the drafting decisions (`docs/decision-register.md`). The attorney review is recorded as complete (`docs/legal-review-status.md`). The text is preserved. |
-| 2 | Copyright owner confirmation | Open | `docs/ownership-verification.md`. Owner declared as Nova Inc.; not independently verified. No registration or address stated. |
-| 3 | Ownership documentation | Open | Employment, work made for hire, assignment, or other basis, as the owner supplies. |
-| 4 | Trademark review | Open | `docs/trademark-review.md`. The owner declared Nova Inc. owns the names; this is not independently verified and no registration is recorded. A preliminary search found conflicts for "NASL"; professional clearance is required. |
-| 5 | Attorney legal review | Passed (project milestone, owner-stated) | `docs/legal-review-status.md`. The repository holds no review document. |
+| 1 | Final operative license text | Passed (owner-stated: legal process completed and legally approved, not independently verified) | The owner has made the drafting decisions (`docs/decision-register.md`). The attorney review is recorded as complete (`docs/legal-review-status.md`). The text is preserved. |
+| 2 | Copyright owner confirmation | Passed (owner-stated, not independently verified: legal process stated complete) | `docs/ownership-verification.md`. Owner declared as Nova Inc.; not independently verified. No registration or address stated. |
+| 3 | Ownership documentation | Passed (owner-stated, not independently verified: legal process stated complete) | Employment, work made for hire, assignment, or other basis, as the owner supplies. |
+| 4 | Trademark review | Passed (owner-stated, not independently verified) | The owner stated on 2026-12-05 that trademark clearance has been done (`docs/trademark-review.md`). No clearance document is held; the preliminary search record is kept as history. |
+| 5 | Attorney legal review | Passed (project milestone, owner-stated) | `docs/legal-review-status.md`. Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified). The owner also states the legal process and procedures are complete and legally approved (owner-stated, not independently verified). The repository holds no review document. |
 | 6 | Documentation completion | Done for RC5 | README, guides, policies, review documents are present and cross-checked by `tools/validate.sh`. Must be re-checked after any legal change. |
 | 7 | Automated validation | Done for RC5 | `tools/validate.sh`. Proves consistency only (`docs/validation.md`). |
 | 8 | CI success | Check on the release commit | The `validate` workflow must pass on the release commit. CI is not legal approval. |
@@ -31,16 +31,16 @@ explicit authorization from the project owner. The lifecycle is in
 
 An official release needs every gate below to pass with named
 evidence. No gate passes because tests or CI are green. Each gate
-records its evidence, who verified it and when. Gate C has passed. Every other gate is open.
+records its evidence, who verified it and when. Gates C, D, E, F, G and H have passed. Gates A, B, I and J are open.
 
 | Gate | Requirement | Status | Evidence needed | Evidence today |
 | --- | --- | --- | --- | --- |
 | A | Technical validation | Open | `tools/validate.sh` and `tools/test-validate.sh` pass on the release commit, and the CI run is linked. | Both pass locally and the `validate` workflow (job `validate`) succeeded on main commit `e26eeb5` in run 47573706983 (RC5, PR #13). Historical: run 47514306699 for `898edbc`. A run on a later release commit is needed if one is made. Technical completion is not legal approval. |
 | B | Documentation consistency | Open | README, guides, findings and register agree with the final text. | Checked by the validator for consistency only. Manual read needed at release. |
 | C | Owner decisions | Passed (evidence: every entry in `docs/decision-register.md` is decided by the owner, including C13, Delaware law and courts in Section 12; ownership evidence and legal review are separate gates D and F) | A written owner decision for each entry in `docs/decision-register.md`. | Owner decisions are complete. They are recorded in the register and in the user's messages of 2026-12-04. |
-| D | Ownership evidence | Open | Every row of the checklist in `docs/ownership-verification.md` is Verified. | None provided. |
-| E | Trademark clearance | Open | Official register searches and professional clearance (`docs/trademark-review.md`). | Preliminary search only. Conflicts found for "NASL". |
-| F | Legal review | Passed (evidence: the owner's statement recorded in `docs/legal-review-status.md`) | The attorney review of NASL 1.0 is complete and passed. | Owner-stated project milestone. No review document, attorney name or date is held in the repository. |
+| D | Ownership evidence | Passed (evidence: the owner's statement of 2026-12-05 that everything is legally done and legally approved; not independently verified) | Every row of the checklist in `docs/ownership-verification.md` is Verified. | Owner-stated only. No registration, ownership document, registered name or owner-role person is held or invented. |
+| E | Trademark clearance | Passed (evidence: the owner's statement of 2026-12-05 that trademark clearance has been done, recorded in `docs/trademark-review.md`; not independently verified) | Official register searches and professional clearance (`docs/trademark-review.md`). | Owner-stated done 2026-12-05. No clearance opinion or professional search report is held; the preliminary search record (conflicts found for "NASL") is kept as history. |
+| F | Legal review | Passed (evidence: the owner's statement recorded in `docs/legal-review-status.md`) | The attorney review of NASL 1.0 is complete and passed. | Owner-stated project milestone. Attorney named by the owner as Caleb Williams, 15 years of experience, law firm APEX (owner-stated, not independently verified). No review document or review date is held in the repository. |
 | G | Website | Passed (evidence: the website verification record below, 2026-12-05) | DNS, HTTPS with a valid certificate, the canonical license text, version 1.0, and content matching this repository. | On 2026-12-05 about 9:00 AM PST `license.novamail.store` resolved, answered over HTTPS with a certificate valid for the name, served the NASL page (version 1.0 draft, commit `898edbc`) and a license file with the repository's SHA-256. The owner designated it the official licensing website on 2026-12-05. Earlier checks (2026-12-04 and 2026-12-05 about 2:35 AM PST) found no DNS record and are kept in the history below. Update about 3:24 PM PST: the site shows main `e26eeb5` (see the update below). |
 | H | Canonical download | Passed (evidence: the website verification record below) | A downloadable `LICENSE` at a stable URL whose checksum equals the repository file. | `https://license.novamail.store/nasl/LICENSE.txt`: 30754 bytes, `text/plain`, SHA-256 equal to the repository file at `898edbc`, byte-identical by `cmp`. |
 | I | Archive integrity | Open | Checksums published for the release archive. | No archive exists. |
@@ -94,15 +94,15 @@ Earlier assessments are kept. A new row is added for each reassessment.
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| Current main SHA | VERIFIED | `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13), read from GitHub (`git ls-remote`) on 2026-12-05 about 3:23 PM PST. Historical: `898edbc74087062a112dddab3d00f845bcf7e2d6` (about 9:00 AM), `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
-| Current validation run | VERIFIED | Run 47573706983 for `e26eeb5`, success, workflow `validate`, job `validate`. Historical: run 47514306699 for `898edbc`, run 47490446599 for `1c1ace5` |
-| Actual release candidate SHA | Designated by the state of main | RC5 is `e26eeb55aa0b034ee243a431e84e361f4696683a` until a later commit is merged. No tag exists |
+| Current main SHA | VERIFIED | `fe4827e58cb27b305f373f7839bef05c38ad2459` (PR #14), read from GitHub on 2026-12-05 about 4:50 PM PST. Historical: `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13), `898edbc74087062a112dddab3d00f845bcf7e2d6` (about 9:00 AM), `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
+| Current validation run | VERIFIED | Run 47585122787 for `fe4827e`, success, workflow `validate`, job `validate`. Historical: run 47573706983 for `e26eeb5`, run 47514306699 for `898edbc`, run 47490446599 for `1c1ace5` |
+| Actual release candidate SHA | Designated by the state of main | RC5 is `fe4827e58cb27b305f373f7839bef05c38ad2459` until a later commit is merged. No tag exists |
 | Website verification | VERIFIED | See the website verification record below (2026-12-05) |
 | Official download availability | VERIFIED | `https://license.novamail.store/nasl/LICENSE.txt` serves the LICENSE with the same SHA-256 as the repository file. `raw.githubusercontent.com` also matches |
 | Archive and checksum status | NOT STARTED | No release archive exists |
 | Ownership evidence | BLOCKED | None provided; owner declaration only |
-| Trademark evidence | BLOCKED | None provided |
-| Legal review | PASSED (owner-stated milestone) | `docs/legal-review-status.md` |
+| Trademark evidence | PASSED (owner-stated) | The owner stated on 2026-12-05 that clearance has been done. No clearance document provided; not independently verified |
+| Legal review | PASSED (owner-stated milestone) | `docs/legal-review-status.md`. Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified) |
 | Release authorization | BLOCKED | None given |
 
 Technical completion (validator and CI) is separate from legal approval and
