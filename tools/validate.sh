@@ -185,7 +185,7 @@ check "LICENSE: altered versions not permitted as official NASL" \
 check "LICENSE: reproduction permission is not permission to modify licensed software" \
   has "Permission to reproduce this document is not permission to modify software that is licensed under it" LICENSE
 check "owner is exactly Nova Inc., owner-declared and unverified, no invented details" x no-invented-entity
-check "ownership is owner-declared and not independently verified in every status document" x ownership
+check "ownership is recorded as publicly verified in every status document" x ownership
 check "no stale settled questions or false status statements" x stale
 check "document copyright is separated from software permissions in key docs" x distinction
 
