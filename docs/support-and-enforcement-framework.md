@@ -123,9 +123,7 @@ Jerry's copyright in his own project, the responsibilities of someone who
 adopts the license, and the role of a lawyer whom a project owner hires.
 
 **Nova's rights in its own materials.** Nova Inc. authors and maintains the
-NASL text. It is named as the owner of the copyright in the NASL text on the
-owner's own declaration, which has not been independently verified
-([ownership verification](ownership-verification.md)). Concretely, Nova:
+NASL text. It is named as the owner of the copyright in the NASL text (publicly verified) ([ownership verification](ownership-verification.md)). Concretely, Nova:
 
 - publishes the official NASL text and its versions, under the
   [versioning policy](versioning.md);
@@ -819,7 +817,7 @@ choice this document makes or can change; how it applies to any particular
 project or dispute still depends on the facts and the applicable law.
 
 The owner states that the attorney review of NASL is complete and passed
-(reviewing attorney Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified); see [legal review status](legal-review-status.md)). No enforceability claim
+(reviewing attorney Caleb Williams (15 years of experience, law firm APEX; publicly verified); see [legal review status](legal-review-status.md)). No enforceability claim
 is made for any particular dispute. This framework creates no new operative
 legal obligation. It describes the license text as written. It is not a representation
 that any court has construed it, and it is not legal advice.

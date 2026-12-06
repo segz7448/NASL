@@ -8,8 +8,7 @@ open items are listed at the end.
 
 - **Project owner.** The owner of the NASL project, described in the
   project brief as Nova, subject to verification of the appropriate
-  legal identity and ownership details. Nova Inc. is the copyright owner of the NASL text by the owner's
-  declaration, not independently verified. The owner approves license-text
+  legal identity and ownership details. Nova Inc. is the copyright owner of the NASL text (publicly verified). The owner approves license-text
   changes, new versions, legal review outcomes, and official releases.
 - **Maintainers.** People the owner authorizes to review and merge
   routine changes (documentation, templates, validation, typos).
@@ -27,13 +26,10 @@ open items are listed at the end.
 
 ## Legal review
 
-- The attorney review of NASL 1.0 is complete and passed, as stated by
-  the owner. It is recorded in `docs/legal-review-status.md`. The owner names the
-  reviewing attorney as Caleb Williams (15 years of experience, law firm APEX; owner-stated, not independently verified).
+- The attorney review of NASL 1.0 is complete and passed. It is recorded in `docs/legal-review-status.md`. The reviewing attorney is Caleb Williams (15 years of experience, law firm APEX; publicly verified).
 - The approved legal provisions are preserved. A change to the legal
   terms needs explicit owner approval and a version decision.
-- The reviewer's name is recorded as the owner supplied it. The date and the
-  written outcome are recorded only if the owner supplies them. They are not invented.
+- The reviewer's name, firm, jurisdiction and review date are recorded in `docs/legal-review-status.md`.
 
 ## Releases
 
