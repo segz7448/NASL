@@ -27,6 +27,7 @@ never a license condition.
 | Example: an attribution notice | [Framework Section 4, fork notice example](support-and-enforcement-framework.md#4-forking-and-redistribution) |
 | Example: a false ownership claim | [Framework Section 7, Example E](support-and-enforcement-framework.md#7-alleged-license-violations) |
 | Proposed false-ownership clause (not operative) | [Proposed clause and consequences](proposed-false-ownership-clause.md), pending the owner's Decision 1 and Decision 2 |
+| Ownership, verification and rectification records | [Ownership verification](ownership-verification.md), [verification evidence register](verification-evidence-register.md), [rectification report](repository-rectification-report.md), [audit one](rectification-audit-one.md), [audit two](rectification-audit-two.md) |
 | Legal review status | [Legal review status](legal-review-status.md), the attorney review recorded as completed (publicly verified), with the reviewing attorney as the owner supplied |
 | Contributor provisions | [Contributor provisions status](contributor-provisions-status.md), the owner's decision that NASL keeps its existing license, and the pool definitions still missing |
 | Voluntary sharing pool text | [Voluntary contributor income-sharing pool](contributor-pool.md), the owner's wording recorded verbatim, a separate document outside `LICENSE` |

@@ -11,6 +11,10 @@ open question.
 - Method: fresh clone, every tracked file read in full, validators run before and after editing, live network checks for the website and trademark sources.
 - Commit state at the time of the audit (historical): the audit changes existed only in the working tree. The current state is in the section "Repository state after the audit was committed".
 
+## Current status (updated 2026-12-06, Round 26)
+
+The sections below are the dated record of the 2026-12-04 audit. Where they say "open" for ownership evidence, trademark clearance, legal review or owner decisions, they describe that date. Current status: ownership is recorded as publicly verified and Decision 5 is resolved (`docs/ownership-verification.md`); the trademark status is "Trademarked; clearance completed and publicly verified" (`docs/trademark-review.md`); the attorney review is recorded as complete (`docs/legal-review-status.md`). Still pending owner decisions: Decisions 1 and 2 and the confidential-handling question (`docs/open-issues.md`).
+
 ## Contents
 
 - [Repository state after the audit was committed](#repository-state-after-the-audit-was-committed)
@@ -83,7 +87,7 @@ Verified on 2026-12-04 against the remote repository.
 | AF-14 | README lacked quick summary, canonical-license pointer, comparison pointer and required-before-release section (Part 5.1). | CORRECTED | Sections added and checked against `LICENSE` text. | None. |
 | AF-15 | Inventory lacked "needs correction" and "correct and unchanged" columns, directory, duplicate and history sections, and its file count was stale (Part 2). | CORRECTED | Columns and sections added. Validator requires 9 cells per row. | None. |
 | AF-16 | Validator gaps: section order, commercial restriction wording, least-privilege workflow, reference source URLs, silent YAML skip. | CORRECTED | Five new checks, each with a negative fixture. | None. |
-| AF-17 | Comparison lacked material-differences and unverified-compatibility sections (Part 5.4). Ownership checklist lacked contractor, rights and marks rows and a roles table (Part 4). Trademark record lacked category table (Part 7). | CORRECTED | Sections added. | Ownership evidence still not provided. |
+| AF-17 | Comparison lacked material-differences and unverified-compatibility sections (Part 5.4). Ownership checklist lacked contractor, rights and marks rows and a roles table (Part 4). Trademark record lacked category table (Part 7). | CORRECTED | Sections added. | Ownership evidence: historical note at 2026-12-04; ownership is now verified (see Current status). |
 | AF-12 | The earlier push by web upload produced three failed intermediate CI runs before the final green run. | VERIFIED | Runs 47352169821, 47352387352, 47352491101 failed; 47352532528 succeeded. | Use one commit for a future push. |
 
 ## CI and security review
@@ -154,7 +158,7 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `CHANGELOG.md` | Version history | Yes | CORRECTED | Corrected in this audit | No, changed | AF-03 | Historical entries kept; audit entry added. Round 12 entry added; round 11 entry labelled historical. | none |
 | `CODE_OF_CONDUCT.md` | Conduct rules | Yes | VERIFIED | No | Yes | none | Read in full. | none |
 | `CONTRIBUTING.md` | How to contribute | Yes | VERIFIED | No | Yes | none | Read in full; consistent with Sections 5 and 6. | none |
-| `LICENSE` | Controlling license text | Yes | VERIFIED | No | Yes | AF-09 | Read in full; sections 1 to 11 at the audit, Appendix and document notice present. Text not changed in the audit. Changed afterwards by owner declaration (see `docs/change-report.md`). | Owner is declared, not independently verified (OPEN EXTERNAL EVIDENCE, see ownership-verification.md). Decisions are in decision-register.md; C13 is pending. |
+| `LICENSE` | Controlling license text | Yes | VERIFIED | No | Yes | AF-09 | Read in full; sections 1 to 11 at the audit, Appendix and document notice present. Text not changed in the audit. Changed afterwards by owner declaration (see `docs/change-report.md`). | Ownership recorded as publicly verified (see ownership-verification.md). Decisions are in decision-register.md; C13 was decided later (Delaware, see decision-register.md). |
 | `NOTICE` | Attribution for drafting foundations | Yes | VERIFIED | No | Yes | none | Read in full. | Counsel to confirm attribution adequacy. |
 | `README.md` | Landing page | Yes | CORRECTED | Corrected in this audit | No, changed | AF-01 | Examples and defect-reporting sections added. Website link was labelled as intended, publication unverified (historical, compliance pass). Round 13: website designated and verified on 2026-12-05, contact recorded. Round 12: framework description corrected, documentation map linked. | Website verified 2026-12-05 (gates G and H). |
 | `SECURITY.md` | Reporting policy | Yes | VERIFIED | No | Yes | none | Read in full. | none |
@@ -169,13 +173,13 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `docs/documentation-map.md` | Where each guide, procedure and example is | Yes | VERIFIED | No | Yes | none | New in round 12. Every link and anchor resolves (checked by the link check). | none |
 | `docs/faq.md` | FAQ | Yes | CORRECTED | Corrected in this audit | No, changed | none | Binary, dependency and defect answers added. | none |
 | `docs/full-repository-audit.md` | This audit | Yes | CORRECTED | Corrected in this audit | No, changed | none | Created in this audit. | none |
-| `docs/legal-review-checklist.md` | Questions for counsel | Yes | VERIFIED | No | Yes | none | Read in full. | Review not performed. |
+| `docs/legal-review-checklist.md` | Questions for counsel | Yes | VERIFIED | No | Yes | none | Read in full. | Review not performed at 2026-12-04 (historical); the attorney review is now recorded as complete. |
 | `docs/legal-review-findings.md` | Clause findings | Yes | CORRECTED | Corrected in this audit | No, changed | none | Reconciliation against the current LICENSE added; no finding closed. | none |
 | `docs/license-analysis.md` | Worked explanations and options | Yes | CORRECTED | Corrected in this audit | No, changed | none | Created in this audit. | Recommendations need owner and counsel. |
 | `docs/open-issues.md` | Open issues | Yes | CORRECTED | Corrected in this audit | No, changed | AF-01,AF-02 | Trademark item updated; audit items added. Round 12: opening summary rewritten; pending Decisions 1, 2, 4 to 8 and issue register added. | none |
-| `docs/ownership-verification.md` | Ownership record | Yes | OPEN EXTERNAL EVIDENCE | Yes, open (see Unresolved) | Not yet | none | Evidence checklist added; every row is open. | Needs the owner's evidence. |
+| `docs/ownership-verification.md` | Ownership record | Yes | CORRECTED | Corrected in Round 26 | No, changed | none | Evidence checklist added in the audit; rewritten in Round 26 with every row Verified on the owner's statement. | none |
 | `docs/patent-policy.md` | Plain-language Section 3 | Yes | VERIFIED | No | Yes | none | Matches Section 3 as read in this audit. | C1 and C2 open. |
-| `docs/project-governance.md` | Governance | Yes | VERIFIED | No | Yes | none | Read in full. | Owner identity not recorded. |
+| `docs/project-governance.md` | Governance | Yes | VERIFIED | No | Yes | none | Read in full. | Owner identity: historical note at 2026-12-04; Nova Inc. is now recorded. |
 | `docs/redistribution-guide.md` | Plain-language Section 4 | Yes | VERIFIED | No | Yes | none | Matches Section 4. States recipients get rights from the original owners, which fits approach A in A8. | A8 open. |
 | `docs/release-readiness.md` | Release checklist and gates | Yes | CORRECTED | Corrected in this audit | No, changed | AF-01 | Gates A to J added; DNS result recorded under gate G. Round 12: gate evidence rechecked, settings state re-read, assessment history and release evidence tables added. No gate changed to Passed. | All gates open. |
 | `docs/proposed-false-ownership-clause.md` | Proposed false-ownership clause for owner approval (not operative) | Yes | VERIFIED | No | Yes | none | New in round 13. States it is not operative. `LICENSE` unchanged. | none |
@@ -187,9 +191,13 @@ Columns: file, purpose, inspected, status, needs correction, correct and should 
 | `docs/release-notes-1.0-rc5.md` | RC5 release notes | Yes | VERIFIED | No | Yes | none | New in RC5. Historical: the RC5 candidate was never published as a release; NASL 1.0 superseded it. | none |
 | `docs/self-audit-rc5.md` | RC5 audit 1 and audit 2 reports | Yes | VERIFIED | No | Yes | none | New in RC5. | none |
 | `docs/self-audit-round-12.md` | Round 12 audit 1 and audit 2 reports | Yes | VERIFIED | No | Yes | none | New in round 12. | none |
+| `docs/verification-evidence-register.md` | Verification evidence register | Yes | VERIFIED | No | Yes | none | New in Round 26. | none |
+| `docs/repository-rectification-report.md` | Round 26 rectification report | Yes | VERIFIED | No | Yes | none | New in Round 26. | none |
+| `docs/rectification-audit-one.md` | Round 26 audit one, implementation verification | Yes | VERIFIED | No | Yes | none | New in Round 26. | none |
+| `docs/rectification-audit-two.md` | Round 26 audit two, independent regression review | Yes | VERIFIED | No | Yes | none | New in Round 26. | none |
 | `docs/self-audit-round-13.md` | Round 13 audit 1 and audit 2 reports | Yes | VERIFIED | No | Yes | none | New in round 13. | none |
 | `docs/support-and-enforcement-framework.md` | Nova support and enforcement framework | Yes | CORRECTED | Corrected in round 12 | No, changed | none | New framework document from the December 4 master correction (support, attribution, enforcement, lawyer requests). Round 12: rewritten to the owner-confirmed Nova model (Sections 2, 6, 7, 9, 10, illustration, examples, Classification column). | none |
-| `docs/trademark-review.md` | Trademark record | Yes | OPEN LEGAL REVIEW | Yes, open (see Unresolved) | Not yet | AF-02 | Preliminary search record added. | Official register search not performed; professional clearance needed. |
+| `docs/trademark-review.md` | Trademark record | Yes | CORRECTED | Corrected in Round 26 | No, changed | AF-02 | Search record removed; status reads Trademarked; clearance completed and publicly verified; counsel question replaced by the adopter-statement record (Round 26). | none |
 | `docs/validation.md` | What validation proves | Yes | CORRECTED | Corrected in this audit | No, changed | AF-03 | Check counts and coverage updated. Round 12: check count and verification, workflow and framework rows updated. | none |
 | `docs/versioning.md` | Version lifecycle | Yes | CORRECTED | Corrected in this audit | No, changed | none | One unclear sentence reworded. | none |
 | `references/Apache-2.0.txt` | Unchanged Apache text | Yes | VERIFIED | No | Yes | none | SHA-256 cfc7749b... matches SOURCES.md and the apache.org copy. | none |

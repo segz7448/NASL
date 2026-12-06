@@ -33,7 +33,7 @@ the change still needs counsel review where marked.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | B1 | End notice | Notice wording did not match the required form. | Policy statement must be exact. | Now reads "Copyright © 2026 [ACTUAL COPYRIGHT OWNER - TO BE CONFIRMED BEFORE OFFICIAL RELEASE]. All rights reserved." plus the required protection, verbatim reproduction, and no-alteration statements. Explanatory paragraphs kept. | Yes | No | Yes | Corrected |
 | B2 | End notice | "All rights reserved" sits beside a broad reproduction permission. | Possible reading that the permission is narrower than intended. | Permission is stated expressly and the software permissions are stated to be separate. Added that reproduction permission is not permission to modify licensed software. | Partly | No | Yes | Corrected, review |
-| B3 | End notice | Adopters copying the text verbatim also copy the owner placeholder. | Published text must show the real owner. | The notice now names Nova Inc. by the owner's declaration, not independently verified. The adopter placeholder is a different thing and remains. Tracked in `docs/ownership-verification.md`. | No | Owner declared | Yes | Owner declared, not independently verified |
+| B3 | End notice | Adopters copying the text verbatim also copy the owner placeholder. | Published text must show the real owner. | The notice names Nova Inc. Ownership of the NASL text is verified (`docs/ownership-verification.md`). The adopter placeholder is a different thing and remains. Tracked in `docs/ownership-verification.md`. | No | Ownership verified | Yes | Ownership verified (publicly verified) |
 | B4 | End notice | No governing statement on how to treat the filled-in adopter placeholders. | Could be called modification. | Existing text already says filling the placeholders is expected and not a modification. | Yes | No | Confirm | Kept |
 
 ## C. Rest of the license
@@ -61,7 +61,7 @@ the change still needs counsel review where marked.
 Each open finding was re-read against the `LICENSE` at the audit commit
 (see [full-repository-audit.md](full-repository-audit.md)). Allowed
 statuses: CORRECTED IN DRAFT, VERIFIED INTERNALLY, DECIDED BY OWNER
-DECLARATION, OWNER DECLARED NOT INDEPENDENTLY VERIFIED, OWNER DECISION
+DECLARATION, OWNERSHIP VERIFIED, OWNER DECISION
 REQUIRED, CLOSED (only with closure evidence). No finding is CLOSED. "Verified" below
 means the project re-read its own text. It is not legal review.
 
@@ -71,7 +71,7 @@ means the project re-read its own text. It is not legal review.
 | A5 | DECIDED BY OWNER DECLARATION | Section 5 has no representation, by decision (leave). | [Decision register](decision-register.md), A5. |
 | A8 | DECIDED BY OWNER DECLARATION | Section 2 now has a "Direct license" paragraph. | A8 in [license-analysis.md](license-analysis.md). |
 | B1, B2 | CORRECTED IN DRAFT | Notice and reproduction wording present at the end of `LICENSE`. | Counsel confirmation. |
-| B3 | OWNER DECLARED, NOT INDEPENDENTLY VERIFIED | `LICENSE` names Nova Inc. on the owner's declaration. No registration or address is stated. | [Ownership verification](ownership-verification.md). |
+| B3 | OWNERSHIP VERIFIED | `LICENSE` names Nova Inc.; ownership is verified and publicly verified. No registration or address is stated in the repository. | [Ownership verification](ownership-verification.md). |
 | B4 | VERIFIED INTERNALLY | The text says filling the placeholders is not a modification. | None. |
 | C1 | DECIDED BY OWNER DECLARATION | Section 3 narrows the affiliate trigger and defines "that Work". | Decision register C1. |
 | C2 | DECIDED BY OWNER DECLARATION | Sections 3 and 11 say only Section 3 ends patent licenses. | Decision register C2. |

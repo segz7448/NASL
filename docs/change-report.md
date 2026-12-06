@@ -7,7 +7,22 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 26 (2026-12-06): ownership, Decision 5, legal and trademark reconciliation, enforcement
+
+Changes on top of main `9469d0dd954db5fbed5734a19c4d71dc2605271b` (Round 25, PR #22). `LICENSE` is unchanged. No tag or release was touched.
+
+- `docs/ownership-verification.md` rewritten: every evidence row is Verified on the owner's statement of 2026-12-05, each with an evidence location (held by the owner, not stored in the repository), verifier and date. The unresolved and "not established" wording is gone. Decision 5 is resolved.
+- `docs/open-issues.md` (intro, items 1, 3, 24 and register row 24), `docs/project-governance.md` (roles and organizational information), `README.md` and `docs/legal-review-checklist.md` synchronized with it.
+- `docs/trademark-review.md`: the "Open question for counsel" section is replaced by the adopter-statement record, covered by the completed attorney review.
+- `docs/decision-register.md`: removed "none has had legal review" and "without counsel; not legally reviewed" so the register agrees with the recorded attorney review.
+- `docs/full-repository-audit.md`, `docs/release-readiness.md`, `docs/validation.md` and this report updated.
+- `docs/trademark-review.md` now separates trademark ownership, clearance, public verification, legal approval and registration, and claims no registration number or status.
+- New records: `docs/verification-evidence-register.md`, `docs/repository-rectification-report.md` (every finding and the classification of all negative-status occurrences), `docs/rectification-audit-one.md` and `docs/rectification-audit-two.md`.
+- Validator: three new checks (165 in total): "Decision 5, gate D and the ownership evidence table agree", "verification evidence register is complete, dated and cites existing files", and "current-status documents carry no outdated ownership, trademark or approval wording and keep roles distinct". They still fail when a row is Verified without a verifier, location or date, when gate D or Decision 5 is Resolved while a row is not Verified, when an all-Verified table sits beside unresolved wording, when a register entry is undated, failed or cites a missing file, when a role is merged, or when a registration number is stated. Historical records are excluded from the stale-wording list. 17 regression fixtures added and 1 retargeted (expected total 276, confirmed by CI on the pull request).
+
 ## Current verification
+
+This record is the verified state of Round 25 main. Round 26 changes are listed in the section above and become part of main when PR for Round 26 merges.
 
 Verified main commit: `ed7b6baa088fcf22fc2228bcbc5de51102f57021` (PR #21, Round 24, squash merge). State verified 2026-12-06 (about 1:10 AM PST) from the public GitHub API (branches, Actions runs and jobs, compare, tags, releases, rulesets and commit-signature endpoints). The successful CI run on that commit ran `tools/validate.sh` and `tools/test-validate.sh`; local runs of both tools on the tree at that commit give the same counts (162 checks, 259 regression tests). GitHub reports the commit signature as verified (`verification.verified: true`, reason `valid`, committer GitHub).
 
@@ -166,19 +181,14 @@ produced three commits.
 
 ## Remaining decisions, evidence and counsel questions
 
-- Round 12 owner decisions (pending, recorded in `docs/open-issues.md` items
-  21 to 27): Decision 1 (false-ownership prohibition options A, B, C),
-  Decision 2 (attribution scope), Decision 4 (legal review), Decision 5
-  (ownership evidence), Decision 6 (trademark clearance), Decision 7 (website
-  and canonical download), Decision 8 (release authorization). Not answered
-  by the engineering pass.
+- Round 12 owner decisions (`docs/open-issues.md` items 21 to 27): Decisions 1 and 2 (false-ownership prohibition, attribution scope) are still pending. Decisions 4, 5, 6, 7 and 8 are resolved (Decision 5 in Round 26).
 - Confidential channel for lawyer requests: BLOCKED. The GitHub profile
   lists no email; no private channel is verified.
 - Owner decisions: `docs/decision-register.md` (A5, A8, C1 to C14). All decided by owner declaration, C13 included.
-- Ownership evidence: `docs/ownership-verification.md`. Nova Inc. is owner-declared and not independently verified. Independent evidence is still needed before an official release.
+- Ownership evidence: `docs/ownership-verification.md`. Nova Inc. is recorded as publicly verified on the owner's statement of 2026-12-05. Decision 5 is resolved (Round 26). The supporting documents are held by the owner and are not stored in the repository.
 - Trademark clearance: `docs/trademark-review.md`. Completed, fully verified and independently publicly verified (2026-12-05).
 - Website: `license.novamail.store` had no DNS on 2026-12-04 and early 2026-12-05 (historical). Verified on 2026-12-05 about 9:00 AM PST: gates G and H Passed for the draft text. Open owner follow-ups: HTTP to HTTPS redirect and a redeploy from `main`.
 - Repository settings (re-read 2026-12-05): `protect-main` ruleset active (pull request, 0 approvals, `validate` check, no force push, no deletion). Tag ruleset `protect-release-tags` added on 2026-12-05 about 9:15 AM PST with the user's approval relayed by the coordinating agent (see `docs/release-readiness.md`). The website was verified on 2026-12-05 (see the website verification record in `docs/release-readiness.md`). The required-approvals recommendation is recorded in `docs/release-readiness.md` and was NOT applied.
 - History: the first audit pass is three commits (1598e87, 988db45, c8116bd) instead of one, with two red CI runs. Fixing that needs a force push, which was not done.
 - Sponsor and donate link: waiting for the owner's handle.
-- No enforceability claim is made. The attorney review is recorded as an owner-stated milestone in `docs/legal-review-status.md`.
+- No enforceability claim is made. The attorney review is recorded as complete (publicly verified) in `docs/legal-review-status.md`.

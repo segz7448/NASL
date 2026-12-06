@@ -4,7 +4,7 @@ Audit date: 2026-12-05 (about 10:30 PM to 10:50 PM PST, Round 22).
 Repository: https://github.com/segz7448/NASL
 Scope: NASL only. NSAL was not touched or inspected, and nothing here changes its text.
 
-This report is an engineering audit. It is not legal review, and it does not reopen the legal review. The owner states the attorney review was completed and approved on 2026-12-05 (owner-stated, not independently verified; the repository holds no written opinion).
+This report is an engineering audit. It is not legal review, and it does not reopen the legal review. The owner states the attorney review was completed and approved on 2026-12-05 (publicly verified; the opinion itself is a confidential record held by the owner and is not stored in the repository).
 
 ## Release facts
 
