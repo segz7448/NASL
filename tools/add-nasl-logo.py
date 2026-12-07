@@ -20,7 +20,8 @@ registration, a clearance, legal review, or endorsement.
 import sys
 
 RAW = "https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg"
-IMG = '<img src="%s" alt="NOVA INC." width="168" height="36">' % RAW
+HOME = "https://license.novamail.store/"
+IMG = '<a href="%s"><img src="%s" alt="NOVA INC." width="168" height="36"></a>' % (HOME, RAW)
 STMT = "Licensed under the Nova All-purpose Software License (NASL), Version 1.0."
 CREDITS = ("\nNova identity (required by the NASL license, Section 4)\n"
            "Logo: %s\n%s\n" % (RAW, STMT))
