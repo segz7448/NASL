@@ -46,7 +46,7 @@ Changes of state are recorded in `CHANGELOG.md`.
 
 | Item | State |
 | --- | --- |
-| NASL 1.0 | State 6, **official release**, published 2026-12-05. Tag `nasl-1.0` on commit `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0". It is not a draft. States 1 to 5 are completed history for 1.0. |
+| NASL 1.0 | State 6, **official release**, published 2026-12-05. Tag `nasl-1.0` on commit `3dfde6377e5f96e115ff3675ffb27fe78ca83518`, GitHub release "NASL 1.0". It is not a draft. States 1 to 5 are completed history for 1.0. The tag was created on `45198fc66df538fef703787de3866a9f73d649c4` and moved to the current commit on 2026-12-07 (release retarget, owner decision of 2026-12-07); the earlier target is historical. |
 | NASL 1.0 as released | The `LICENSE` at tag `nasl-1.0`, SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`. Immutable. |
 | NASL 1.0 RC5 | Historical release candidate (state 4). Its "draft" and "not published" wording was accurate when written. |
 | `LICENSE` on `main` | SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`. Byte-identical to the released 1.0 text. Restored on 2026-12-06 (Round 29) by the owner's decision to preserve NASL 1.0. It has no version identifier of its own and none is invented. |

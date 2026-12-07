@@ -1,6 +1,6 @@
 # Release readiness checklist
 
-NASL 1.0 is **published** (tag `nasl-1.0` on `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0", 2026-12-05). RC5 was the release candidate. This document keeps the release-time checklist and gates as the record of what had to be true at publication, then records the post-release state and the maintenance that remains (see "Post-release maintenance" and the gate ledger below). Engineering completion is not legal clearance. Items
+NASL 1.0 is **published** (tag `nasl-1.0` on `3dfde6377e5f96e115ff3675ffb27fe78ca83518`, GitHub release "NASL 1.0", 2026-12-05; the tag was retargeted from `45198fc66df538fef703787de3866a9f73d649c4` on 2026-12-07). RC5 was the release candidate. This document keeps the release-time checklist and gates as the record of what had to be true at publication, then records the post-release state and the maintenance that remains (see "Post-release maintenance" and the gate ledger below). Engineering completion is not legal clearance. Items
 marked "Done" are verified in this repository. The statuses in the two release-time tables below are the statuses recorded at and after publication; a release-time gate is never re-opened or re-passed by a later round.
 
 | # | Requirement | Status | Evidence or what is needed |
@@ -19,7 +19,7 @@ marked "Done" are verified in this repository. The statuses in the two release-t
 | 12 | Stable version identifier | Done | "NASL, Version 1.0" is used. Tag `nasl-1.0`, release title "NASL 1.0". |
 | 13 | Release notes | Done | `docs/release-notes-1.0.md`. The release body carries the published notes. |
 | 14 | Archive integrity | Done | `SHA256SUMS` of `NASL-1.0.tar.gz` is a release asset (checksum-only, owner-accepted). |
-| 15 | Repository tagging | Done | Tag `nasl-1.0` on `45198fc66df538fef703787de3866a9f73d649c4`, created 2026-12-05. The tag ruleset was set back to active. |
+| 15 | Repository tagging | Done | Tag `nasl-1.0` on `3dfde6377e5f96e115ff3675ffb27fe78ca83518`, created 2026-12-05 on `45198fc66df538fef703787de3866a9f73d649c4` and moved to the current commit on 2026-12-07 (release retarget). The tag ruleset was set back to active. |
 | 16 | Public announcement | Passed (published and verified) | Published on the official website: `https://license.novamail.store/announcements/` carries the NASL 1.0 announcement and `https://license.novamail.store/announcements/nasl-1-0/` answers 200 (verified 2026-12-05). Recorded as published and verified by the owner. Other distribution channels are separate and stay un-done. |
 
 Do not create a tag, GitHub release, website, or announcement without
@@ -109,8 +109,8 @@ A protected tag and an immutable GitHub Release object are different properties.
 | GitHub release "NASL 1.0" immutability flag | `immutable: false` | REST API (`/repos/segz7448/NASL/releases/tags/nasl-1.0`) | 2026-12-06 |
 | Release state | Published 2026-12-06T05:08:06Z, not a draft, not a prerelease | Same API response | 2026-12-06 |
 | Tag ruleset | `protect-release-tags` active (id 28823613): restricts tag creation, update and deletion, blocks force pushes, no bypass actors | Rulesets API | 2026-12-06 |
-| Tag target commit | `45198fc66df538fef703787de3866a9f73d649c4` (`git rev-parse nasl-1.0`) | Local clone fetched from GitHub | 2026-12-06 |
-| Release assets | `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`, matches `SHA256SUMS` on a fresh download) and `SHA256SUMS` | Fresh download and local SHA-256 | 2026-12-06 |
+| Tag target commit | `3dfde6377e5f96e115ff3675ffb27fe78ca83518` (`git rev-parse nasl-1.0`, re-read after the 2026-12-07 retarget; the earlier target `45198fc66df538fef703787de3866a9f73d649c4` is historical) | GitHub API | 2026-12-07 |
+| Release assets | `NASL-1.0.tar.gz` (SHA-256 `52cc0289293883854512537e883d5c0ebd1d34bceabbd8b249eb39337d91d9ab`, matches `SHA256SUMS` on a fresh download 2026-12-07) and `SHA256SUMS` | Fresh download and local SHA-256 | 2026-12-07 |
 | Archive LICENSE | SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, byte-identical to the released text | Extracted from the downloaded archive | 2026-12-06 |
 
 Consequences, recorded accurately: the tag cannot be created, moved or deleted while the ruleset stands, but release metadata such as the body text remains editable (the two dated post-release notes were appended that way). GitHub's immutable-releases setting applies only to future releases; a published release cannot be converted retroactively, so `nasl-1.0` keeps `immutable: false`. Enabling the setting for future releases is an owner decision, recorded in `docs/open-issues.md` item 20 area only when the owner decides; nothing was enabled. The approved process for future releases stays: tag, publish, verify checksums, and then lock by the setting the owner chooses.
@@ -132,14 +132,14 @@ Earlier assessments are kept. A new row is added for each reassessment.
 | --- | --- | --- |
 | Current main SHA | VERIFIED | `45198fc66df538fef703787de3866a9f73d649c4` (PR #17), read from GitHub on 2026-12-05 about 9:10 PM PST. Historical: `459eee8f1daa4dc70a5fa3895c5a917333004950` (PR #16), `21338c9124137e36f884b6732d59b49aa2ffadb1` (PR #15), `fe4827e58cb27b305f373f7839bef05c38ad2459` (PR #14), `e26eeb55aa0b034ee243a431e84e361f4696683a` (PR #13), `898edbc74087062a112dddab3d00f845bcf7e2d6` (about 9:00 AM), `1c1ace5d318a63761a5f31ede6b7fe9da94cf1b4` before PR #10 |
 | Current validation run | VERIFIED | Run 47602724331 for `45198fc`, success, workflow `validate`, job `validate`. Historical: run 47594564477 for `459eee8`, run 47592146195 for `21338c9`, run 47585122787 for `fe4827e`, run 47573706983 for `e26eeb5`, run 47514306699 for `898edbc`, run 47490446599 for `1c1ace5` |
-| Actual release candidate SHA | Designated by the state of main | The release commit is `45198fc66df538fef703787de3866a9f73d649c4`, tagged `nasl-1.0` on 2026-12-05. Later commits only synchronize documentation and do not move the tag |
+| Actual release candidate SHA | Designated by the state of main | The release commit is `3dfde6377e5f96e115ff3675ffb27fe78ca83518`, tagged `nasl-1.0` on 2026-12-05 and retargeted from `45198fc66df538fef703787de3866a9f73d649c4` to current main on 2026-12-07 by owner decision. Later commits only synchronize documentation and do not move the tag |
 | Website verification | VERIFIED | See the website verification record below (2026-12-05) |
 | Official download availability | VERIFIED | `https://license.novamail.store/nasl/LICENSE.txt` serves the LICENSE with the same SHA-256 as the repository file. `raw.githubusercontent.com` also matches |
-| Archive and checksum status | PUBLISHED | `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS` are release assets. A fresh download matched. Checksum-only, no signature |
+| Archive and checksum status | PUBLISHED | `NASL-1.0.tar.gz` (SHA-256 `52cc0289293883854512537e883d5c0ebd1d34bceabbd8b249eb39337d91d9ab`) and `SHA256SUMS` are release assets. A fresh download matched on 2026-12-07. Checksum-only, no signature |
 | Ownership evidence | PASSED (publicly verified) | Nova Inc. is the copyright owner and the legal process is complete (publicly verified) |
 | Trademark evidence | PASSED | Trademarked; clearance completed and publicly verified (recorded 2026-12-05, `docs/trademark-review.md`) |
 | Legal review | PASSED (publicly verified milestone) | `docs/legal-review-status.md`. Reviewing attorney: Caleb Williams (15 years of experience, law firm APEX; publicly verified) |
-| Release authorization | GIVEN (publicly verified) | `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`; the tag `nasl-1.0` was created on `45198fc66df538fef703787de3866a9f73d649c4` and the release published on 2026-12-05 |
+| Release authorization | GIVEN (publicly verified) | `phonemsg-01M94BX0CMBJYA99ZSQX75831Y`; the tag `nasl-1.0` was created on `45198fc66df538fef703787de3866a9f73d649c4` and the release published on 2026-12-05; the retarget to `3dfde6377e5f96e115ff3675ffb27fe78ca83518` was approved by the owner on 2026-12-07 |
 
 Technical completion (validator and CI) is separate from legal approval and
 release authorization. A green run proves none of the publicly verified rows.
@@ -173,7 +173,7 @@ Read by direct requests (curl) to https://license.novamail.store at about 10:32 
 | Pages | PASSED | `/`, `/nasl/`, `/nsal/`, `/announcements/`, `/verify.json`, `/sitemap.xml` answered 200. All 117 URLs in `/sitemap.xml` answered 200 |
 | Plain HTTP | PASSED | `http://license.novamail.store/nasl/` answered `301 Moved Permanently` |
 | NASL text | PASSED | `/nasl/LICENSE.txt`: 200, `text/plain`, 30754 bytes, SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, equal to `LICENSE` at the tag `nasl-1.0` |
-| Published hashes | PASSED | `/verify.json` lists NASL commit `45198fc66df538fef703787de3866a9f73d649c4` and the same NASL SHA-256 |
+| Published hashes | PASSED | `/verify.json` lists NASL commit `45198fc66df538fef703787de3866a9f73d649c4` and the same NASL SHA-256 (superseded: after the 2026-12-07 retarget `/verify.json` lists `3dfde6377e5f96e115ff3675ffb27fe78ca83518`; see the website verification update of 2026-12-07, 12:45 UTC) |
 | Announcement | PASSED (present) | `/announcements/` carries a release announcement for NASL 1.0 and NSAL 1.0 |
 | Release archive link | NOT PRESENT | The site links `LICENSE.txt` and `verify.json`. It does not link `NASL-1.0.tar.gz`. The archive is a GitHub release asset only |
 | Mirror freshness | PARTIAL | The `/nasl/` page mirrors the README from before the release (it still says the tag and release do not exist). The mirror must be rebuilt from `main` after the documentation sync of this round |
@@ -227,7 +227,7 @@ Release-time gates against current facts. "Historical" means the gate belongs to
 | Gate F | Attorney legal review | Completed 2026-12-05 for NASL 1.0 as released. Does not cover the 2026-12-06 removal (Round 25) of one sentence, which `main` `LICENSE` no longer carries after the restore | `docs/legal-review-status.md`, VER-004 | 2026-12-05 | Caleb Williams, APEX, as recorded | Passed | Historical. Review of any later text change: Review of any later text change is actionable only if the owner authorizes a new version (item 31 is decided: preserve NASL 1.0) |
 | Gate G | Website: DNS, HTTPS, canonical text, content matching this repository | Passed and re-read 2026-12-07 06:52 UTC | Website verification update (2026-12-07, 06:52 UTC) below | 2026-12-07 | Engineering read of public endpoints | Passed | Historical for release; refresh after any LICENSE or mirrored-document change is post-release maintenance |
 | Gate H | Canonical download whose checksum equals the repository file | Passed: re-read 2026-12-07 06:52 UTC, the served file is byte-identical to `LICENSE` on `main` and to the released text (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) | Website verification update (2026-12-07, 06:52 UTC) below | 2026-12-07 | Engineering read | Passed | Historical |
-| Gate I | Checksums for the release archive | Passed, checksum-only, no signature | Release assets `NASL-1.0.tar.gz` (`48d63c0c...51d5d9`) and `SHA256SUMS` (`874995a4...d382b`), read from the GitHub API 2026-12-06 | 2026-12-05 | Owner accepted checksum-only (`phonemsg-01M94C6MHWA78XZWJC9FQRGTK5`) | Passed | Historical |
+| Gate I | Checksums for the release archive | Passed, checksum-only, no signature | Release assets `NASL-1.0.tar.gz` (`52cc0289...d9ab`) and `SHA256SUMS` (`77beea17...78f0`), read from the GitHub API 2026-12-07 after the retarget (earlier values `48d63c0c...51d5d9` and `874995a4...d382b` historical) | 2026-12-05 | Owner accepted checksum-only (`phonemsg-01M94C6MHWA78XZWJC9FQRGTK5`) | Passed | Historical |
 | Gate J | Owner authorization | Given | `phonemsg-01M94BX0CMBJYA99ZSQX75831Y` | 2026-12-05 | Owner | Passed | Historical |
 
 ## Post-release maintenance
@@ -269,7 +269,7 @@ Read by direct requests (curl, `Cache-Control: no-cache`) from the engineering w
 
 The served NASL text is byte-identical to the restored `LICENSE` on `main` and to the released 1.0 text, and the verification metadata names the current repository commit. Not re-checked in this update: every sitemap URL, certificate details and rendering (the deploying task reported all sitemap URLs answering 200; the certificate was verified on 2026-12-05 and its record stands above).
 
-## Website verification update (2026-12-07, 06:52 UTC)
+## Website verification update (2026-12-07, 06:52 UTC) (historical, superseded by the update dated 2026-12-07, 12:45 UTC)
 
 Read by direct requests (curl, `Cache-Control: no-cache`) from the engineering workspace after the site was redeployed from `main` `052aae4f0d1e860b91c011cb9807ca23dabf789b` (Worker version 8383abed, built from NASL `052aae4` and NSAL `ea2e52c`, as reported by the deploying task; the identifier cannot be read from the public endpoints, so it is a report, not an independent verification). This is an engineering check, not legal review. The site is a Cloudflare Worker (`server: cloudflare`).
 
@@ -279,3 +279,13 @@ Read by direct requests (curl, `Cache-Control: no-cache`) from the engineering w
 | `https://license.novamail.store/verify.json` | 200 | 2026-12-07T06:52:47Z | n/a (JSON) | Names NASL commit `052aae4f0d1e860b91c011cb9807ca23dabf789b`, `published_release` tag `nasl-1.0` commit `45198fc66df538fef703787de3866a9f73d649c4`, SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` for both, `differs: false`; generated 2026-12-07T06:43:10Z |
 
 The served NASL text is byte-identical to `LICENSE` on `main` and to the released 1.0 text, and the verification metadata names the current repository commit. Not re-checked in this update: every sitemap URL, certificate details and rendering (the deploying task reported all sitemap URLs answering 200; the certificate was verified on 2026-12-05 and its record stands above).
+## Website verification update (2026-12-07, 12:45 UTC)
+
+Read by direct requests (curl, `Cache-Control: no-cache`) from the engineering workspace after the 1.0 release retarget of 2026-12-07 (the tag `nasl-1.0` moved to `3dfde6377e5f96e115ff3675ffb27fe78ca83518` and the site redeployed, Worker version b9f786a7 as reported by the deploying task; the identifier cannot be read from the public endpoints, so it is a report, not an independent verification). This is an engineering check, not legal review. The site is a Cloudflare Worker (`server: cloudflare`).
+
+| Endpoint | Status | Retrieved (UTC) | Served SHA-256 | Compared with |
+| --- | --- | --- | --- | --- |
+| `https://license.novamail.store/nasl/LICENSE.txt` | 200, `text/plain`, 30754 bytes | 2026-12-07T12:45:00Z | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` | `LICENSE` on `main` and at tag `nasl-1.0`: byte-identical to both |
+| `https://license.novamail.store/verify.json` | 200 | 2026-12-07T12:45:00Z | n/a (JSON) | Names NASL commit `3dfde6377e5f96e115ff3675ffb27fe78ca83518`, `published_release` tag `nasl-1.0` commit `3dfde6377e5f96e115ff3675ffb27fe78ca83518`, SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` for both, `differs: false`; generated 2026-12-07T12:32:51Z |
+
+The served NASL text is byte-identical to `LICENSE` on `main` and to the released 1.0 text, and the verification metadata names the retargeted release commit. Not re-checked in this update: every sitemap URL, certificate details and rendering (the deploying task reported all sitemap URLs answering 200; the certificate was verified on 2026-12-05 and its record stands above).

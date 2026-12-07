@@ -163,7 +163,7 @@ Ownership of software that adopts NASL stays with each adopter.
 ## The historical sentence in the published NASL 1.0 text
 
 The published NASL 1.0 `LICENSE` (tag `nasl-1.0`, commit
-`45198fc66df538fef703787de3866a9f73d649c4`, SHA-256
+`3dfde6377e5f96e115ff3675ffb27fe78ca83518` (tag created on `45198fc66df538fef703787de3866a9f73d649c4`, moved 2026-12-07; the earlier target is historical), SHA-256
 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) contains
 the document copyright notice sentence "That declaration has not been
 independently verified." The `LICENSE` on `main` is byte-for-byte identical to

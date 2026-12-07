@@ -1,6 +1,6 @@
 # Round 27 correction report (NASL)
 
-Date: 2026-12-06. Scope: NASL only. NSAL was not touched. Historical base of Round 27: main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (PR #23, CI run 47643500306, success, read from the GitHub API). Tag `nasl-1.0` read from the remote: `45198fc66df538fef703787de3866a9f73d649c4`, unchanged.
+Date: 2026-12-06. Scope: NASL only. NSAL was not touched. Historical base of Round 27: main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (PR #23, CI run 47643500306, success, read from the GitHub API). Tag `nasl-1.0` read from the remote (at the report date; superseded 2026-12-07, retargeted to `3dfde6377e5f96e115ff3675ffb27fe78ca83518`): `45198fc66df538fef703787de3866a9f73d649c4`, unchanged.
 
 Source: the owner's master correction directive (`phonemsg-01M9617MEQ75QVTCZZCAYV5GDW`).
 
@@ -13,7 +13,7 @@ Source: the owner's master correction directive (`phonemsg-01M9617MEQ75QVTCZZCAY
 | `LICENSE` on main, SHA-256 | `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3` |
 | `LICENSE` at `nasl-1.0`, SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` |
 | Byte difference | One sentence, the "has not been independently verified" sentence in the document copyright notice. `diff` shows no other difference. Removed in Round 25 (PR #22). |
-| Release | "NASL 1.0", assets `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS` (`874995a46354e66052f21c023b5254e628c637b82e84122c0d995351d3fd382b`), read from the GitHub API. |
+| Release | "NASL 1.0", assets `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS` (`874995a46354e66052f21c023b5254e628c637b82e84122c0d995351d3fd382b`), read from the GitHub API at the report date. Superseded 2026-12-07: rebuilt assets hash to `52cc0289293883854512537e883d5c0ebd1d34bceabbd8b249eb39337d91d9ab` and `77beea1779b59e7fa217249466f2ddea7120a2512c5c0705a7a35d1cffec78f0` |
 | Validation | `tools/validate.sh` 165/165 locally on main. |
 | Regression run | The Round 26 push run passed in CI (about 10 minutes). The Round 26 report's 276 count is that run's; the run log was not re-read here. |
 
