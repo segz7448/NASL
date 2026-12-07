@@ -1,7 +1,9 @@
 # Code owners for the NASL repository.
 # The legally operative license text and its docs require owner review.
-# The account below is the repository owner account (confirmed by the owner, 2026-12-04).
+# @segz7448 is the repository owner account (confirmed by the owner, 2026-12-04).
+# @mceeomoba and @novamailinc were named and authorized as second code owners by the owner on 2026-12-07.
+# Path rules below name the repository owner only; see docs/release-readiness.md, "Second Code Owner and Independent Review".
 
-*                       @segz7448
+*                       @segz7448 @mceeomoba @novamailinc
 /LICENSE                @segz7448
 /docs/                  @segz7448
