@@ -7,6 +7,14 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 34 (2026-12-07): second code owners named by the owner and added to CODEOWNERS
+
+Changes on top of main `0f217bc2b481cbfbed330ad508f502a2df5aa09c` (Round 33, PR #30). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). No tag, release asset or release setting changed in this pull request; no ruleset or bypass setting changed.
+
+- By the owner's decision of 2026-12-07 `@mceeomoba` and `@novamailinc` were invited to this repository and to NSAL as collaborators (Write access, no admin, no bypass) and accepted. Both accounts were confirmed to exist. They were added to the global `*` rule of `.github/CODEOWNERS`. The `/LICENSE` and `/docs/` rules still name `@segz7448` only, so GitHub does not request the new owners for those paths (owner decision to change).
+- `docs/release-readiness.md` ("Second Code Owner and Independent Review" and the dependency rows), `docs/open-issues.md` item 20 and `CHANGELOG.md` record this. Independent review is NOT VERIFIED: no review by either account is recorded and the enforcement test has not been run, because it needs a real review from a session signed in as one of them.
+- The current verification record below is unchanged: it still describes Round 32 main `052aae4`.
+
 ## Round 33 (2026-12-07): verified joint deployment recorded; current verification record moves to Round 32 main
 
 Changes on top of main `052aae4f0d1e860b91c011cb9807ca23dabf789b` (Round 32, PR #29). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, byte-identical to the released text). No tag, release asset or release setting changed in this pull request.
