@@ -13,6 +13,33 @@ How the pool relates to `LICENSE` (details in [contributor-provisions-status.md]
 
 ---
 
+## Owner-Approved Contributor Pool Terms
+
+The owner approved these boundaries (2026-12-05, phonemsg-01M941JW77DCJ8YBESDHK89HZ1). They are preserved exactly and appear in Part 1:
+
+- Maximum aggregate pool: exactly 10% (Part 1, Section 2).
+- Duration: exactly six months (Part 1, Section 4).
+- No individual allocation cap (Part 1, Section 3).
+- Participation is voluntary (Part 1, Sections 1 and 5).
+- No automatic payment obligation (Part 1, Section 5).
+
+## Outstanding Pool Administration Definitions
+
+These administration definitions are an open owner decision: the owner has not supplied them, and no rule has been invented for any of them. Each is listed separately with what it controls. They are explanations of unresolved decisions, not proposed legal terms.
+
+- Eligible licensing income: identifies which receipts enter the pool calculation (Part 1, Sections 1 and 2).
+- Qualifying contribution records: identifies what evidence establishes a qualifying contribution (Part 1, Section 3).
+- Contributor eligibility: identifies who may participate (Part 1, Section 3).
+- Allocation formula: determines how the aggregate pool is divided (Part 1, Section 3).
+- Administration procedure: identifies who maintains records and calculates allocations (Part 1, Section 3).
+- Expiry and distribution mechanics: explains what happens when the six-month period ends (Part 1, Section 4).
+- Start date mechanics (commencement): identifies when the six-month period begins (Part 1, Section 4).
+- Definition of rights holder: identifies who may elect a pool for a project that uses NASL (Part 1, Section 1).
+
+These gaps are administration, not legal defects. LEGAL APPROVAL: COMPLETED. POOL ADMINISTRATION: PARTIALLY SPECIFIED. If the owner decides not to activate or administer the optional pool, the existing legal terms are preserved and that decision is recorded separately.
+
+---
+
 ## Part 1: current text (revised voluntary pool)
 
 Voluntary Contributor Income-Sharing Pool
