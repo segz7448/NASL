@@ -1374,7 +1374,7 @@ def cmd_pool_has(*phrases):
 
 
 RELEASED_LICENSE_SHA = "7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94"
-RELEASE_COMMIT = "45198fc66df538fef703787de3866a9f73d649c4"
+RELEASE_COMMIT = "3dfde6377e5f96e115ff3675ffb27fe78ca83518"
 
 
 def cmd_version_identity():

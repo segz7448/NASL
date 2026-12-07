@@ -10,7 +10,9 @@ Why: the body says the legal review, ownership and trademark status were owner s
 >
 > The text of `LICENSE` released here is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). `LICENSE` on `main` (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`) differs from it by one sentence removed on 2026-12-06. That change is not part of this release and is not covered by the attorney review of 2026-12-05. See `docs/versioning.md` in the repository.
 
-Verification after applying (2026-12-06): the release body equals the original body plus this text. The tag `nasl-1.0` is still `45198fc66df538fef703787de3866a9f73d649c4`. The assets are unchanged: `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`, 171323 bytes) and `SHA256SUMS` (SHA-256 `874995a46354e66052f21c023b5254e628c637b82e84122c0d995351d3fd382b`, 165 bytes). The release is not a draft or pre-release.
+Verification after applying (2026-12-06): the release body equals the original body plus this text. The tag `nasl-1.0` is still `45198fc66df538fef703787de3866a9f73d649c4`. The assets are unchanged: `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c
+
+Update 2026-12-07 (supersedes the tag and asset statements of the 2026-12-06 verification): by the owner's decision of 2026-12-07 the tag `nasl-1.0` was moved to `3dfde6377e5f96e115ff3675ffb27fe78ca83518`, the assets were rebuilt (`NASL-1.0.tar.gz` SHA-256 `52cc0289293883854512537e883d5c0ebd1d34bceabbd8b249eb39337d91d9ab`, `SHA256SUMS` SHA-256 `77beea1779b59e7fa217249466f2ddea7120a2512c5c0705a7a35d1cffec78f0`), the release body commit and archive references were updated and a "Release retarget (2026-12-07)" note was appended to the release body. The released `LICENSE` text is unchanged.9b2e0435b725849c1f5fd0ca3d51d5d9`, 171323 bytes) and `SHA256SUMS` (SHA-256 `874995a46354e66052f21c023b5254e628c637b82e84122c0d995351d3fd382b`, 165 bytes). The release is not a draft or pre-release.
 
 ## Second note appended (2026-12-06, 19:16 UTC, 11:16 AM PST)
 

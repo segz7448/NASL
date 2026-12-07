@@ -7,7 +7,7 @@ This audit records what was run on the Round 27 working tree before the pull req
 | Item | Value |
 |---|---|
 | Historical base commit (Round 27) | `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 26, PR #23) |
-| Tag `nasl-1.0` | `45198fc66df538fef703787de3866a9f73d649c4`, read from the remote, not moved |
+| Tag `nasl-1.0` | `45198fc66df538fef703787de3866a9f73d649c4`, read from the remote, not moved at the audit date (superseded 2026-12-07: retargeted to `3dfde6377e5f96e115ff3675ffb27fe78ca83518`) |
 | Tracked files at base | 62 |
 | Files in this tree | 69 (see `docs/file-inventory.md`, every file has a row and a treatment) |
 

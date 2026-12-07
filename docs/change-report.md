@@ -7,13 +7,21 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 35 (2026-12-07): 1.0 release retargeted to current main, documents synchronized
+
+Changes on top of main `3dfde6377e5f96e115ff3675ffb27fe78ca83518` (Round 34, PR #31). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
+
+- Release retarget (owner decision of 2026-12-07, "Yes" to moving the 1.0 release to current main): the tag `nasl-1.0` was moved from `45198fc66df538fef703787de3866a9f73d649c4` to `3dfde6377e5f96e115ff3675ffb27fe78ca83518` and the GitHub release "NASL 1.0" was republished (not a draft) with rebuilt assets: `NASL-1.0.tar.gz` (SHA-256 `52cc0289293883854512537e883d5c0ebd1d34bceabbd8b249eb39337d91d9ab`) and `SHA256SUMS` (SHA-256 `77beea1779b59e7fa217249466f2ddea7120a2512c5c0705a7a35d1cffec78f0`), both verified by a fresh download on 2026-12-07. The released `LICENSE` text is unchanged (SHA-256 `7508ca38...bab94`). The release body carries an added "Release retarget (2026-12-07)" note recording the move. The tag ruleset `protect-release-tags` was disabled for the move and set back to Active (the owner's GitHub Mobile approval; public API re-read confirms active).
+- Documents that quoted the earlier release commit `45198fc` and archive hash `48d63c0c` as the 1.0 identity now name the retargeted values: `README.md`, `docs/versioning.md`, `docs/release-notes-1.0.md`, `docs/release-readiness.md`, `docs/ownership-verification.md`, `CHANGELOG.md` (Round 21 entry) and this report (Round 21 record). Dated audit documents (`docs/FINAL-POST-RELEASE-AUDIT.md`, `docs/round-27-final-audit.md`, `docs/round-27-correction-report.md`, `docs/release-body-post-release-note.md`) keep their dated findings and carry a 2026-12-07 superseded note. `tools/validate_extra.py` pins the new release commit and `tools/test-validate.sh` pins the current record. The generated inventory and occurrence register are regenerated.
+- The current verification record below moves to Round 34 main `3dfde63` and its successful push CI run 47789545308 (the validator rejects a record that is more than one commit behind main). Records only: no code, LICENSE, tag, asset or release change in this pull request.
+
 ## Round 34 (2026-12-07): second code owners named by the owner and added to CODEOWNERS
 
 Changes on top of main `0f217bc2b481cbfbed330ad508f502a2df5aa09c` (Round 33, PR #30). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). No tag, release asset or release setting changed in this pull request; no ruleset or bypass setting changed.
 
 - By the owner's decision of 2026-12-07 `@mceeomoba` and `@novamailinc` were invited to this repository and to NSAL as collaborators (Write access, no admin, no bypass) and accepted. Both accounts were confirmed to exist. They were added to the global `*` rule of `.github/CODEOWNERS`. The `/LICENSE` and `/docs/` rules still name `@segz7448` only, so GitHub does not request the new owners for those paths (owner decision to change).
 - `docs/release-readiness.md` ("Second Code Owner and Independent Review" and the dependency rows), `docs/open-issues.md` item 20 and `CHANGELOG.md` record this. Independent review is NOT VERIFIED: no review by either account is recorded and the enforcement test has not been run, because it needs a real review from a session signed in as one of them.
-- The current verification record below moves to Round 33 main `0f217bc` and its successful push CI run 47773539519 (the validator rejects a record that is more than one commit behind main). Records only.
+- Historical (superseded in Round 35): the current verification record moved to Round 33 main `0f217bc` and its successful push CI run 47773539519 (the validator rejects a record that is more than one commit behind main). Records only.
 
 ## Round 33 (2026-12-07): verified joint deployment recorded; current verification record moves to Round 32 main
 
@@ -61,7 +69,7 @@ Changes on top of main `d074d18c4b73f3b77f9f1a4d769d87210def4ffd` (Round 28, PR 
 
 Changes on top of main `f0e052a2c6f3ced8094cfef1dbe62f8cc78d529f` (Round 27, PR #24). `LICENSE` is unchanged (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`). The released text at `nasl-1.0` (`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) is unchanged.
 
-- NASL-02: the dated post-release clarification was appended to the body of the `nasl-1.0` GitHub release on 2026-12-06 at 17:53 UTC. The API read back the original 2146-character body unchanged followed by the clarification (3217 characters). The tag is still `45198fc66df538fef703787de3866a9f73d649c4`; `NASL-1.0.tar.gz` and `SHA256SUMS` are unchanged. This pull request updates the records that said the note was not applied: `docs/release-body-post-release-note.md`, `docs/release-readiness.md`, `docs/full-repository-audit.md`, the Round 27 records and this report.
+- NASL-02: the dated post-release clarification was appended to the body of the `nasl-1.0` GitHub release on 2026-12-06 at 17:53 UTC. The API read back the original 2146-character body unchanged followed by the clarification (3217 characters). The tag is still `45198fc66df538fef703787de3866a9f73d649c4`; `NASL-1.0.tar.gz` and `SHA256SUMS` are unchanged (superseded 2026-12-07 by the Round 35 retarget: the tag moved to `3dfde6377e5f96e115ff3675ffb27fe78ca83518`, the assets were rebuilt and the release body gained a retarget note). This pull request updates the records that said the note was not applied: `docs/release-body-post-release-note.md`, `docs/release-readiness.md`, `docs/full-repository-audit.md`, the Round 27 records and this report.
 - Validator: the test fixtures that pin the current verification record move to main `f0e052a` and historical CI run 47677708929.
 
 ## Round 27 (2026-12-06): master correction directive, NASL half
@@ -92,16 +100,16 @@ Changes on top of main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 25, PR 
 
 ## Current verification
 
-This record is the verified state of Round 33 main (the base of Round 34). Round 34 changes are listed in the first section and become part of main when the Round 34 pull request merges.
+This record is the verified state of Round 34 main (the base of Round 35). Round 35 changes are listed in the first section and become part of main when the Round 35 pull request merges.
 
-Verified main commit: `0f217bc2b481cbfbed330ad508f502a2df5aa09c` (PR #30, Round 33, squash merge). The successful CI run on that commit (run 47773539519, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-07 (about 12:56 AM PST). The counts below were reproduced locally on the same tree in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 298 VALIDATOR TESTS PASSED` (run in shards), with no `command not found` and no failed fixture.
+Verified main commit: `3dfde6377e5f96e115ff3675ffb27fe78ca83518` (PR #31, Round 34, squash merge). The successful CI run on that commit (run 47789545308, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-07 (about 4:40 AM PST). The counts below were reproduced locally on the same tree in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 298 VALIDATOR TESTS PASSED` (run in shards), with no `command not found` and no failed fixture.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `0f217bc2b481cbfbed330ad508f502a2df5aa09c` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47773539519> |
-| CI commit | `0f217bc2b481cbfbed330ad508f502a2df5aa09c` |
+| Main commit | `3dfde6377e5f96e115ff3675ffb27fe78ca83518` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47789545308> |
+| CI commit | `3dfde6377e5f96e115ff3675ffb27fe78ca83518` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
@@ -118,6 +126,8 @@ Verified main commit: `0f217bc2b481cbfbed330ad508f502a2df5aa09c` (PR #30, Round 
 This table is the last verified main snapshot, with one exception: the `LICENSE SHA-256` row states the text of `LICENSE` in the tree that carries this report (the released 1.0 text, restored in Round 29). The Round 25 text that main carried before is historical (see Round 29 above).  A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is not recorded here; it is read from GitHub after the run. The online validator (`NASL_ONLINE=1`) checks this record against live GitHub data: see `docs/validation.md`.
 
 ### Historical records (superseded)
+
+- Historical main commit 0f217bc2b481cbfbed330ad508f502a2df5aa09c (PR #30, Round 33). Its run, 47773539519, completed with success (job `validate`). At that commit: 169 checks, 298 regression tests, 69 tracked files. Superseded by the record above.
 
 - Historical main commit 052aae4f0d1e860b91c011cb9807ca23dabf789b (PR #29, Round 32). Its run, 47765439766, completed with success (job `validate`). At that commit: 169 checks, 298 regression tests, 69 tracked files. Superseded by the record above.
 
@@ -150,7 +160,7 @@ Round 23 (trademark clearance status wording, 2026-12-05): by owner directive th
 
 Round 22 (post-release audit, 2026-12-05): see `docs/FINAL-POST-RELEASE-AUDIT.md`. Stale status text was corrected, the verification record moved to main `476f923e900539d6def6e664612697314420bfc7` (PR #18, historical CI run 47614671876), and `LICENSE`, the tag `nasl-1.0` and the release assets were not changed.
 
-Round 21 (post-release synchronization, 2026-12-05): the 1.0 release was published. Tag `nasl-1.0` points to `45198fc66df538fef703787de3866a9f73d649c4` and the release "NASL 1.0" carries `NASL-1.0.tar.gz` (SHA-256 `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9`) and `SHA256SUMS`. The tag ruleset was disabled to create the tag and set back to active. The README, readiness record, versioning, adoption guide, release notes and documentation map now say so. Public announcement was not done at that time; it is published and verified now (see Round 23).
+Round 21 (post-release synchronization, 2026-12-05): the 1.0 release was published. Tag `nasl-1.0` was created on `45198fc66df538fef703787de3866a9f73d649c4` and moved to `3dfde6377e5f96e115ff3675ffb27fe78ca83518` on 2026-12-07 (release retarget, owner decision; see Round 35). The release "NASL 1.0" now carries `NASL-1.0.tar.gz` (SHA-256 `52cc0289293883854512537e883d5c0ebd1d34bceabbd8b249eb39337d91d9ab`, rebuilt 2026-12-07; the release-time hash `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9` is historical) and `SHA256SUMS`. The tag ruleset was disabled to create the tag and set back to active. The README, readiness record, versioning, adoption guide, release notes and documentation map now say so. Public announcement was not done at that time; it is published and verified now (see Round 23).
 
 Round 20 (README and status wording, 2026-12-05): the README status line, status row and license-text row, the adoption guide, versioning, readiness and legal-review status no longer describe NASL 1.0 as a release candidate; they say it is owner-approved for release and name RC5 as the earlier candidate. RC5 records, release notes and history are unchanged. The verification record is synced to main `459eee8f1daa4dc70a5fa3895c5a917333004950` (PR #16, CI historical run 47594564477, success). `LICENSE` is unchanged. No tag or release exists yet.
 
