@@ -7,13 +7,20 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 36 (2026-12-07): the NOVA INC. logo links to the website homepage
+
+Changes on top of main `4ebc3ffe0f982f66d5fa1dc9224a74a98f81bad7` (Round 35, PR #32). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
+
+- The logo image in `README.md` (both places) and in `templates/readme-license-snippet.md` is wrapped in a link to `https://license.novamail.store/`. The image URL, alt text and size are unchanged. `tools/add-nasl-logo.py` inserts the linked block, and the README logo checks in `tools/validate_extra.py` expect it.
+- The current verification record below moves to Round 35 main `4ebc3ff` and its successful push CI run 47888248372 (the validator rejects a record that is more than one commit behind main). `docs/file-inventory.md` and `docs/occurrence-register.json` are regenerated. Records only otherwise: no LICENSE, tag, asset or release change.
+
 ## Round 35 (2026-12-07): 1.0 release retargeted to current main, documents synchronized
 
 Changes on top of main `3dfde6377e5f96e115ff3675ffb27fe78ca83518` (Round 34, PR #31). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`).
 
 - Release retarget (owner decision of 2026-12-07, "Yes" to moving the 1.0 release to current main): the tag `nasl-1.0` was moved from `45198fc66df538fef703787de3866a9f73d649c4` to `3dfde6377e5f96e115ff3675ffb27fe78ca83518` and the GitHub release "NASL 1.0" was republished (not a draft) with rebuilt assets: `NASL-1.0.tar.gz` (SHA-256 `52cc0289293883854512537e883d5c0ebd1d34bceabbd8b249eb39337d91d9ab`) and `SHA256SUMS` (SHA-256 `77beea1779b59e7fa217249466f2ddea7120a2512c5c0705a7a35d1cffec78f0`), both verified by a fresh download on 2026-12-07. The released `LICENSE` text is unchanged (SHA-256 `7508ca38...bab94`). The release body carries an added "Release retarget (2026-12-07)" note recording the move. The tag ruleset `protect-release-tags` was disabled for the move and set back to Active (the owner's GitHub Mobile approval; public API re-read confirms active).
 - Documents that quoted the earlier release commit `45198fc` and archive hash `48d63c0c` as the 1.0 identity now name the retargeted values: `README.md`, `docs/versioning.md`, `docs/release-notes-1.0.md`, `docs/release-readiness.md`, `docs/ownership-verification.md`, `CHANGELOG.md` (Round 21 entry) and this report (Round 21 record). Dated audit documents (`docs/FINAL-POST-RELEASE-AUDIT.md`, `docs/round-27-final-audit.md`, `docs/round-27-correction-report.md`, `docs/release-body-post-release-note.md`) keep their dated findings and carry a 2026-12-07 superseded note. `tools/validate_extra.py` pins the new release commit and `tools/test-validate.sh` pins the current record. The generated inventory and occurrence register are regenerated.
-- The current verification record below moves to Round 34 main `3dfde63` and its successful push CI run 47789545308 (the validator rejects a record that is more than one commit behind main). Records only: no code, LICENSE, tag, asset or release change in this pull request.
+- Historical (superseded in Round 36): the current verification record moved to Round 34 main `3dfde63` and its successful push CI run 47789545308 (the validator rejects a record that is more than one commit behind main). Records only: no code, LICENSE, tag, asset or release change in this pull request.
 
 ## Round 34 (2026-12-07): second code owners named by the owner and added to CODEOWNERS
 
@@ -100,16 +107,16 @@ Changes on top of main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 25, PR 
 
 ## Current verification
 
-This record is the verified state of Round 34 main (the base of Round 35). Round 35 changes are listed in the first section and become part of main when the Round 35 pull request merges.
+This record is the verified state of Round 35 main (the base of Round 36). Round 36 changes are listed in the first section and become part of main when the Round 36 pull request merges.
 
-Verified main commit: `3dfde6377e5f96e115ff3675ffb27fe78ca83518` (PR #31, Round 34, squash merge). The successful CI run on that commit (run 47789545308, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-07 (about 4:40 AM PST). The counts below were reproduced locally on the same tree in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 298 VALIDATOR TESTS PASSED` (run in shards), with no `command not found` and no failed fixture.
+Verified main commit: `4ebc3ffe0f982f66d5fa1dc9224a74a98f81bad7` (PR #32, Round 35, squash merge). The successful CI run on that commit (run 47888248372, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-07 (about 1:08 PM PST). The counts below were reproduced locally on the same tree in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 298 VALIDATOR TESTS PASSED` (run in shards), with no `command not found` and no failed fixture.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `3dfde6377e5f96e115ff3675ffb27fe78ca83518` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47789545308> |
-| CI commit | `3dfde6377e5f96e115ff3675ffb27fe78ca83518` |
+| Main commit | `4ebc3ffe0f982f66d5fa1dc9224a74a98f81bad7` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47888248372> |
+| CI commit | `4ebc3ffe0f982f66d5fa1dc9224a74a98f81bad7` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
@@ -126,6 +133,8 @@ Verified main commit: `3dfde6377e5f96e115ff3675ffb27fe78ca83518` (PR #31, Round 
 This table is the last verified main snapshot, with one exception: the `LICENSE SHA-256` row states the text of `LICENSE` in the tree that carries this report (the released 1.0 text, restored in Round 29). The Round 25 text that main carried before is historical (see Round 29 above).  A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is not recorded here; it is read from GitHub after the run. The online validator (`NASL_ONLINE=1`) checks this record against live GitHub data: see `docs/validation.md`.
 
 ### Historical records (superseded)
+
+- Historical main commit 3dfde6377e5f96e115ff3675ffb27fe78ca83518 (PR #31, Round 34). Its run, 47789545308, completed with success (job `validate`). At that commit: 169 checks, 298 regression tests, 69 tracked files. Superseded by the record above.
 
 - Historical main commit 0f217bc2b481cbfbed330ad508f502a2df5aa09c (PR #30, Round 33). Its run, 47773539519, completed with success (job `validate`). At that commit: 169 checks, 298 regression tests, 69 tracked files. Superseded by the record above.
 
