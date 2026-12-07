@@ -8,7 +8,7 @@ Showing the Nova identity is a required condition of adopting the NASL, not an o
 
 ## License
 
-<img src="https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg" alt="NOVA INC." width="168" height="36">
+<a href="https://license.novamail.store/"><img src="https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg" alt="NOVA INC." width="168" height="36"></a>
 
 Licensed under the Nova All-purpose Software License (NASL), Version 1.0. See the `LICENSE` file.
 

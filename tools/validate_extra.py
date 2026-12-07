@@ -852,6 +852,7 @@ def cmd_trademark_wording():
 
 RAW_LOGO = "https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg"
 LOGO_IMG = '<img src="%s" alt="NOVA INC." width="168" height="36">' % RAW_LOGO
+LOGO_LINKED = '<a href="https://license.novamail.store/">%s</a>' % LOGO_IMG
 
 
 def cmd_branding():
@@ -877,13 +878,13 @@ def cmd_branding():
     if lines[0] != "# Nova All-purpose Software License (NASL), Version 1.0":
         fail("README title changed")
     rest = [l for l in lines[1:] if l.strip()]
-    if not rest or rest[0].strip() != LOGO_IMG:
+    if not rest or rest[0].strip() != LOGO_LINKED:
         fail("README logo must come immediately under the main title, before the introduction")
     i = [k for k, l in enumerate(lines) if l == "## License"]
     if len(i) != 1:
         fail("README needs exactly one '## License' heading")
     after = [l for l in lines[i[0] + 1:] if l.strip()]
-    if not after or after[0].strip() != LOGO_IMG:
+    if not after or after[0].strip() != LOGO_LINKED:
         fail("README logo must come immediately under the '## License' heading")
     if "(#license)" not in read("README.md"):
         fail("README contents must link the License section")

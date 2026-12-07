@@ -1,6 +1,6 @@
 # Nova All-purpose Software License (NASL), Version 1.0
 
-<img src="https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg" alt="NOVA INC." width="168" height="36">
+<a href="https://license.novamail.store/"><img src="https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg" alt="NOVA INC." width="168" height="36"></a>
 
 [![validate](https://github.com/segz7448/NASL/actions/workflows/validate.yml/badge.svg)](https://github.com/segz7448/NASL/actions/workflows/validate.yml)
 
@@ -382,7 +382,7 @@ tools/validate.sh        automated consistency checks
 
 ## License
 
-<img src="https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg" alt="NOVA INC." width="168" height="36">
+<a href="https://license.novamail.store/"><img src="https://raw.githubusercontent.com/segz7448/NASL/main/assets/nova-inc-logo.svg" alt="NOVA INC." width="168" height="36"></a>
 
 **Nova All-purpose Software License (NASL), Version 1.0.** The files in this repository, including its documentation, scripts, templates and examples, are licensed under NASL itself (decision register C16, owner-confirmed 2026-12-04). The [LICENSE](LICENSE) file is the only controlling text. It keeps its own separate copyright notice, and the adopter placeholders in it are intentionally unfilled.
 
