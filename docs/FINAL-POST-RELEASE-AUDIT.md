@@ -11,10 +11,10 @@ This report is an engineering audit. It is not legal review, and it does not reo
 | Item | Verified value |
 | --- | --- |
 | Published tag | `nasl-1.0` |
-| Tag target | `45198fc66df538fef703787de3866a9f73d649c4` (checked with `git ls-remote` after the release and again at about 10:38 PM PST: unchanged) |
+| Tag target | `45198fc66df538fef703787de3866a9f73d649c4` at the audit date (checked with `git ls-remote` after the release and again at about 10:38 PM PST: unchanged). Superseded 2026-12-07: the tag was retargeted to `3dfde6377e5f96e115ff3675ffb27fe78ca83518` by owner decision |
 | Release page | https://github.com/segz7448/NASL/releases/tag/nasl-1.0 |
 | Assets | `NASL-1.0.tar.gz` (171323 bytes) and `SHA256SUMS` (165 bytes) |
-| Archive SHA-256 | `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9` (a fresh download matched the local build and `SHA256SUMS`) |
+| Archive SHA-256 | `48d63c0c0141e084a0d6a1da7bec943c9b2e0435b725849c1f5fd0ca3d51d5d9` at the audit date (a fresh download matched the local build and `SHA256SUMS`). Superseded 2026-12-07: the rebuilt archive hashes to `52cc0289293883854512537e883d5c0ebd1d34bceabbd8b249eb39337d91d9ab` (fresh download matched) |
 | LICENSE SHA-256 | `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` at tag `nasl-1.0` and on the website (2026-12-05 records); on the main branch: `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3` after the Round 25 sentence removal (historical, 2026-12-06) and `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94` again after the owner's decision to preserve NASL 1.0 (Round 29) |
 | Main audited | `476f923e900539d6def6e664612697314420bfc7` (PR #18, Round 21). Historical CI run 47614671876 on that commit: success |
 | Only commit after the release | `476f923` (documentation, tests; no LICENSE change) |
@@ -65,7 +65,7 @@ The final main SHA after this audit's pull request cannot be written into this f
 - `/`, `/nasl/`, `/nsal/`, `/announcements/`, `/verify.json`, `/sitemap.xml` answered 200. All 117 sitemap URLs answered 200.
 - `http://license.novamail.store/nasl/` answers 301.
 - `/nasl/LICENSE.txt`: 30754 bytes, sha256 `7508ca38...ef9bab94`, equal to `LICENSE` at the tag.
-- `/verify.json` lists NASL commit `45198fc66df538fef703787de3866a9f73d649c4`.
+- `/verify.json` lists NASL commit `45198fc66df538fef703787de3866a9f73d649c4` (superseded 2026-12-07: `/verify.json` now lists `3dfde6377e5f96e115ff3675ffb27fe78ca83518`).
 - The announcements page carries a release announcement for both licenses. Readiness item 16 (public announcement) is recorded as published and verified by the owner (2026-12-05): `/announcements/nasl-1-0/` answers 200.
 - Finding: the `/nasl/` mirror page still shows the pre-release README (it says the tag and release do not exist). It must be rebuilt from main after this round merges. Not verified after a rebuild.
 - Finding: the site does not link `NASL-1.0.tar.gz`. It is a GitHub release asset only.
