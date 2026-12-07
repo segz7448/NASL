@@ -31,14 +31,20 @@ One wording point for the owner: "Licensor or rights holder" is wider than the "
 
 ## 4. Open owner decisions: definitions not supplied (formerly labeled "Blocked by missing source material")
 
-| Missing item | Needed by | Where it would go |
-| --- | --- | --- |
-| Definition of "eligible licensing income" (the income base) | Pool Sections 1 and 2 | A document named by the owner, referenced from the pool document |
-| The "contribution-size allocation method" and the meaning of "qualifying contribution" and "eligible contributor" | Section 3 | The same document |
-| The "qualifying contribution records", and the "governing distribution records and rules" at the end of the six months, including when the period starts | Sections 3 and 4 | The same document or `CONTRIBUTING.md` |
-| Definition of "rights holder" | Section 1 | The pool document |
+Each missing definition is listed separately with what it controls. These are explanations of unresolved owner decisions, not proposed legal terms. No rule has been invented for any of them. The owner-approved boundaries (10% aggregate maximum, exactly six months, no individual cap, voluntary, no automatic payment obligation) are restated in [contributor-pool.md](contributor-pool.md), sections "Owner-Approved Contributor Pool Terms" and "Outstanding Pool Administration Definitions".
 
-No automated calculation or test of an allocation formula exists, because no formula is approved in the repository.
+| Missing definition | What it controls | Where it would go |
+| --- | --- | --- |
+| Eligible licensing income | Identifies which receipts enter the pool calculation (Pool Sections 1 and 2) | A document named by the owner, referenced from the pool document |
+| Qualifying contribution records | Identifies what evidence establishes a qualifying contribution (Section 3) | The same document or `CONTRIBUTING.md` |
+| Contributor eligibility | Identifies who may participate (Section 3) | The same document |
+| Allocation formula | Determines how the aggregate pool is divided (Section 3, the "contribution-size allocation method") | The same document |
+| Administration procedure | Identifies who maintains records and calculates allocations (Section 3) | The same document |
+| Expiry and distribution mechanics | Explains what happens when the six-month period ends (Section 4, the "governing distribution records and rules") | The same document |
+| Start date mechanics (commencement) | Identifies when the six-month period begins (Section 4) | The same document |
+| Definition of "rights holder" | Identifies who may elect a pool for a project that uses NASL (Section 1) | The pool document |
+
+No automated calculation or test of an allocation formula exists, because no formula is approved in the repository. None of these gaps is a legal defect, none of them reopens the attorney review, and no claim of an incomplete legal approval is made: LEGAL APPROVAL: COMPLETED, POOL ADMINISTRATION: PARTIALLY SPECIFIED. If the owner decides not to activate or administer the optional pool, the existing legal terms are preserved and that decision is documented separately.
 
 ## 5. What stays true
 
