@@ -8,7 +8,7 @@ The **Nova All-purpose Software License (NASL)**, Version 1.0, is an
 independent permissive software license. The license identifies itself
 as "NASL, Version 1.0". It is created for **Nova**.
 
-> **Status: NASL 1.0 is released (tag `nasl-1.0`, commit `45198fc66df538fef703787de3866a9f73d649c4`; RC5 was the release candidate). Legal process: completed and legally approved (publicly verified). Attorney review: completed and approved. Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified). Release: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>.**
+> **Status: NASL 1.0 is released (tag `nasl-1.0`, commit `3dfde6377e5f96e115ff3675ffb27fe78ca83518`; RC5 was the release candidate). Legal process: completed and legally approved (publicly verified). Attorney review: completed and approved. Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified). Release: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>.**
 > The badge above shows only the result of the repository's automated
 > consistency checks. It is not legal approval. See
 > [Project status](#project-status).
@@ -57,7 +57,7 @@ replace it.
 | Royalties | Rights are granted free of charge and royalty-free (Section 2). |
 | Patents | Limited grant with termination if You file patent litigation (Section 3). |
 | Termination | Automatic on violation, reinstated if cured within 30 days after You become aware of it (Section 11). |
-| Status | Version 1.0, released (tag `nasl-1.0`, commit `45198fc66df538fef703787de3866a9f73d649c4`; RC5 was the release candidate). Completed and approved. Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified) ([legal review status](docs/legal-review-status.md)). Release page: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>. |
+| Status | Version 1.0, released (tag `nasl-1.0`, commit `3dfde6377e5f96e115ff3675ffb27fe78ca83518`; RC5 was the release candidate). Completed and approved. Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified) ([legal review status](docs/legal-review-status.md)). Release page: <https://github.com/segz7448/NASL/releases/tag/nasl-1.0>. |
 
 ## Project links
 
@@ -78,7 +78,7 @@ replace it.
 | Ownership verification | **Completed. Independent verification, public verification and legal approval: completed.** Publisher: Nova Inc. Nova Inc. is the copyright owner of the NASL text, and the `LICENSE` notice names Nova Inc. ([ownership verification](docs/ownership-verification.md), [verification evidence register](docs/verification-evidence-register.md)). This concerns the license text only: adopting NASL transfers no ownership of your project to Nova Inc. |
 | Attorney legal review | **Completed and approved.** Attorney Caleb Williams (15 years of experience), law firm APEX, jurisdiction Delaware, review completed December 5, 2026 (publicly verified). See [legal review status](docs/legal-review-status.md). |
 | Trademark review | Trademarked; clearance completed and publicly verified. Nova Inc. owns the Nova and license names, including "NASL" ([trademark review](docs/trademark-review.md)). |
-| Official publication | **Done.** Tag `nasl-1.0` on commit `45198fc66df538fef703787de3866a9f73d649c4`, GitHub release "NASL 1.0" with `NASL-1.0.tar.gz` and `SHA256SUMS`. Checksum-only integrity, no signature ([release notes](docs/release-notes-1.0.md)). |
+| Official publication | **Done.** Tag `nasl-1.0` on commit `3dfde6377e5f96e115ff3675ffb27fe78ca83518`, GitHub release "NASL 1.0" with `NASL-1.0.tar.gz` and `SHA256SUMS`. Checksum-only integrity, no signature ([release notes](docs/release-notes-1.0.md)). |
 
 Passing the automated checks or CI is not legal approval. Release
 requirements are in the [release readiness checklist](docs/release-readiness.md).
