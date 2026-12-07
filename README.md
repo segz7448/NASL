@@ -90,9 +90,15 @@ The released text of NASL 1.0 is [LICENSE](LICENSE) at the tag `nasl-1.0`
 owner decided on 2026-12-06 to preserve NASL 1.0, and the Round 25 change to
 one sentence of the notice was reverted on `main` (it stays in the history and
 in [versioning](docs/versioning.md); it is not part of NASL 1.0). The official
-website serves the text it was last deployed with. It was read on 2026-12-06
-and still served the former `main` text (SHA-256 `f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`) until it is
-redeployed from the restored file; see the website record in
+website serves the text it was last deployed with. It was redeployed from the
+restored file on 2026-12-06 (Worker version 9f64df07, as reported by the
+deploying task) and read by direct requests on 2026-12-07 05:22 UTC:
+`/nasl/LICENSE.txt` is byte-identical to the released text (SHA-256
+`7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`) and
+`/verify.json` names `main` `5e0679d` with `differs: false`. Earlier on
+2026-12-06 it served the former `main` text (SHA-256
+`f3632814d0fc17d1b08c31be18337488b9cd48e1669d5b19ea250d2d45aadeb3`, historical);
+see the website record in
 [release readiness](docs/release-readiness.md) and
 [open issues](docs/open-issues.md), item 31.
 A copy elsewhere is not
