@@ -98,6 +98,7 @@ OVERRIDES = [
     ("docs/release-readiness.md", r"creates no release|proves none of the", "K", "ordinary language", "no change"),
     ("docs/release-readiness.md", r"Release authorization procedure \| None recorded", "E", "recommendation not applied; owner decision", "kept open"),
     ("docs/release-readiness.md", r"earlier at 9:02 AM none existed|Tag ruleset \| `protect-release-tags`", "D", "historical state of the tag ruleset, superseded", "kept as history"),
+    ("docs/release-readiness.md", r"Second owner appointed\.|^\| Required reviewers and CODEOWNERS", "E", "independent review by a second owner is NOT VERIFIED; the enforcement test needs a real review from a session signed in as one of the added accounts", "kept open"),
     ("docs/release-readiness.md", r"Signed tags, release signing key", "G", "no signing key exists; checksum-only integrity accepted by the owner", "no change"),
     ("docs/support-and-enforcement-framework.md", r"competing claims|unresolved|not established by this document|implement none", "K", "describes how Nova treats competing claims; not a status claim", "no change"),
     ("docs/support-and-enforcement-framework.md", r"owner stated on 2026-12-05", "C", "completed; source is the owner's dated statement", "no change"),

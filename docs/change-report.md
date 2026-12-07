@@ -7,12 +7,20 @@ Date: 2026-12-04
 This report covers the repository audit (three commits, c8116bd last) and
 the strict compliance pass that followed it.
 
+## Round 34 (2026-12-07): second code owners named by the owner and added to CODEOWNERS
+
+Changes on top of main `0f217bc2b481cbfbed330ad508f502a2df5aa09c` (Round 33, PR #30). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`). No tag, release asset or release setting changed in this pull request; no ruleset or bypass setting changed.
+
+- By the owner's decision of 2026-12-07 `@mceeomoba` and `@novamailinc` were invited to this repository and to NSAL as collaborators (Write access, no admin, no bypass) and accepted. Both accounts were confirmed to exist. They were added to the global `*` rule of `.github/CODEOWNERS`. The `/LICENSE` and `/docs/` rules still name `@segz7448` only, so GitHub does not request the new owners for those paths (owner decision to change).
+- `docs/release-readiness.md` ("Second Code Owner and Independent Review" and the dependency rows), `docs/open-issues.md` item 20 and `CHANGELOG.md` record this. Independent review is NOT VERIFIED: no review by either account is recorded and the enforcement test has not been run, because it needs a real review from a session signed in as one of them.
+- The current verification record below moves to Round 33 main `0f217bc` and its successful push CI run 47773539519 (the validator rejects a record that is more than one commit behind main). Records only.
+
 ## Round 33 (2026-12-07): verified joint deployment recorded; current verification record moves to Round 32 main
 
 Changes on top of main `052aae4f0d1e860b91c011cb9807ca23dabf789b` (Round 32, PR #29). `LICENSE` is unchanged (SHA-256 `7508ca38db2c8a321c555fa8421a38c4defe4866710350d9d6ff0466ef9bab94`, byte-identical to the released text). No tag, release asset or release setting changed in this pull request.
 
 - The website was redeployed from `main` `052aae4` (Worker version 8383abed, built from NASL `052aae4` and NSAL `ea2e52c`, as reported by the deploying task) and re-read by direct requests on 2026-12-07 06:52 UTC: `/nasl/LICENSE.txt` answers 200, 30754 bytes, SHA-256 `7508ca38...bab94`, byte-identical to `LICENSE` on `main` and at tag `nasl-1.0`; `/verify.json` (generated 2026-12-07T06:43:10Z) names commit `052aae4` with `differs: false`. Records updated: `docs/release-readiness.md`, `docs/open-issues.md` items 30 and 31, `README.md`. The 2026-12-07 05:22 UTC record is labelled historical, not rewritten.
-- The current verification record moves to main `052aae4` and its successful push CI run 47765439766. The validator fixtures that pin the current record move with it. Records only: no code, LICENSE, tag, asset or release change.
+- Historical (superseded in Round 34): the current verification record moved to main `052aae4` and its successful push CI run 47765439766. The validator fixtures that pin the current record move with it. Records only: no code, LICENSE, tag, asset or release change.
 
 ## Round 32 (2026-12-06): FINAL CORRECTION PROMPT (NASL half) - website records reconciled, checksum references classified, pool two-section split, second-code-owner procedure, release immutability facts
 
@@ -84,16 +92,16 @@ Changes on top of main `ea0967f86cc3fb856b041d126477e68fe2ae375b` (Round 25, PR 
 
 ## Current verification
 
-This record is the verified state of Round 32 main (the base of Round 33). Round 33 changes are listed in the first section and become part of main when the Round 33 pull request merges.
+This record is the verified state of Round 33 main (the base of Round 34). Round 34 changes are listed in the first section and become part of main when the Round 34 pull request merges.
 
-Verified main commit: `052aae4f0d1e860b91c011cb9807ca23dabf789b` (PR #29, Round 32, squash merge). The successful CI run on that commit (run 47765439766, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-06 (about 10:55 PM PST). The counts below were reproduced locally on the same tree in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 298 VALIDATOR TESTS PASSED` (run in shards), with no `command not found` and no failed fixture.
+Verified main commit: `0f217bc2b481cbfbed330ad508f502a2df5aa09c` (PR #30, Round 33, squash merge). The successful CI run on that commit (run 47773539519, event push, branch main, workflow `validate`, job `validate`) ran `tools/validate.sh` and `tools/test-validate.sh`; its status and conclusion were read from the public GitHub API on 2026-12-07 (about 12:56 AM PST). The counts below were reproduced locally on the same tree in the same session: `Checks run: 169, passed: 169, failed: 0` and `ALL 298 VALIDATOR TESTS PASSED` (run in shards), with no `command not found` and no failed fixture.
 
 | Item | Verified result |
 |---|---|
 | Main branch | `main` |
-| Main commit | `052aae4f0d1e860b91c011cb9807ca23dabf789b` |
-| CI run | <https://github.com/segz7448/NASL/actions/runs/47765439766> |
-| CI commit | `052aae4f0d1e860b91c011cb9807ca23dabf789b` |
+| Main commit | `0f217bc2b481cbfbed330ad508f502a2df5aa09c` |
+| CI run | <https://github.com/segz7448/NASL/actions/runs/47773539519> |
+| CI commit | `0f217bc2b481cbfbed330ad508f502a2df5aa09c` |
 | CI conclusion | Success |
 | Workflow | `validate` |
 | Required job | `validate` |
@@ -110,6 +118,8 @@ Verified main commit: `052aae4f0d1e860b91c011cb9807ca23dabf789b` (PR #29, Round 
 This table is the last verified main snapshot, with one exception: the `LICENSE SHA-256` row states the text of `LICENSE` in the tree that carries this report (the released 1.0 text, restored in Round 29). The Round 25 text that main carried before is historical (see Round 29 above).  A file cannot hold the SHA of the commit that contains it, so the commit that carries this report is not recorded here. Read it from `git log`. The CI result of the commit carrying this correction is not recorded here; it is read from GitHub after the run. The online validator (`NASL_ONLINE=1`) checks this record against live GitHub data: see `docs/validation.md`.
 
 ### Historical records (superseded)
+
+- Historical main commit 052aae4f0d1e860b91c011cb9807ca23dabf789b (PR #29, Round 32). Its run, 47765439766, completed with success (job `validate`). At that commit: 169 checks, 298 regression tests, 69 tracked files. Superseded by the record above.
 
 - Historical main commit 5e0679dcebc9851cbc8334311d1d5726586d9371 (PR #28, Round 31). Its run, 47708620243, completed with success (job `validate`). At that commit: 169 checks, 298 regression tests, 69 tracked files. Superseded by the record above.
 
